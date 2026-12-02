@@ -41,6 +41,6 @@ Rows PCA / t-SNE; columns FT trajectory-only vs FT trajectory+pose local; target
 `models/mt_ft/*/{best.pt,history.json,config.json}`; `reports/mt_ft_horizon.png`, `mt_ft_examples_{a,b}.png` (median and 95th-percentile error windows per straight/turn/stop/near-neighbour category, 3 models side by side, with 20 hypotheses, best hypothesis, mean-of-20, CV, observed, GT, robot odom); `datasets/scand_stars_aligned/v1_mt_vit/ft_eval/` (per-window errors, predictions, summary.json, latent_summary.json).
 ```
 source ~/venvs/scand-hst/bin/activate; cd scand-hst; export PYTHONPATH=src CUDA_VISIBLE_DEVICES=1
-./ft_queue.sh                                  # fine-tunes (sequential)
+scripts/mt_ft_queue.sh                               # fine-tunes (sequential)
 python -m scand_hst.mt.eval_finetuned; python -m scand_hst.mt.summarize_ft; python -m scand_hst.mt.latent_ft
 ```

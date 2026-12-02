@@ -4,11 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Workspace
 
-`social-nav/` is not a single project. It is a workspace holding one folder per paper plus shared datasets (see `README.md`). The workspace root is not a git repo; `stars/` and `human-scene-transformer/` are separate git clones with their own dependencies and their own docs. `scand-hst/` (our own method code) is also not a git repo, so there is no history to fall back on: be careful with overwrites and `--force` rebuilds. `plan/` holds the method plan (`SCAND_HST_STARS_implementation_plan.md`), `human.md`, `HST_Replication_and_Robot_Conditioning_Plan.md` and `multi_transmotion_claude_plan.md`; read the plan before starting a new stage. Work inside the relevant sub-project, and read its `CLAUDE.md`/`README.md` first.
+`social-nav/` is not a single project. It is a workspace holding one folder per paper plus shared datasets (see `README.md`). The workspace root is a git repo (since 2026-12-02; branch `main`). `stars/`, `human-scene-transformer/` and `scand-hst/third_party/multi-transmotion/` are upstream clones registered as submodules (our uncommitted edits to them are saved in `patches/`). Data (`datasets/*`), weights, figures, videos and arrays are gitignored, so git history covers code, configs and the numeric results in `scand-hst/reports/` only: still be careful with `--force` rebuilds of derived data. `plan/` holds the method plan (`SCAND_HST_STARS_implementation_plan.md`), `human.md`, `HST_Replication_and_Robot_Conditioning_Plan.md` and `multi_transmotion_claude_plan.md`; read the plan before starting a new stage. Work inside the relevant sub-project, and read its `CLAUDE.md`/`README.md` first.
 
 - `stars/` — STARS paper code (GNN-VAE pretraining + linear probes on SEAN/SocialNav-SUB). Has its own detailed `stars/CLAUDE.md`.
 - `human-scene-transformer/` — Google's HST trajectory predictor (upstream clone, see its README/CONTRIBUTING).
-- `scand-hst/` — our SCAND + HST + STARS pipeline (Stage 1 data alignment, unified tracks, Stage 2 models); sections below. Many one-off experiment scripts live in `src/scand_hst/` (pose/HMR2/SNS comparisons) and `stage2/` (`abl_*.sh` ablation launchers); the modules listed below are the pipeline, the rest are experiments.
+- `scand-hst/` — our SCAND + HST + STARS pipeline (Stage 1 data alignment, unified tracks, Stage 2 models); sections below. Many one-off experiment scripts live in `src/scand_hst/` (pose/HMR2/SNS comparisons) and `stage2/` (analyses in topic subfolders, GPU queues in `stage2/launchers/`); the modules listed below are the pipeline, the rest are experiments.
 - `datasets/` — shared data, owned by no paper:
   - `scand/` raw SCAND ROS bags (280 GB; do not copy or scan casually)
   - `socialnav_sub/` clone of LARG/SocialNavSUB; its `data/` is the Hugging Face download
@@ -38,6 +38,8 @@ Unified camera + LiDAR person tracks (`datasets/scand_stars_aligned/v1_unified/r
 
 Envs at a glance: `~/venvs/scand-hst` (Stage 1, unified tracks), `~/venvs/stage2` (TF, via `stage2/env.sh`), `~/venvs/phalp` (SNS detector matching), `stars/` container (STARS pretraining/probes). Other venvs exist for single tools: `centerpoint`, `lidardets`, `rtmw`, `hf-download`; check the script's docstring/imports before picking one. Stage 2 scripts in `scand-hst/stage2/` run as `python stage2/<script>.py` after sourcing `env.sh`; `common.py` holds shared helpers.
 
+Stage 2 layout (tidied 2026-12-02): `scand-hst/stage2/` top level holds every module that another file imports, `exec`s or launches; stand-alone analyses live in `stage2/{p2r,survey,latent,aci,timeline,training}/` and start with a header that sets `_SELF` (their own path) and puts `stage2/` on `sys.path`. In those files use `_SELF.parents[k]` for paths (k=1 stage2, k=2 scand-hst), never `Path(__file__)` after an `exec` of a stage2 module head (that head overwrites `__file__`). `stage2/MOVES.json` maps old flat paths to the new folders; `stage2/README.md` indexes the folders.
+
 ## Running GPU jobs
 
-Never start many trainings/ablations at once: ramp up one at a time (GPU3 fell off the bus when many were launched together). Stage 2 `abl_*_seq.sh` scripts exist to run jobs sequentially; use them rather than backgrounding jobs in parallel. If `./container` fails with a CDI/OCI error, the GPU is in a bad state, not the container config.
+Never start many trainings/ablations at once: ramp up one at a time (GPU3 fell off the bus when many were launched together). Stage 2 sequential launchers live in `scand-hst/stage2/launchers/` (`abl_*_seq.sh` etc.); use them rather than backgrounding jobs in parallel. If `./container` fails with a CDI/OCI error, the GPU is in a bad state, not the container config.

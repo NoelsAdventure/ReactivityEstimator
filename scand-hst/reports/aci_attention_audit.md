@@ -61,7 +61,7 @@ The user chose camera detections with HMR2 positions. They come from the continu
   - Distance groups 0–3, 3–5, 5–8, 8–20 and 20+ m. The 20+ group's radius is about 22 m, because HST fails there.
   - Store lookup: the recording's state at the store's last observed row (row 19), using only feedback that had arrived by then.
   - 15,231 store people. Cold-start (no feedback yet): pooled 3.4%, by-distance 15%. Cold-start people get the calibration radius.
-- Mechanism checks: `stage2/aci_attn_check.py`, 17 of 17 pass. These cover:
+- Mechanism checks: `stage2/aci/aci_attn_check.py`, 17 of 17 pass. These cover:
   - the disabled path being identical to the original;
   - q = 0 matching ungated attention to 5e-7;
   - q = q0 adding exactly −log 2;
