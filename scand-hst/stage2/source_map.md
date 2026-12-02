@@ -5,7 +5,7 @@ HST pinned at `f60bc7f`, STARS at `13d840c`. Status as of 2026-10-29. "Adapter" 
 | Hybrid component | Upstream source | Local implementation | Adapter | Status |
 | --- | --- | --- | --- | --- |
 | Input contract (positions, heading, skeleton, elapsed time, masks) | n/a | `scand_hst/stage2_data.py` -> `v1_stage2/stage2_v1.npz` | NEW | built |
-| Preprocess (NaN to `has_data`, hidden-step mask) | HST `model/preprocess.py` `PreprocessLayer` | used unchanged in `hybrid_backbone.HumanBackbone` | explicit all-false `is_hidden` | built |
+| Preprocess (NaN to `has_data`, hidden-step mask) | HST `model/preprocess.py` `PreprocessLayer` | used unchanged in `ours.encoder.backbone.HumanBackbone` | explicit all-false `is_hidden` | built |
 | Position encoder | HST `AgentPositionEncoder` | unchanged | z = 0 supplied as third coordinate | built |
 | Heading encoder | HST `Agent2DOrientationEncoder` | unchanged | input is trajectory heading, not head direction | built |
 | Skeleton encoder | HST `AgentKeypointsEncoder` | unchanged | input is BlazePose WorldLandmarks (camera frame, hip-centred), whole-feature mask | built |

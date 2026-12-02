@@ -10,7 +10,8 @@ import sys as _sys, pathlib as _pl; _SELF = _pl.Path(__file__).resolve(); _sys.p
 import json
 from pathlib import Path
 src = (_SELF.parents[1] / "scenario_heuristic.py").read_text(); exec(src.split("GA, GB, GC")[0].replace("Path(__file__)", f'Path("{_SELF.parents[1] / "scenario_heuristic.py"}")'))
-from hybrid_data import cue_feats10
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours.cues import cue_feats10
 import all399_eval as AE
 # body facing with a missing flag (scenario_heuristic stores missing as 0)
 bf = np.full(N, np.nan)

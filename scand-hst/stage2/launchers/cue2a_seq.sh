@@ -8,7 +8,7 @@ while read -r seed tag rest; do
   [ -z "$seed" ] && continue
   while [ $(temp) -gt ${START:-55} ]; do sleep 15; done
   echo "$(date +%T) start $tag s$seed ($(temp)C)" >> $LOG/cue2a_gpu$GPU.log
-  CUDA_VISIBLE_DEVICES=$GPU python stage2/hybrid_run.py --seed $seed --tag $tag $rest > $LOG/${tag}_s$seed.log 2>&1 & P=$!
+  CUDA_VISIBLE_DEVICES=$GPU python ours/train_encoder.py --seed $seed --tag $tag $rest > $LOG/${tag}_s$seed.log 2>&1 & P=$!
   while kill -0 $P 2>/dev/null; do t=$(temp); [ $t -gt $LIMIT ] && { kill $P; echo "$(date +%T) KILLED $tag s$seed at ${t}C" >> $LOG/cue2a_gpu$GPU.log; exit 1; }; sleep 5; done
   echo "$(date +%T) done $tag s$seed" >> $LOG/cue2a_gpu$GPU.log
 done < "$1"

@@ -7,7 +7,7 @@ temp() { nvidia-smi -i $GPU --query-gpu=temperature.gpu --format=csv,noheader,no
 for seed in 1 2; do
   while [ $(temp) -gt 55 ]; do sleep 10; done
   echo "$(date +%T) hybrid2a s$seed start ($(temp)C)" >> $LOG/hyb2a.log
-  CUDA_VISIBLE_DEVICES=$GPU python stage2/hybrid_run.py --seed $seed --tag hybrid_release_m > $LOG/hyb2a_s$seed.log 2>&1 & P=$!
+  CUDA_VISIBLE_DEVICES=$GPU python ours/train_encoder.py --seed $seed --tag hybrid_release_m > $LOG/hyb2a_s$seed.log 2>&1 & P=$!
   while kill -0 $P 2>/dev/null; do t=$(temp); [ $t -gt $LIMIT ] && { kill $P; echo "$(date +%T) KILLED at ${t}C" >> $LOG/hyb2a.log; exit 1; }; sleep 5; done
   echo "$(date +%T) hybrid2a s$seed done" >> $LOG/hyb2a.log
 done

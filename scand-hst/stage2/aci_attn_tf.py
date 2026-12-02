@@ -11,7 +11,8 @@ Without fc_kbias in the batch and obs_only=False the model is the original Hybri
 """
 import numpy as np
 import tensorflow as tf
-from hybrid_model import HybridVAE
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours.encoder.model import HybridVAE
 
 T_OBS = 20
 MHA = tf.keras.layers.MultiHeadAttention

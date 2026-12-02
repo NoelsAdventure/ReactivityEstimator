@@ -6,8 +6,10 @@ from pathlib import Path
 import numpy as np, pandas as pd, tensorflow as tf
 sys.path.insert(0, str(Path(__file__).parent))
 from common import OUT
-from hybrid_data import make_batch, scale
-from hybrid_model import HybridVAE
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours.encoder.data import make_batch, scale
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours.encoder.model import HybridVAE
 from sns_native_all import prefix_mask
 
 for g in tf.config.list_physical_devices("GPU"): tf.config.experimental.set_memory_growth(g, True)

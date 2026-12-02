@@ -1,5 +1,7 @@
 # scand-hst
 
+**Our method is in [`ours/`](ours/README.md)** (encoder, heuristic label, visual cues, estimator). This folder holds everything around it.
+
 Estimating whether a pedestrian **avoids** a mobile robot ("person→robot avoid"), and how the robot affects people ("robot→person"), from the SCAND Spot robot's camera and LiDAR. The pipeline aligns SCAND with the STARS and SocialNav-SUB (SNS) labels, builds camera/LiDAR person tracks, trains interaction encoders (STARS and our HST-backbone **Hybrid**, "Ours"), and evaluates them against the SNS human survey (399 people, 64 avoid).
 
 ## Pipeline
@@ -9,8 +11,8 @@ Estimating whether a pedestrian **avoids** a mobile robot ("person→robot avoid
 | 1. Alignment | SCAND bags → odometry/camera cache; STARS episodes and SNS clips aligned to bag time; camera calibration | `src/scand_hst/` (`bag_cache`, `align`, `calib`, `build`) |
 | 1b. Perception | Person tracks on all bags: YOLO12m + ByteTrack identities, ViTDet-H boxes + HMR 2.0 positions/body yaw (`best_bags`), VoxelNeXt LiDAR, camera+LiDAR fusion (`unify_*`) | `src/scand_hst/` |
 | 1c. Matching | STARS/SNS people ↔ our tracks | `match_core`, `match_stars`, `validate_sns`, `export_matches` |
-| 2. Encoders | Retrained STARS, Hybrid (HST backbone + robot context + STARS objective), forecast and ACI-attention variants; Multi-Transmotion baselines | `stage2/` (TensorFlow + PyTorch), `src/scand_hst/mt/` |
-| 3. Person→robot | Heuristic labels, probes/classifiers, survey evaluation, timeline video | `stage2/` and `stage2/p2r/` |
+| 2. Encoders | **Ours: Hybrid encoder** (HST backbone + robot context + STARS objective); baselines: retrained STARS, forecast and ACI-attention variants, Multi-Transmotion | `ours/encoder/`, `ours/train_encoder.py`; baselines in `stage2/`, `src/scand_hst/mt/` |
+| 3. Person→robot | **Ours: heuristic label, visual cues, estimator**; survey evaluation, timeline video | `ours/labels.py`, `ours/cues.py`, `ours/estimator.py`; evaluation in `stage2/`, `stage2/p2r/` |
 
 Details of every module are in the module docstrings.
 
@@ -18,6 +20,12 @@ Details of every module are in the module docstrings.
 
 ```
 scand-hst/
+  ours/                OUR METHOD (see ours/README.md)
+    encoder/           Hybrid encoder (TensorFlow): backbone.py, model.py, data.py
+    train_encoder.py   label-free pretraining + frozen latents
+    labels.py          heuristic label "Ours" (rule-v3 + veto), one implementation
+    cues.py            visual-cue features
+    estimator.py       classifier on [latent | cues]
   src/scand_hst/       Stage 1 package: alignment, perception, tracking, matching (python -m scand_hst.<module>)
     mt/                Multi-Transmotion windows, fine-tuning, evaluation
   stage2/              Stage 2+ code; shared modules and main pipeline at the top level (see stage2/README.md)
@@ -56,7 +64,7 @@ Every script's docstring ends with its exact run line. Analysis scripts read der
 
 ## Main results (survey: 399 people, 64 avoid)
 
-**Heuristic label "Ours" (rule-v3 + veto):** avoid = (A or B) and not vetoed.
+**Heuristic label "Ours" (rule-v3 + veto, `ours/labels.py`):** avoid = (A or B) and not vetoed.
 - A, near pass: constant-velocity predicted closest approach < 1.75 m and closing > 0.1 m/step (first 10 window rows).
 - B, head-on: speed ≥ 0.3 m/s, velocity cosine with the robot < −0.7, distance < 5 m (last 0.8 s).
 - Veto: body facing away (cosine < −0.5), no body observation, or walking the robot's way (cosine > 0.7).

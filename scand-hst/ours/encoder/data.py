@@ -22,13 +22,7 @@ def _cues_file():
     p = STORE.parent / "cues_lidar.npz"; return p if p.exists() else STORE.parent / "cues_released.npz"
 
 
-def cue_feats10(head, body, hok, bok, pos, rob):
-    """The 10 derived cue features (same as cue_arch_all399.py): mean cos/sin over observed steps of body and head yaw relative to the walking heading, head-body, head and body relative to the bearing to the robot; 0 where missing."""
-    wrap = lambda a: (a + np.pi) % (2 * np.pi) - np.pi
-    hd = pos[..., 2]; xy = pos[..., :2]; bearing = np.arctan2((rob[..., :2] - xy)[..., 1], (rob[..., :2] - xy)[..., 0]); F = np.zeros(head.shape[:2] + (10,), np.float32)
-    def circ(delta, ok, k):
-        n = ok.sum(-1); F[..., k] = np.where(ok, np.cos(delta), 0).sum(-1) / np.maximum(n, 1); F[..., k + 1] = np.where(ok, np.sin(delta), 0).sum(-1) / np.maximum(n, 1)
-    circ(wrap(body - hd), bok, 0); circ(wrap(head - hd), hok, 2); circ(wrap(head - body), hok & bok, 4); circ(wrap(head - bearing), hok, 6); circ(wrap(body - bearing), bok, 8); return F
+from ..cues import cue_feats10  # noqa: E402  (the visual-cue features live in ours/cues.py)
 
 
 def cuevec_stats(store):

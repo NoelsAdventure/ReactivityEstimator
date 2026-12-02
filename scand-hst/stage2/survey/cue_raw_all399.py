@@ -8,7 +8,8 @@ import numpy as np
 sys.path.insert(0, str(_SELF.parents[1]))
 import all399_eval as E, hum_eval as H
 from common import OUT, WS, target_nodes
-from hybrid_data import add_head, add_skeleton, head_input, standardise_skel
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours.encoder.data import add_head, add_skeleton, head_input, standardise_skel
 
 store, sp, meta, yp, clips = E.store, E.sp, E.meta, E.yp, E.clips
 st2 = add_head(add_skeleton(dict(store)))

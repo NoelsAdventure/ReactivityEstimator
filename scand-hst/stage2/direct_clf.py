@@ -10,8 +10,10 @@ from pathlib import Path
 import numpy as np, tensorflow as tf
 sys.path.insert(0, str(Path(__file__).parent))
 from common import OUT, WS, load_store, metrics, split_indices, target_nodes
-from hybrid_data import add_cuevec, add_head, add_skeleton, cuevec_array, head_input, make_batch, scale, standardise_skel
-from hybrid_model import HybridVAE
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours.encoder.data import add_cuevec, add_head, add_skeleton, cuevec_array, head_input, make_batch, scale, standardise_skel
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours.encoder.model import HybridVAE
 from p2r_data import rule_v2
 from hum_eval import auroc
 import pandas as pd

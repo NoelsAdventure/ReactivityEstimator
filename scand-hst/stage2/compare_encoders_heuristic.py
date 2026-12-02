@@ -23,22 +23,10 @@ mi = np.array([key.get((e, int(p)), -1) for e, p in zip(meta.episode, meta.perso
 LABEL = os.environ.get("LABEL", "rulev2")   # rulev2 | v3veto: rule-v3 + veto (rule-v2 OR head-on walker < 5 m; NOT avoid if body facing cos < -0.5 or no body yaw, or walking the robot's way)
 LBL_INFO = {}
 if LABEL == "v3veto":
-    from scand_hst.mt.retrack_vitdet import OUT as TRK
-    RF_ = robot_feats(z["target"], z["rec"], z["t0_ns"])[ok]; pspd_, cosv_, dist_ = RF_[:, 5], RF_[:, 11], RF_[:, 0]
-    bf = np.full(int(ok.sum()), np.nan); cache = {}
-    for j, i in enumerate(np.where(ok)[0]):
-        rec = int(z["rec"][i])
-        if rec not in cache: d_ = pd.read_parquet(TRK / f"rec{rec}" / "tracks.parquet"); cache[rec] = {k_: g_.sort_values("t_ns") for k_, g_ in d_.groupby("vtrack")}
-        tr_ = cache[rec].get(int(z["track"][i]))
-        if tr_ is None: continue
-        w = tr_[(tr_.t_ns >= z["t0_ns"][i]) & (tr_.t_ns <= z["t0_ns"][i] + int(1.8e9)) & np.isfinite(tr_.body_yaw)]
-        if len(w) == 0: continue
-        r_ = w.iloc[-1]; yaw = r_.body_yaw + r_.rob_a; bf[j] = np.cos(yaw - np.arctan2(r_.rob_y - r_.py, r_.rob_x - r_.px))
-    sameway_ = (pspd_ >= 0.3) & (cosv_ > 0.7); headon_ = (pspd_ >= 0.3) & (cosv_ < -0.7)
-    veto_ = np.isnan(bf) | (bf < -0.5) | sameway_; v3 = (y.astype(bool) | (headon_ & (dist_ < 5))) & ~veto_
-    LBL_INFO = {"rulev2_avoid": int(y.sum()), "added_by_headon": int(((headon_ & (dist_ < 5)) & ~y.astype(bool)).sum()), "veto_people": int(veto_.sum()), "removed_by_veto": int((y.astype(bool) & veto_).sum()),
-                "no_body_yaw": int(np.isnan(bf).sum()), "facing_away": int((bf < -0.5).sum()), "same_direction": int(sameway_.sum()), "v3veto_avoid": int(v3.sum())}
-    print("label rule-v3 + veto:", LBL_INFO); y = v3.astype(int)
+    import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+    from ours.labels import heuristic_set_labels
+    _H = heuristic_set_labels(); assert (_H["ok"] == ok).all() and (_H["y_near"] == y).all()
+    LBL_INFO = _H["info"]; print("label rule-v3 + veto:", LBL_INFO); y = _H["y"].astype(int)
 d = robot_feats(z["target"], z["rec"], z["t0_ns"])[:, 0][ok]; edges = np.array([0, 2, 3, 4, 5, 6, 8, 25]); b = np.digitize(d, edges) - 1; NB = 7
 names = [f"{edges[i]:g}–{edges[i+1]:g}" for i in range(6)] + ["8+"]
 FC = OUT.parent.parent / "v1_stage2_fc/stage2a"; ld = lambda dd, r: np.vstack([np.load(dd / r / "latents.npz")[s] for s in ("train", "dev")])[mi[ok]]

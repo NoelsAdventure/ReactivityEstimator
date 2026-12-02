@@ -8,7 +8,8 @@ Run: source ~/venvs/scand-hst/bin/activate; cd scand-hst; SNS_DIR=sns_native_all
 import sys as _sys, pathlib as _pl; _SELF = _pl.Path(__file__).resolve(); _sys.path.insert(0, str(_SELF.parents[1]))  # stage2/ on the import path (script lives in a stage2 subfolder)
 from pathlib import Path
 _t = Path("stage2/v3veto_transfer_survey.py").read_text(); exec(_t.split("res = {}")[0])
-from hybrid_data import cue_feats10
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours.cues import cue_feats10
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 _v = Path("stage2/f1_distance_survey_variants.py").read_text(); exec(_v[_v.index("def sns_heuristic"):_v.index("SNSH = sns_heuristic()")])
 FCD = OUT.parent.parent / "v1_stage2_fc/stage2a"
@@ -16,7 +17,7 @@ FCD = OUT.parent.parent / "v1_stage2_fc/stage2a"
 def heur(tag_dir, run, cue):
     Xw = _np.vstack([_np.load(tag_dir / run / "latents.npz")[s] for s in ("train", "dev")])[miw[okw]]; Xs = np.load(tag_dir / run / "human_latents_sns_native_all_filled.npy")
     if cue: Xw, Xs = np.hstack([Xw, CUEW]), np.hstack([Xs, CUES])
-    sc = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000, class_weight="balanced", C=0.3)).fit(Xw, yv3).predict_proba(Xs)[:, 1]; return run_fixed(sc)[1].astype(int)
+    sc = _est.make_classifier().fit(Xw, yv3).predict_proba(Xs)[:, 1]; return run_fixed(sc)[1].astype(int)
 PL = {"STARS": [heur(OUT, f"stars_release_m_s{k}", 0) for k in range(3)], "Hybrid": [heur(OUT, f"hybrid_release_m_s{k}", 0) for k in range(3)],
       "Hybrid + visual cues": [heur(OUT, f"hybrid_release_m_s{k}", 1) for k in range(3)], "Hybrid + HST forecast": [heur(FCD, "hybrid_fc_s0", 0)]}
 # ---- right: survey cross-validation ----
@@ -25,7 +26,9 @@ CUE10 = np.hstack([F10[ee, ss], hok[ee, ss].mean(-1)[:, None], bok[ee, ss].mean(
 FCL = np.load(FCD / "hybrid_fc_s0/human_latents_sns_native_all_filled.npy").astype(np.float64)
 XR = {"STARS": LAT["STARS"], "Hybrid": LAT["hybrid"], "Hybrid + visual cues": [np.hstack([L, CUE10]) for L in LAT["hybrid"]], "Hybrid + HST forecast": [FCL]}
 PR = {n: [run_lr([x])[1] for x in xs] for n, xs in XR.items()}
-V3 = ((rule.astype(bool) | ((pspd >= 0.3) & (cosv < -0.7) & (dist < 5))) & ~VETO_S).astype(int); SNSH = sns_heuristic()
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours import labels as _lab, estimator as _est
+V3 = _lab.rule_v3_veto(rule, pspd, cosv, dist, bf); SNSH = sns_heuristic()
 REF = {"Heuristic rules (Ours v3)": (V3, ("k", ":", "x")), "Heuristic rules (SNS)": (SNSH, ("#7f7f7f", ":", "*"))}
 obs = meta.observed_raw_steps.values; edges = [(1, 3), (4, 6), (7, 9), (10, 10)]; names = ["1–3", "4–6", "7–9", "10 (all)"]; NB = len(edges)
 BM = [(obs >= a) & (obs <= b_) for a, b_ in edges]; allm = np.ones(N, bool)

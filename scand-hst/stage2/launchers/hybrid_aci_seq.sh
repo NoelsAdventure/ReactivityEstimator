@@ -10,6 +10,6 @@ for job in $1; do
   [ -n "$TAGSUF" ] && tag=${tag}${TAGSUF}
   [ -f $S2_OUT/${tag}_s${seed}/latents.npz ] && { echo "$(date +%T) skip $tag s$seed" >> $LOG/hybrid_aci_gpu$GPU.log; continue; }
   echo "$(date +%T) start $tag s$seed" >> $LOG/hybrid_aci_gpu$GPU.log
-  CUDA_VISIBLE_DEVICES=$GPU python stage2/hybrid_run.py --seed $seed --tag $tag --epochs $EP $args > $LOG/${tag}_s${seed}.log 2>&1 || echo "$(date +%T) FAILED $tag s$seed" >> $LOG/hybrid_aci_gpu$GPU.log
+  CUDA_VISIBLE_DEVICES=$GPU python ours/train_encoder.py --seed $seed --tag $tag --epochs $EP $args > $LOG/${tag}_s${seed}.log 2>&1 || echo "$(date +%T) FAILED $tag s$seed" >> $LOG/hybrid_aci_gpu$GPU.log
   echo "$(date +%T) done $tag s$seed" >> $LOG/hybrid_aci_gpu$GPU.log
 done

@@ -56,16 +56,5 @@ if __name__ == "__main__":
 
 
 # ---- rule v2 (frozen): geometric proximity rule designed on SNS dev recordings (stage3_p2r/rule_features.csv, split=dev), see p2r_rule_eval.py ----
-R2_CPA, R2_CLOSE, R2_HORIZON = 1.75, 0.1, 20
-
-
-def rule_v2(robot_xy, person_xy):
-    """robot_xy [...,10,2], person_xy [...,10,2] on 10 consecutive rows, step-0 frame, all rows observed. avoid iff predicted constant-velocity closest approach
-    (horizon 20 steps) < 1.75 m AND the person is closing on the robot faster than 0.1 m per step. Velocities = (last - first) / 9 steps."""
-    n = robot_xy.shape[-2] - 1
-    rv = (robot_xy[..., -1, :] - robot_xy[..., 0, :]) / n; pv = (person_xy[..., -1, :] - person_xy[..., 0, :]) / n
-    rel0 = person_xy[..., 0, :] - robot_xy[..., 0, :]; relv = pv - rv
-    tc = np.clip(-(rel0 * relv).sum(-1) / ((relv * relv).sum(-1) + 1e-9), 0, R2_HORIZON)
-    cpa = np.linalg.norm(rel0 + relv * tc[..., None], axis=-1)
-    closing = -(rel0 * relv).sum(-1) / (np.linalg.norm(rel0, axis=-1) + 1e-9)
-    return (cpa < R2_CPA) & (closing > R2_CLOSE)
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours.labels import NEAR_CPA_M as R2_CPA, NEAR_CLOSING_M_PER_STEP as R2_CLOSE, NEAR_HORIZON_STEPS as R2_HORIZON, near_pass as rule_v2  # noqa: E402,F401  (part A of ours.labels)

@@ -5,8 +5,10 @@ Usage: source stage2/env.sh; S2_STORE=.. S2_OUT=.. CUDA_VISIBLE_DEVICES=1 python
 import argparse, json, time
 import numpy as np, pandas as pd, tensorflow as tf
 from common import OUT, load_store, metrics, split_indices
-from hybrid_data import add_head, add_skeleton, head_input, make_batch, scale, standardise_skel
-from hybrid_model import HybridVAE
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours.encoder.data import add_head, add_skeleton, head_input, make_batch, scale, standardise_skel
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours.encoder.model import HybridVAE
 from hum_eval import auroc
 
 ap = argparse.ArgumentParser(); ap.add_argument("--seed", type=int, default=0); ap.add_argument("--from", dest="src", default="hybrid_lidar_m"); ap.add_argument("--epochs", type=int, default=30); ap.add_argument("--patience", type=int, default=5)

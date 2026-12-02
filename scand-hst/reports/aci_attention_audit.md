@@ -9,8 +9,8 @@ Date: 2026-11-24. Audit only; no code was changed and no experiments were run.
 | Store | `datasets/scand_stars_aligned/v1_stage2_fc/stage2_v1.npz` (built by `stage2/hst_forecast_store.py` + `hst_forecast_assemble.py`) | same |
 | Combination | **temporal concatenation**: 20 observed rows + 12 forecast rows = T 32 (`pos` [3052, 21, 32, 3]); forecast rows at t_last + k/3 s, k = 1..12 (0.33–4 s) | same |
 | Forecaster | zero-shot HST `jrdb_no_keypoints` ckpt-30, most likely mode; input = last 2 s of observed rows; robot future = constant velocity (assumption) | same |
-| Training script | `stage2/stars_run.py` with `S2_STORE`, `S2_T=32`, `S2_OUT` | `stage2/hybrid_run.py` / `hybrid_model.py` |
-| Encoder | repo `stars/src/models/unified_gnn_vae_v1.py`; the SNSB edge encoder is swapped for `TemporalEdgeEncoder(256, T, 4 heads, 5 layers, ff 512, dropout 0)` | HST backbone (`hybrid_backbone.HumanBackbone`): feature attention, then 2 full agent×time self-attention blocks (`attention.SelfAttnTransformerLayer`, `flatten=True`), then robot cross-attention, then a masked temporal mean |
+| Training script | `stage2/stars_run.py` with `S2_STORE`, `S2_T=32`, `S2_OUT` | `ours/train_encoder.py` / `ours/encoder/model.py` |
+| Encoder | repo `stars/src/models/unified_gnn_vae_v1.py`; the SNSB edge encoder is swapped for `TemporalEdgeEncoder(256, T, 4 heads, 5 layers, ff 512, dropout 0)` | HST backbone (`ours.encoder.backbone.HumanBackbone`): feature attention, then 2 full agent×time self-attention blocks (`attention.SelfAttnTransformerLayer`, `flatten=True`), then robot cross-attention, then a masked temporal mean |
 | Tokens | one token per (pairwise edge, time step), 8 channels of relative SE(2) features; learned `pos_embed` [1, T, 256] | one token per (agent, time step); elapsed-time embedding |
 | Attention mask | **none**: `nn.TransformerEncoder` is called with no mask; pooling is a plain `mean(dim=1)` over all 32 steps | HST `mask_style="has_historic_data"` (key mask over flattened agent×time) |
 | Edges | robot→person, person→robot, person→person; every person-person pair | — (pairwise targets only in the decoder loss) |

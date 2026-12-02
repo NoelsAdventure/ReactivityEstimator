@@ -1,6 +1,6 @@
 """Stage 2 hybrid, part 2: robot context, Gaussian readouts, STARS-equivalent decoder and loss (TensorFlow, one differentiable graph).
 
-Graph (plan 2.1): human backbone (hybrid_backbone.HumanBackbone, HST up to the two self-attention blocks)
+Graph (plan 2.1): human backbone (ours.encoder.backbone.HumanBackbone, HST up to the two self-attention blocks)
   -> RobotContextCrossAttn (humans query robot tokens, valid-key mask, whole-block bypass when no robot key is valid)
   -> masked temporal mean over valid steps -> separate mu / logvar heads (humans)
 robot tokens: separate HST feature/time encoders on a singleton robot axis (position + heading only) -> [B,T,128];
@@ -15,7 +15,7 @@ import tensorflow as tf
 
 from human_scene_transformer.model import agent_feature_encoder as afe, attention, preprocess
 
-from hybrid_backbone import Encoder, HumanBackbone, make_params
+from .backbone import Encoder, HumanBackbone, make_params
 
 LATENT, DEC_H, EDGE_W = 128, 256, (3.0, 3.0, 0.5)
 

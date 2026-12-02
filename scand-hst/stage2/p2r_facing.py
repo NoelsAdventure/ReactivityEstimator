@@ -6,7 +6,8 @@ import os, sys, json
 from pathlib import Path
 src = (Path(__file__).parent / "p2r_improve.py").read_text(); head = src[: src.index("res = {}")]; ns = {"__file__": str(Path(__file__).parent / "p2r_improve.py")}; exec(compile(head, "p2r_improve_head", "exec"), ns); globals().update(ns)
 from scipy.stats import spearmanr
-from hybrid_data import cue_feats10
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours.cues import cue_feats10
 cz = np.load(OUT / "sns_native_all_filled/cues.npz"); h, b = cz["head"], cz["body"]; hok, bok = np.isfinite(h), np.isfinite(b)
 F10 = cue_feats10(np.nan_to_num(h), np.nan_to_num(b), hok, bok, np.nan_to_num(z["pos"]), z["robot"][:, None]); ee, ss = meta.episode.values, meta.slot.values
 C10 = F10[ee, ss]; hshare = hok[ee, ss].mean(-1); bshare = bok[ee, ss].mean(-1); has_h = hshare > 0; has_b = bshare > 0

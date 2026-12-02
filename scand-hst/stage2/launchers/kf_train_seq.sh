@@ -8,7 +8,7 @@ for seed in 0 1 2; do
   while [ $(temp) -gt $COOL ]; do sleep 10; done
   echo "$(date +%T) $FW s$seed start ($(temp)C)" >> $LOG/kf_train_$FW.log
   if [ $FW = stars ]; then source ~/venvs/scand-hst/bin/activate; python stage2/stars_run.py --seed $seed --gpu $GPU --tag stars_lidar_m > $LOG/kf_stars_s$seed.log 2>&1 & P=$!
-  else source stage2/env.sh; CUDA_VISIBLE_DEVICES=$GPU python stage2/hybrid_run.py --seed $seed --tag hybrid_lidar_m > $LOG/kf_hybrid_s$seed.log 2>&1 & P=$!; fi
+  else source stage2/env.sh; CUDA_VISIBLE_DEVICES=$GPU python ours/train_encoder.py --seed $seed --tag hybrid_lidar_m > $LOG/kf_hybrid_s$seed.log 2>&1 & P=$!; fi
   while kill -0 $P 2>/dev/null; do t=$(temp); [ $t -gt $LIMIT ] && { kill $P; echo "$(date +%T) $FW KILLED at ${t}C" >> $LOG/kf_train_$FW.log; exit 1; }; sleep 5; done
   echo "$(date +%T) $FW s$seed done" >> $LOG/kf_train_$FW.log
 done

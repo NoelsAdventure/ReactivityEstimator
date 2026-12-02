@@ -9,7 +9,7 @@ job() {  # framework seed tag gpu extra...
   fw=$1; seed=$2; tag=$3; gpu=$4; shift 4
   if [ $SRC = a ]; then export S2_STORE=$B/v1_stage2/stage2_v1.npz S2_OUT=$B/v1_stage2/stage2a; else export S2_STORE=$B/v1_stage2b/stage2_v1.npz S2_OUT=$B/v1_stage2b/stage2b; fi
   if [ $fw = stars ]; then source ~/venvs/scand-hst/bin/activate; python stage2/stars_run.py --seed $seed --gpu $gpu --tag $tag "$@" > $LOG/${tag}_s$seed.log 2>&1
-  else source stage2/env.sh; CUDA_VISIBLE_DEVICES=$gpu python stage2/hybrid_run.py --seed $seed --tag $tag "$@" > $LOG/${tag}_s$seed.log 2>&1; fi
+  else source stage2/env.sh; CUDA_VISIBLE_DEVICES=$gpu python ours/train_encoder.py --seed $seed --tag $tag "$@" > $LOG/${tag}_s$seed.log 2>&1; fi
 }
 worker() {  # gpu, then job lines on stdin ("fw seed tag extra...")
   gpu=$1; while read -r fw seed tag rest; do

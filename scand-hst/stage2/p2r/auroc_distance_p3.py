@@ -11,7 +11,8 @@ from pathlib import Path
 src = (_SELF.parents[1] / "p2r_improve.py").read_text(); head = src[: src.index("res = {}")]
 ns = {"__file__": str(_SELF.parents[1] / "p2r_improve.py")}; exec(compile(head, "p2r_improve_head", "exec"), ns); globals().update({k: v for k, v in ns.items() if k != "__file__"})
 from sklearn.metrics import roc_auc_score
-from hybrid_data import cue_feats10
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours.cues import cue_feats10
 import all399_eval as AE
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 ee, ss = meta.episode.values, meta.slot.values

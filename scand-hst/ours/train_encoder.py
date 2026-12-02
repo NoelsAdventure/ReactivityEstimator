@@ -2,14 +2,15 @@
 then save frozen posterior-mean latents [muRobot | muHuman]. Same recipe as stars_run.py: AdamW lr 4.37e-4 wd 1e-4, clip 1.0, batch 32 episodes,
 beta 0 -> 0.1 over 50 epochs, uniform sampling of train episodes, early stopping on dev loss (patience 20, after the ramp). Test never read.
 
-Usage: source stage2/env.sh; CUDA_VISIBLE_DEVICES=1 python stage2/hybrid_run.py --seed 0
+Usage: source stage2/env.sh; CUDA_VISIBLE_DEVICES=1 python ours/train_encoder.py --seed 0
 """
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parents[1]))  # scand-hst/ on the path for `ours`
 import argparse, json, time
 from pathlib import Path
 import numpy as np, tensorflow as tf
 from common import OUT, T, load_store, short_store, split_indices
-from hybrid_data import add_cue_targets, add_cuevec, add_head, add_skeleton, make_batch, prefix_aug, scale
-from hybrid_model import HybridVAE
+from ours.encoder.data import add_cue_targets, add_cuevec, add_head, add_skeleton, make_batch, prefix_aug, scale
+from ours.encoder.model import HybridVAE
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--seed", type=int, default=0); ap.add_argument("--epochs", type=int, default=300)

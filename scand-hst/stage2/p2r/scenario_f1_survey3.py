@@ -12,13 +12,16 @@ Run: source ~/venvs/scand-hst/bin/activate; cd scand-hst; SNS_DIR=sns_native_all
 import sys as _sys, pathlib as _pl; _SELF = _pl.Path(__file__).resolve(); _sys.path.insert(0, str(_SELF.parents[1]))  # stage2/ on the import path (script lives in a stage2 subfolder)
 from pathlib import Path
 _t = Path("stage2/v3veto_transfer_survey.py").read_text(); exec(_t.split("res = {}")[0])
-from hybrid_data import cue_feats10
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours.cues import cue_feats10
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-V3 = ((rule.astype(bool) | ((pspd >= 0.3) & (cosv < -0.7) & (dist < 5))) & ~VETO_S).astype(int)
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours import labels as _lab, estimator as _est
+V3 = _lab.rule_v3_veto(rule, pspd, cosv, dist, bf)
 PH = []
 for k in range(3):
     Xw = np.hstack([ldw("hybrid_release_m", k), CUEW]); Xs = np.hstack([np.load(OUT / f"hybrid_release_m_s{k}" / "human_latents_sns_native_all_filled.npy"), CUES])
-    sc = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000, class_weight="balanced", C=0.3)).fit(Xw, yv3).predict_proba(Xs)[:, 1]; PH.append(run_fixed(sc)[1].astype(int))
+    sc = _est.make_classifier().fit(Xw, yv3).predict_proba(Xs)[:, 1]; PH.append(run_fixed(sc)[1].astype(int))
 F10 = cue_feats10(np.nan_to_num(hh), np.nan_to_num(bb), hok, bok, np.nan_to_num(z["pos"]), z["robot"][:, None])
 CUE10 = np.hstack([F10[ee, ss], hok[ee, ss].mean(-1)[:, None], bok[ee, ss].mean(-1)[:, None]]).astype(np.float64)
 

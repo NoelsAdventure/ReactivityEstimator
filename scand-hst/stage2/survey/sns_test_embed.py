@@ -20,8 +20,10 @@ if which == "stars":
     name = "stars"
 else:
     import tensorflow as tf
-    from hybrid_data import make_batch, scale
-    from hybrid_model import HybridVAE
+    import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+    from ours.encoder.data import make_batch, scale
+    import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+    from ours.encoder.model import HybridVAE
     m = HybridVAE(); tb = lambda i: {k: tf.constant(v) for k, v in make_batch(store, i, scale()).items()}
     m(tb(idx[:2]), training=False); m.load_weights(str(OUT / HT / "best.weights.h5"))
     out = []

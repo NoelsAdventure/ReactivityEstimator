@@ -8,7 +8,8 @@ import json
 from pathlib import Path
 src = (Path(__file__).parent / "p2r_improve.py").read_text(); head = src[: src.index("res = {}")]
 ns = {"__file__": str(Path(__file__).parent / "p2r_improve.py")}; exec(compile(head, "p2r_improve_head", "exec"), ns); globals().update(ns)
-from hybrid_data import cue_feats10
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours.cues import cue_feats10
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 ee, ss = meta.episode.values, meta.slot.values
 cz = np.load(OUT / "sns_native_all_filled/cues.npz"); hh, bb = cz["head"], cz["body"]; hok, bok = np.isfinite(hh), np.isfinite(bb)

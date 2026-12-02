@@ -16,6 +16,8 @@ _t = Path("stage2/v3veto_transfer_survey.py").read_text(); exec(_t.split("res = 
 from scand_hst.mt.classify_table import circ_interp
 from scand_hst import match_core as mc
 from p2r_data import rule_v2
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours import labels as _lab, estimator as _est
 D2 = Path("/home/nail/Noel/social-nav/datasets/scand_stars_aligned"); TLD = D2 / "v1_stage2/timeline"; DTN = int(round(0.2569e9))
 
 def yaw_tracks(obs):
@@ -52,19 +54,20 @@ def window_feats(w, zt, obs):
     return F, BF
 
 def rule_v3(w, zt, BF):
-    ee_, ss_ = w.episode.values, w.slot.values; N_ = len(w); r2 = np.zeros(N_, bool); ho = np.zeros(N_, bool); sw = np.zeros(N_, bool)
+    ee_, ss_ = w.episode.values, w.slot.values; N_ = len(w); r2 = np.zeros(N_, bool); ho = np.zeros(N_, bool); sw = np.zeros(N_, bool); SP = np.zeros(N_); CV = np.zeros(N_); DD = np.zeros(N_)
     for i, (e, s_) in enumerate(zip(ee_, ss_)):
         r = zt["robot"][e, :, :2].astype(float); p = zt["pos"][e, s_, :, :2].astype(float); t = zt["t_s"][e].astype(float)
         r2[i] = rule_v2(r[None, :10], p[None, :10])[0]
         k = int(np.where(t >= t[-1] - 0.8)[0][0]); dt = t[-1] - t[k]; pv = (p[-1] - p[k]) / dt; rv = (r[-1] - r[k]) / dt; d = np.linalg.norm(p[-1] - r[-1])
-        sp = np.linalg.norm(pv); cv_ = (pv @ rv) / (sp * np.linalg.norm(rv) + 1e-6); ho[i] = (sp >= 0.3) & (cv_ < -0.7) & (d < 5); sw[i] = (sp >= 0.3) & (cv_ > 0.7)
+        sp = np.linalg.norm(pv); cv_ = (pv @ rv) / (sp * np.linalg.norm(rv) + 1e-6); ho[i] = (sp >= 0.3) & (cv_ < -0.7) & (d < 5); sw[i] = (sp >= 0.3) & (cv_ > 0.7); SP[i], CV[i], DD[i] = sp, cv_, d
     veto = np.isnan(BF) | (BF < -0.5) | sw
-    return ((r2 | ho) & ~veto).astype(int), r2.astype(int), ho.astype(int), veto.astype(int)
+    v3 = _lab.rule_v3_veto(r2, SP, CV, DD, BF)
+    return v3, r2.astype(int), ho.astype(int), veto.astype(int)
 
 # models: fitted on the 3,672 heuristic people with rule-v3 + veto labels
 MODS = []
 for k in range(3):
-    Xw = np.hstack([ldw("hybrid_release_m", k), CUEW]); MODS.append(make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000, class_weight="balanced", C=0.3)).fit(Xw, yv3))
+    Xw = np.hstack([ldw("hybrid_release_m", k), CUEW]); MODS.append(_est.make_classifier().fit(Xw, yv3))
 # threshold from the survey (seed-mean score on all 399, optimistic)
 ssv = np.mean([MODS[k].predict_proba(np.hstack([np.load(OUT / f"hybrid_release_m_s{k}" / "human_latents_sns_native_all_filled.npy"), CUES]))[:, 1] for k in range(3)], 0)
 thr = float(choose_thr(ssv, y)); print("survey-chosen threshold (all 399, seed-mean)", round(thr, 3), "F1 there", round(f1(y, (ssv >= thr).astype(int)), 3))

@@ -1,9 +1,11 @@
-"""Parity fixture, TensorFlow side: load the PyTorch decoder weights into hybrid_model.Decoder and compare recon-loss pieces, KL and total."""
+"""Parity fixture, TensorFlow side: load the PyTorch decoder weights into ours.encoder.model.Decoder and compare recon-loss pieces, KL and total."""
 import sys as _sys, pathlib as _pl; _SELF = _pl.Path(__file__).resolve(); _sys.path.insert(0, str(_SELF.parents[1]))  # stage2/ on the import path (script lives in a stage2 subfolder)
 import numpy as np, tensorflow as tf
 from common import OUT, load_store
-from hybrid_data import edge_targets
-from hybrid_model import Decoder, stars_loss
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours.encoder.data import edge_targets
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours.encoder.model import Decoder, stars_loss
 
 f = np.load(OUT / "parity_fixture.npz"); st = load_store()
 idx, n = f["idx"], f["n"]; B, A = len(idx), int(n.max())

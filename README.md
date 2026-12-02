@@ -2,13 +2,14 @@
 
 Research workspace for **estimating how pedestrians react to a mobile robot** (does a person *avoid* the robot?) from robot-mounted camera and LiDAR data. It combines the SCAND robot dataset, the SocialNav-SUB human survey labels, the STARS interaction encoder and Google's Human Scene Transformer (HST).
 
-Our own method code is in [`scand-hst/`](scand-hst/README.md). The other code folders are upstream projects that you clone yourself (not part of this repo; see Getting started).
+**Our method is in [`scand-hst/ours/`](scand-hst/ours/README.md)**; the rest of [`scand-hst/`](scand-hst/README.md) is data preparation, baselines and analyses. The other code folders are upstream projects that you clone yourself (not part of this repo; see Getting started).
 
 ## Layout
 
 ```
 social-nav/
-  scand-hst/                 our method: SCAND + HST + STARS pipeline, analyses, results (see scand-hst/README.md)
+  scand-hst/                 SCAND + HST + STARS pipeline, analyses, results (see scand-hst/README.md)
+    ours/                    OUR METHOD: Hybrid encoder, heuristic label, visual cues, estimator (see scand-hst/ours/README.md)
   stars/                     (clone yourself) ut-amrl/stars, STARS paper code (GNN-VAE + linear probes)
   human-scene-transformer/   (clone yourself) google-research/human-scene-transformer
   scand-hst/third_party/multi-transmotion/   (clone yourself) vita-epfl/multi-transmotion

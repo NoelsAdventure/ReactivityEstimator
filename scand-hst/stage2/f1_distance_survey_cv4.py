@@ -8,7 +8,8 @@ Run: source ~/venvs/scand-hst/bin/activate; cd scand-hst; SNS_DIR=sns_native_all
 import json
 from pathlib import Path
 _s = Path("stage2/scenario_heuristic.py").read_text(); exec(_s.split("GA, GB, GC")[0].replace("Path(__file__)", 'Path("stage2/scenario_heuristic.py").resolve()'))
-from hybrid_data import cue_feats10
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours.cues import cue_feats10
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 _v = Path("stage2/f1_distance_survey_variants.py").read_text(); exec(_v[_v.index("def sns_heuristic"):_v.index("SNSH = sns_heuristic()")])
 F10 = cue_feats10(np.nan_to_num(hh), np.nan_to_num(bb), hok, bok, np.nan_to_num(z["pos"]), z["robot"][:, None])
@@ -17,7 +18,9 @@ bf = np.full(N, np.nan)
 for i, (e, s_) in enumerate(zip(ee, ss)):
     ob = np.where(bok[e, s_])[0]
     if len(ob): j = ob[-1]; p_ = z["pos"][e, s_, j, :2]; r_ = z["robot"][e, j, :2]; bf[i] = np.cos(bb[e, s_, j] - np.arctan2(r_[1] - p_[1], r_[0] - p_[0]))
-V3 = ((rule.astype(bool) | ((pspd >= 0.3) & (cosv < -0.7) & (dist < 5))) & ~(np.isnan(bf) | (bf < -0.5) | sameway)).astype(int); SNSH = sns_heuristic()
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours import labels as _lab, estimator as _est
+V3 = _lab.rule_v3_veto(rule, pspd, cosv, dist, bf); SNSH = sns_heuristic()
 FCL = np.load(OUT.parent.parent / "v1_stage2_fc/stage2a/hybrid_fc_s0/human_latents_sns_native_all_filled.npy").astype(np.float64)
 X = {"STARS": LAT["STARS"], "Hybrid": LAT["hybrid"], "Hybrid + visual cues": [np.hstack([L, CUE]) for L in LAT["hybrid"]], "Hybrid + HST forecast": [FCL]}
 P = {n: [run_lr([x])[1] for x in xs] for n, xs in X.items()}

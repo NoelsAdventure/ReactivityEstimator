@@ -20,9 +20,11 @@ for n, lst in MODELS.items():
     for d_, run, cue in lst:
         Xw, Xs = ldf(d_, run)
         if cue: Xw, Xs = np.hstack([Xw, CUEW]), np.hstack([Xs, CUES])
-        sc = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000, class_weight="balanced", C=0.3)).fit(Xw, yv3).predict_proba(Xs)[:, 1]
+        sc = _est.make_classifier().fit(Xw, yv3).predict_proba(Xs)[:, 1]
         PR[n].append(run_fixed(sc)[1].astype(int))
-RULE = ((rule.astype(bool) | ((pspd >= 0.3) & (cosv < -0.7) & (dist < 5))) & ~VETO_S).astype(int)
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours import labels as _lab, estimator as _est
+RULE = _lab.rule_v3_veto(rule, pspd, cosv, dist, bf)
 dd = np.linalg.norm(z["pos"][ee, ss, -1, :2] - z["robot"][ee, -1, :2], axis=1); edges = np.array([0, 2, 3, 4, 5, 100]); b = np.digitize(dd, edges) - 1; NB = 5
 names = ["0–2", "2–3", "3–4", "4–5", ">5"]
 import os

@@ -2,8 +2,10 @@
 import sys as _sys, pathlib as _pl; _SELF = _pl.Path(__file__).resolve(); _sys.path.insert(0, str(_SELF.parents[1]))  # stage2/ on the import path (script lives in a stage2 subfolder)
 import numpy as np, tensorflow as tf
 from common import load_store, split_indices
-from hybrid_data import make_batch, scale
-from hybrid_model import HybridVAE
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours.encoder.data import make_batch, scale
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours.encoder.model import HybridVAE
 
 st = load_store(); sp = split_indices(st); s = scale(); m = HybridVAE()
 idx = sp["dev"][:8]

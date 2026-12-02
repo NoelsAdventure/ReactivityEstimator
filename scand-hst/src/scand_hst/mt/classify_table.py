@@ -27,24 +27,8 @@ ROOT = OUT_DEFAULT.parents[2] / "scand-hst"
 sys.path.insert(0, str(ROOT / "stage2"))
 
 
-def circ_interp(tg, t, a):
-    return np.arctan2(np.interp(tg, t, np.sin(a)), np.interp(tg, t, np.cos(a)))
-
-
-def camera_feats(meta, z):
-    F = np.zeros((len(meta), 12), np.float32); cache = {}
-    for i, (rec, trk, t0, tgt) in enumerate(zip(z["rec"], z["track"], z["t0_ns"], z["target"])):
-        key = (int(rec))
-        if key not in cache:
-            d = pd.read_parquet(TRK / f"rec{rec}" / "tracks.parquet").sort_values(["vtrack", "t_ns"]); cache[key] = {k: g for k, g in d.groupby("vtrack")}
-        g = cache[key][int(trk)]; t = g.t_ns.values * 1e-9; tg = t0 * 1e-9 + GRID
-        by = circ_interp(tg, t, np.nan_to_num(g.body_yaw.values) + g.rob_a.values); hy = circ_interp(tg, t, np.nan_to_num(g.head_yaw.values) + g.rob_a.values)
-        px, py = tgt[:10, 0], tgt[:10, 1]; rx, ry = np.interp(tg, t, g.rob_x.values), np.interp(tg, t, g.rob_y.values)
-        brg = np.arctan2(ry - py, rx - px); walk = np.arctan2(py[-1] - py[-5], px[-1] - px[-5])
-        rel = [by - brg, hy - brg]
-        F[i] = [np.cos(rel[0][-1]), np.sin(rel[0][-1]), np.cos(rel[1][-1]), np.sin(rel[1][-1]), np.cos(rel[0]).mean(), np.sin(rel[0]).mean(), np.cos(rel[1]).mean(), np.sin(rel[1]).mean(),
-                np.cos(by[-1] - hy[-1]), np.sin(by[-1] - hy[-1]), np.cos(by[-1] - walk), np.sin(by[-1] - walk)]
-    return F
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours.cues import circ_interp, camera_feats_heuristic as camera_feats  # noqa: E402,F401  (moved to ours/cues.py)
 
 
 def cv(X, y, g, proba=False):

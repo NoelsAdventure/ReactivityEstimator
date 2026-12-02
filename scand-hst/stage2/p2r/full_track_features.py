@@ -20,7 +20,9 @@ bf = np.full(N, np.nan)
 for i, (e, s_) in enumerate(zip(ee, ss)):
     ob = np.where(bok[e, s_])[0]
     if len(ob): j = ob[-1]; p_ = z["pos"][e, s_, j, :2]; r_ = z["robot"][e, j, :2]; bf[i] = np.cos(bb[e, s_, j] - np.arctan2(r_[1] - p_[1], r_[0] - p_[0]))
-V3 = ((rule.astype(bool) | ((pspd >= 0.3) & (cosv < -0.7) & (dist < 5))) & ~(np.isnan(bf) | (bf < -0.5) | sameway)).astype(int)
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours import labels as _lab, estimator as _est
+V3 = _lab.rule_v3_veto(rule, pspd, cosv, dist, bf)
 F = pd.DataFrame(index=range(N), columns=["pre_cpa", "act_min", "gain", "dev", "dmin_all"], dtype=float)
 for i, q in enumerate(meta.itertuples()):
     g = G.get((q.clip, q.person))

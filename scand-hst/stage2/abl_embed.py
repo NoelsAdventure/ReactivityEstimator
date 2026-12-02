@@ -15,8 +15,10 @@ if fw == "stars":
     m = S.build_model(dev, latent=int(rj.get("latent", 128))); m.load_state_dict(torch.load(OUT / run / "best.pt", map_location=dev)); lat = S.latents(m, store, idx, dev)
 else:
     import tensorflow as tf
-    from hybrid_data import head_input, make_batch, scale, standardise_skel
-    from hybrid_model import HybridVAE
+    import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+    from ours.encoder.data import head_input, make_batch, scale, standardise_skel
+    import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+    from ours.encoder.model import HybridVAE
     if rj.get("head") or rj.get("skeleton"):
         cf = OUT / SD / "cues.npz"; CM = os.environ.get("CUE_MODE", "none")   # none | mask (hide skeleton and head) | shuffle (cues of another person)
         if cf.exists(): cz = np.load(cf); skel_raw, hh = cz["skel"], cz["head"]
@@ -29,7 +31,8 @@ else:
         if rj.get("head"): store["head_x"] = head_input(np.nan_to_num(hh), np.isfinite(hh) & (CM != "mask"))
         if rj.get("skeleton"): store["skel_x"] = standardise_skel(skel_raw) if CM != "mask" else np.full(skel_raw.shape, np.nan, np.float32)
     if rj.get("cuevec"):
-        from hybrid_data import cue_feats10, cuevec_array, cuevec_stats
+        import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+        from ours.encoder.data import cue_feats10, cuevec_array, cuevec_stats
         from common import load_store
         CM2 = os.environ.get("CUE_MODE", "none"); cz2 = np.load(OUT / SD / "cues.npz"); h2, b2 = cz2["head"].copy(), cz2["body"].copy(); ee2, ss2 = np.where(store["person_valid"]); pm2 = np.random.default_rng(0).permutation(len(ee2))
         if CM2 == "shuffle": h2[ee2, ss2], b2[ee2, ss2] = h2[ee2[pm2], ss2[pm2]], b2[ee2[pm2], ss2[pm2]]

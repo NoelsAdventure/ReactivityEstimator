@@ -5,8 +5,10 @@ import sys
 sys.path.insert(0, "stage2")
 import numpy as np, tensorflow as tf
 for g in tf.config.list_physical_devices("GPU"): tf.config.experimental.set_memory_growth(g, True)
-from hybrid_model import HybridVAE
-from hybrid_data import make_batch, scale
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours.encoder.model import HybridVAE
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
+from ours.encoder.data import make_batch, scale
 from common import load_store, split_indices, OUT
 import aci_attn_tf as AT
 st = load_store(); sp = split_indices(st); s = scale(); idx = sp["dev"][:24]; ok = []

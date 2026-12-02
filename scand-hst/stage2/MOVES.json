@@ -135,5 +135,9 @@
  "unified_tiers.sh": "launchers/unified_tiers.sh",
  "v3veto_transfer_plot.py": "p2r/v3veto_transfer_plot.py",
  "val_f1.py": "p2r/val_f1.py",
- "veto_heuristic_eval.py": "p2r/veto_heuristic_eval.py"
+ "veto_heuristic_eval.py": "p2r/veto_heuristic_eval.py",
+ "hybrid_backbone.py": "../ours/encoder/backbone.py",
+ "hybrid_model.py": "../ours/encoder/model.py",
+ "hybrid_data.py": "../ours/encoder/data.py",
+ "hybrid_run.py": "../ours/train_encoder.py"
 }

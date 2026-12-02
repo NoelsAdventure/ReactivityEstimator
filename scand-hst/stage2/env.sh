@@ -6,4 +6,4 @@ SP=$(python -c "import site;print(site.getsitepackages()[0])")
 export LD_LIBRARY_PATH=$(ls -d $SP/nvidia/*/lib | tr '\n' ':')$LD_LIBRARY_PATH
 export TF_USE_LEGACY_KERAS=1
 export TF_CPP_MIN_LOG_LEVEL=2
-export PYTHONPATH=/home/nail/Noel/social-nav/human-scene-transformer:/home/nail/Noel/social-nav/scand-hst/stage2:$PYTHONPATH
+export PYTHONPATH=/home/nail/Noel/social-nav/human-scene-transformer:/home/nail/Noel/social-nav/scand-hst:/home/nail/Noel/social-nav/scand-hst/stage2:$PYTHONPATH
