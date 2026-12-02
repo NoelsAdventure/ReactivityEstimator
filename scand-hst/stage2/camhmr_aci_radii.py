@@ -18,7 +18,7 @@ import json
 from pathlib import Path
 import numpy as np, pandas as pd
 
-WS = Path("/home/nail/Noel/social-nav"); B = WS / "datasets/scand_stars_aligned"; R0 = WS / "scand-hst/reports"
+WS = Path(__file__).resolve().parents[2]; B = WS / "datasets/scand_stars_aligned"; R0 = WS / "scand-hst/reports"
 ALPHA = 0.10; GRID = [0.001, 0.003, 0.01, 0.03, 0.1]; EDGES = np.array([0, 3, 5, 8, 20, 1e9]); G = len(EDGES) - 1
 GN = ["0-3", "3-5", "5-8", "8-20", "20+"]
 

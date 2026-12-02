@@ -28,4 +28,4 @@ print("\nFALSE POSITIVES n=%d (top 12)"%len(fp)); print(fp[cols].head(12).round(
 print("\nFALSE NEGATIVES n=%d (lowest 12)"%len(fn)); print(fn[cols].head(12).round(2).to_string())
 for nm,g in (("FP",fp),("FN",fn),("TP",d[(d.pred==1)&(d.y==1)]),("TN",d[(d.pred==0)&(d.y==0)])):
     print(nm,len(g),"median pa0 %.2f  rule-fires %.2f  median cpa %.2f closing %.2f dist %.1f"%(g.pa0.median(),g.rule.mean(),g.cpa.median(),g.closing.median(),g.dist.median()), ("obs_steps %.1f"%g.observed_raw_steps.median()) if "observed_raw_steps" in g else "")
-d.to_csv("/tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/errors.csv",index=False)
+d.to_csv(str(_SELF.parents[3] / "scand-hst/reports/scratch_errors.csv"),index=False)

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Waits for the 2A cue encoders (mshc, mshd, mshcd; 3 seeds), embeds them with real / masked / shuffled cues and runs the cue test (seeds 0-2); then waits for the architecture ablations and scores them on all 399 people.
-cd /home/nail/Noel/social-nav/scand-hst; LOG=/tmp/abl_logs/post_train_eval.log; B=$(cd ../datasets/scand_stars_aligned && pwd); O=$B/v1_stage2/stage2a; A2=$B/v1_stage2/stage2_v1.npz
+cd "$(dirname "$0")/../.."; LOG=/tmp/abl_logs/post_train_eval.log; B=$(cd ../datasets/scand_stars_aligned && pwd); O=$B/v1_stage2/stage2a; A2=$B/v1_stage2/stage2_v1.npz
 emb_h() { ( export PYTHONPATH=src; source stage2/env.sh; CUDA_VISIBLE_DEVICES=${GPUE:-1} S2_STORE=$A2 S2_OUT=$O CUE_MODE=${3:-none} SNS_DIR=${4:-sns_native_all} python stage2/abl_embed.py hybrid $1 2>&1 | grep -v -i "warn\|^20\|^I0\|^W0" | tail -1 ) >> $LOG 2>&1; }
 emb_s() { ( source ~/venvs/scand-hst/bin/activate; export PYTHONPATH=src; CUDA_VISIBLE_DEVICES=${GPUE:-1} S2_STORE=$A2 S2_OUT=$O SNS_DIR=sns_native_all_filled python stage2/abl_embed.py stars $1 2>&1 | grep -v -i warn | tail -1 ) >> $LOG 2>&1; }
 ready() { for r in "$@"; do [ -f $O/$r/run.json ] || return 1; done; return 0; }

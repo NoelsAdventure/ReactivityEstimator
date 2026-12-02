@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-DS = Path("/home/nail/Noel/social-nav/datasets/scand_stars_aligned/v1_mt"); R0 = Path(__file__).resolve().parent.parent / "reports"
+DS = (Path(__file__).resolve().parents[2] / "datasets/scand_stars_aligned/v1_mt"); R0 = Path(__file__).resolve().parent.parent / "reports"
 IN = Path(os.environ.get("ACI_IN", DS / "traj_aci_forecasts.npz")); TAG = os.environ.get("ACI_TAG", ""); DATA = os.environ.get("ACI_DATA", "SCAND LiDAR tracks"); ONLY_POOLED = os.environ.get("ACI_POOLED_ONLY", "0") == "1"; LABNOTE = os.environ.get("ACI_LABNOTE", "rule-v2 heuristic from the observed 1.8 s")
 z = np.load(IN); rec, spl, tiss, err, d, y, trk = z["rec"], z["split"], z["t_issue_ns"], z["err"], z["dist"], z["avoid_rulev2"].astype(int), z["track"]
 H = z["horizons_s"]; NH = len(H); V = np.isfinite(err); HL = [f"{h:.3g}" for h in H]; ALPHA = 0.10; D_MAX = 20.0; INR = d <= D_MAX

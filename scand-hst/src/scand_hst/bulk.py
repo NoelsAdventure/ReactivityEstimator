@@ -12,6 +12,7 @@ size, then tracked with nearest-neighbour matching; neither is verified as a per
 the odom `body` origin (no base_link<->body TF recorded). No gaze is estimated.
 Usage: python -m scand_hst.bulk --recording 67 [--gpu 0] [--stride 3] [--max-seconds 30]
 """
+from scand_hst import paths as _P  # noqa: E402
 
 import argparse
 import json
@@ -32,7 +33,7 @@ from .calib_k import backproject
 
 WS = Path(__file__).resolve().parents[3]
 OUT = WS / "datasets" / "scand_stars_aligned" / "v1_bulk"
-DETECTOR = Path("/home/nail/Documents/TRAN2026/ultralytics/yolo12m.pt")
+DETECTOR = _P.YOLO12M
 CAL = json.loads((WS / "scand-hst" / "reports" / "camera_calibration_known_K.json").read_text())
 CALP = (CAL["params"]["camera_height_m"], CAL["params"]["pitch_down_rad"], CAL["params"]["yaw_rad"])
 STRIDE = 3

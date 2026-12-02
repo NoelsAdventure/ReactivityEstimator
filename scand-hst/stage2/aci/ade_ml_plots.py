@@ -10,7 +10,7 @@ sys.path.insert(0, str(_SELF.parents[1]))
 from common import load_store
 from p2r_data import rule_v2
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-R0 = _SELF.parents[3] / "reports"; TL = Path("/home/nail/Noel/social-nav/datasets/scand_stars_aligned/v1_stage2/timeline")
+R0 = _SELF.parents[3] / "reports"; TL = (_SELF.parents[3] / "datasets/scand_stars_aligned/v1_stage2/timeline")
 edges = np.array([0, 2, 3, 4, 5, 6, 8, 100]); names = [f"{edges[i]:g}–{edges[i+1]:g}" for i in range(6)] + ["8+"]
 def fig(d, ade, y, title, out, minn):
     b = np.digitize(d, edges) - 1

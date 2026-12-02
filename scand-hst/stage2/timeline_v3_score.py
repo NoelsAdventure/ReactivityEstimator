@@ -18,7 +18,7 @@ from scand_hst import match_core as mc
 from p2r_data import rule_v2
 import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
 from ours import labels as _lab, estimator as _est
-D2 = Path("/home/nail/Noel/social-nav/datasets/scand_stars_aligned"); TLD = D2 / "v1_stage2/timeline"; DTN = int(round(0.2569e9))
+D2 = (Path(__file__).resolve().parents[2] / "datasets/scand_stars_aligned"); TLD = D2 / "v1_stage2/timeline"; DTN = int(round(0.2569e9))
 
 def yaw_tracks(obs):
     """per (clip, person): obs rows with HMR2 body/head yaw (odom) and robot pose, from the v2_best box nearest the track position on the same image."""

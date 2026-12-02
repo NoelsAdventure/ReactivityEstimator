@@ -8,7 +8,7 @@ import sys as _sys, pathlib as _pl; _SELF = _pl.Path(__file__).resolve(); _sys.p
 import os, sys
 from pathlib import Path
 import numpy as np, pandas as pd, gin, tensorflow as tf
-WS = Path("/home/nail/Noel/social-nav"); DS = WS / "datasets/scand_stars_aligned"; CK = WS / "datasets/jrdb/hst_checkpoints"; CKD, CKN = "jrdb_no_keypoints", "ckpt-30"
+WS = _SELF.parents[3]; DS = WS / "datasets/scand_stars_aligned"; CK = WS / "datasets/jrdb/hst_checkpoints"; CKD, CKN = "jrdb_no_keypoints", "ckpt-30"
 sys.path.insert(0, str(WS / "scand-hst/stage2"))
 from common import load_store, split_indices
 from p2r_data import rule_v2

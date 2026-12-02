@@ -3,12 +3,13 @@ on SCAND Velodyne scans. Run in ~/venvs/lidardets (not the scand-hst venv).
 Input: one /velodyne_points scan (record time t_ns), points in the Velodyne frame (x forward, y left, z up = CODa's sensor-frame convention), xyz only (the config's used_feature_list is x, y, z), no SHIFT_COOR (that shift is for JRDB / nuScenes targets), no sweep accumulation.
 Output: parquet with one row per kept box (all 56 classes, class name, score >= 0.1): t_ns, scan, cls, score, x, y, z, l, w, h, yaw (Velodyne frame, x y z = box centre).
 Usage: python -m scand_hst.coda_detect REC T0_NS T1_NS OUT.parquet [--gpu 0]   (PYTHONPATH must contain scand-hst/src only for bag_inventory; this file needs only rosbags, numpy, pcdet)"""
+from scand_hst import paths as _P  # noqa: E402
 import argparse, os, sys, time
 from pathlib import Path
 import numpy as np, pandas as pd
 
 CODA = Path.home() / "lidar_work/coda-models"; CKPT = Path.home() / "lidar_work/ckpts/coda16_allclass_bestoracle.pth"; CFG = "cfgs/da-coda-coda_models/waymocenterhead/pvrcnn_allclass16full_finetune_headfull.yaml"
-BAG_DIR = Path("/home/nail/Noel/social-nav/datasets/scand")
+BAG_DIR = (_P.DATA / "scand")
 
 
 def find_bag(rec):

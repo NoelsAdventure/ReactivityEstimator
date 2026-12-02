@@ -9,7 +9,7 @@ Label (person->robot heuristic, rule-v2 in seconds): constant-velocity closest a
 Run: source stage2/env.sh; cd ../human-scene-transformer; CUDA_VISIBLE_DEVICES=1 PYTHONPATH=$PWD:../scand-hst/stage2 python ../scand-hst/stage2/traj_aci_export.py"""
 from pathlib import Path
 import numpy as np, gin, tensorflow as tf
-WS = Path("/home/nail/Noel/social-nav"); DS = WS / "datasets/scand_stars_aligned"; CK = WS / "datasets/jrdb/hst_checkpoints"; CKD, CKN = "jrdb_no_keypoints", "ckpt-30"
+WS = Path(__file__).resolve().parents[2]; DS = WS / "datasets/scand_stars_aligned"; CK = WS / "datasets/jrdb/hst_checkpoints"; CKD, CKN = "jrdb_no_keypoints", "ckpt-30"
 A, TT, DT = 21, 19, 1 / 3; HSTEP = [3, 6, 12]; HFRAME = [14, 19, 29]; HSEC = [1.0, 2.0, 4.0]; T_ISS = 1.8
 for g in tf.config.list_physical_devices("GPU"): tf.config.experimental.set_memory_growth(g, True)
 from human_scene_transformer.model import model as hst_model, model_params

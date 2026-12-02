@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from scand_hst import match_core as mc
-D = Path("/home/nail/Noel/social-nav/datasets/scand_stars_aligned/v1_stage2/timeline"); DT = 1 / 3
+D = (Path(__file__).resolve().parents[2] / "datasets/scand_stars_aligned/v1_stage2/timeline"); DT = 1 / 3
 o = pd.read_parquet(D / "obs.parquet"); P = pd.read_csv(D / "people.csv"); o = o[o.src != "sns"]
 H, F, Rr, meta = [], [], [], []
 for (clip, person), g in o.groupby(["clip", "person"]):

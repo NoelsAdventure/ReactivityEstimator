@@ -2,7 +2,7 @@
 
 Research workspace for **estimating how pedestrians react to a mobile robot** (does a person *avoid* the robot?) from robot-mounted camera and LiDAR data. It combines the SCAND robot dataset, the SocialNav-SUB human survey labels, the STARS interaction encoder and Google's Human Scene Transformer (HST).
 
-**Our method is in [`scand-hst/ours/`](scand-hst/ours/README.md)**; the rest of [`scand-hst/`](scand-hst/README.md) is data preparation, baselines and analyses. The other code folders are upstream projects that you clone yourself (not part of this repo; see Getting started).
+**Our method is in [`scand-hst/ours/`](scand-hst/ours/README.md)**. To rebuild every result from public downloads, see [REPRODUCE.md](REPRODUCE.md); the rest of [`scand-hst/`](scand-hst/README.md) is data preparation, baselines and analyses. The other code folders are upstream projects that you clone yourself (not part of this repo; see Getting started).
 
 ## Layout
 
@@ -31,7 +31,7 @@ git -C stars apply ../patches/stars-local-changes.patch
 git -C human-scene-transformer apply ../patches/human-scene-transformer-local-changes.patch
 ```
 
-Then get the data (see [`datasets/README.md`](datasets/README.md)) and set up the environments in [`scand-hst/README.md`](scand-hst/README.md#environments).
+`bash scand-hst/reproduce/00_envs.sh` does these clones and builds all Python environments. Then download the data and weights (`bash scand-hst/reproduce/01_download.sh`, see [`datasets/README.md`](datasets/README.md)) and follow [REPRODUCE.md](REPRODUCE.md) to rebuild the visual cues, retrain every model and regenerate every result.
 
 ## What is not in git
 

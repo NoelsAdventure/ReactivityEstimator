@@ -6,7 +6,7 @@ import os, sys, shutil
 from pathlib import Path
 import numpy as np, gin, tensorflow as tf
 
-WS = Path("/home/nail/Noel/social-nav"); DS = WS / "datasets/scand_stars_aligned"; SRC = DS / "v1_stage2"; DST = DS / "v1_stage2_fc"
+WS = Path(__file__).resolve().parents[2]; DS = WS / "datasets/scand_stars_aligned"; SRC = DS / "v1_stage2"; DST = DS / "v1_stage2_fc"
 CK = WS / "datasets/jrdb/hst_checkpoints"; CKD = "jrdb_no_keypoints"; CKN = "ckpt-30"
 H_HIST, H_FUT, DT = 6, 12, 1 / 3
 A = 21

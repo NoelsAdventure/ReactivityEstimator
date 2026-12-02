@@ -3,7 +3,7 @@
 Per clip (10 bag frames): camera frame with released box, BlazePose skeleton, head (face seen) or body (no face) yaw
 (camera frame only), released robot-frame positions top-down, and the human labels (robot->person / person->robot).
 Outputs under datasets/scand_stars_aligned/v0_pilot/sns_all/ and reports/sns_all_clips.mp4.
-Usage: python -m scand_hst.sns_video [--render-only]
+Usage: python -m scand_hst.sns_video [--render-only | --no-render]   (--no-render: features only, no preview video; the video needs v0_pilot/labels.jsonl from `build --pilot`)
 """
 
 import json
@@ -105,7 +105,7 @@ def render_clip(clip, tmp):
     return paths
 
 
-def main(render_only=False):
+def main(render_only=False, no_render=False):
     (OUT / "rows").mkdir(parents=True, exist_ok=True)
     clips = sorted(p.name for p in (SNS / "front_view").iterdir() if p.is_dir())
     if not render_only:
@@ -113,6 +113,8 @@ def main(render_only=False):
             if not (OUT / "rows" / f"{c}.parquet").exists():
                 pd.DataFrame(sns_window(c, OUT)).to_parquet(OUT / "rows" / f"{c}.parquet", index=False)
             print(i + 1, c, flush=True)
+    if no_render:
+        return
     tmp = AL / "overlays" / "sns_all"
     tmp.mkdir(parents=True, exist_ok=True)
     paths = []
@@ -124,4 +126,4 @@ def main(render_only=False):
 
 
 if __name__ == "__main__":
-    main("--render-only" in sys.argv)
+    main("--render-only" in sys.argv, "--no-render" in sys.argv)

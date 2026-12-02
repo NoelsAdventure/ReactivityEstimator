@@ -14,7 +14,7 @@ import json
 from pathlib import Path
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-DS = Path("/home/nail/Noel/social-nav/datasets/scand_stars_aligned/v1_mt"); R0 = Path(__file__).resolve().parent.parent / "reports"
+DS = (Path(__file__).resolve().parents[2] / "datasets/scand_stars_aligned/v1_mt"); R0 = Path(__file__).resolve().parent.parent / "reports"
 import os
 IN = Path(os.environ.get("ACI_IN", DS / "traj_aci_forecasts.npz")); TAG = os.environ.get("ACI_TAG", ""); HMAX = float(os.environ.get("ACI_HMAX", "99"))
 z = np.load(IN); HK = np.where(z["horizons_s"] <= HMAX)[0]   # ACI_HMAX drops long horizons (STARS: 2.67 s is reached by only 41% of people)

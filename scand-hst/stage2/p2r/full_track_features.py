@@ -14,7 +14,7 @@ from pathlib import Path
 _s = Path("stage2/scenario_heuristic.py").read_text(); exec(_s.split("GA, GB, GC")[0].replace("Path(__file__)", 'Path("stage2/scenario_heuristic.py").resolve()'))
 from sklearn.metrics import roc_auc_score
 from scand_hst import match_core as mc
-Bp = Path("/home/nail/Noel/social-nav/datasets/scand_stars_aligned"); obs = pd.read_parquet(Bp / "v1_stage2/timeline_all399/obs.parquet")
+Bp = (_SELF.parents[3] / "datasets/scand_stars_aligned"); obs = pd.read_parquet(Bp / "v1_stage2/timeline_all399/obs.parquet")
 G = {k: d.sort_values("t_ns") for k, d in obs.groupby(["clip", "person"])}
 bf = np.full(N, np.nan)
 for i, (e, s_) in enumerate(zip(ee, ss)):

@@ -1,7 +1,7 @@
 """Assemble v1_stage2_fc/stage2_v1.npz (T=32) from the released store + forecast_raw.npz (see hst_forecast_store.py)."""
 from pathlib import Path
 import numpy as np, os
-WS = Path("/home/nail/Noel/social-nav"); SRC = WS / "datasets/scand_stars_aligned/v1_stage2"; DST = WS / "datasets/scand_stars_aligned/v1_stage2_fc"
+WS = Path(__file__).resolve().parents[2]; SRC = WS / "datasets/scand_stars_aligned/v1_stage2"; DST = WS / "datasets/scand_stars_aligned/v1_stage2_fc"
 z = np.load(SRC / "stage2_v1.npz"); st = {k: z[k] for k in z.files}; f = np.load(DST / "forecast_raw.npz")["fcst"]   # [E,21,12,2]
 E, P, T0, K = st["pos"].shape[0], 21, 20, 12; pv = st["person_valid"]
 # heading of forecast rows: direction of the predicted step, held below 2 cm

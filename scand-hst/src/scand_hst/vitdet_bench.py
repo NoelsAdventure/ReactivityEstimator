@@ -1,5 +1,6 @@
 """Speed and fidelity of ViTDet-H variants on 40 SNS bag frames (fp32 per image = what produced the SNS comparison; fp16 / bf16 autocast; batch of 4): frames per second, and person boxes (score > 0.8) against the fp32 boxes.
 Usage (phalp venv): CUDA_VISIBLE_DEVICES=1 python -m scand_hst.vitdet_bench"""
+from scand_hst import paths as _P  # noqa: E402
 import time, glob
 import cv2, numpy as np, torch
 from scipy.optimize import linear_sum_assignment
@@ -7,7 +8,7 @@ from detectron2.data import transforms as T
 from .sns_det_run import build as build_det
 from .sns_det_score import iou_mat
 
-det, _ = build_det("vitdet"); frames = sorted(glob.glob("/home/nail/Noel/social-nav/scand-hst/reports/sns_det/bagframes/*/*.jpg"))[::15][:40]; imgs = [cv2.imread(f) for f in frames]
+det, _ = build_det("vitdet"); frames = sorted(glob.glob(str(_P.REPORTS / "sns_det/bagframes/*/*.jpg")))[::15][:40]; imgs = [cv2.imread(f) for f in frames]
 
 
 def prep(img):

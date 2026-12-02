@@ -18,7 +18,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 from scipy.stats import spearmanr
 
-WS = Path("/home/nail/Noel/social-nav"); B = WS / "datasets/scand_stars_aligned"; R0 = WS / "scand-hst/reports"
+WS = Path(__file__).resolve().parents[2]; B = WS / "datasets/scand_stars_aligned"; R0 = WS / "scand-hst/reports"
 ALPHA = 0.10; GRID = [0.001, 0.003, 0.01, 0.03, 0.1]
 
 z = np.load(B / "v1_stage2/camhmr_aci/forecasts.npz"); rec, spl, tiss, err, d, spr, hist = z["rec"], z["split"], z["t_issue_ns"], z["err"], z["dist"], z["spread"], z["hist"]

@@ -2,16 +2,17 @@
 Models (native preprocessing, no tracker):
   vitdet    PHALP detector='vitdet': Cascade Mask R-CNN ViTDet-H (phalp/configs/cascade_mask_rcnn_vitdet_h_75ep.py, weights model_final_f05665.pkl), box score thresh 0.5 on all three cascade stages (PHALP's setting)
   maskrcnn  PHALP detector='maskrcnn': new_baselines/mask_rcnn_regnety_4gf_dds_FPN_400ep_LSJ (model zoo, trained=True), score thresh 0.5, NMS 0.4 (PHALP's setting)
-  yolo      our baseline: ultralytics YOLO12m (/home/nail/Documents/TRAN2026/ultralytics/yolo12m.pt), classes=[0], conf=0.25 (as scand_hst/bulk.py), predict() so no ByteTrack box smoothing
+  yolo      our baseline: ultralytics YOLO12m (scand-hst/models/yolo12m.pt), classes=[0], conf=0.25 (as scand_hst/bulk.py), predict() so no ByteTrack box smoothing
 PHALP then keeps class person with score > low_th_c = 0.8 (trackers/PHALP.py get_detections); that is applied at scoring time (columns keep every score >= the detector's own threshold).
 Usage: python -m scand_hst.sns_det_run MODEL [--gpu 0] [--smoke N]   -> reports/sns_det/pred_<model>.csv and versions_<model>.json"""
+from scand_hst import paths as _P  # noqa: E402
 import argparse, csv, hashlib, importlib.util, json, sys, time
 from pathlib import Path
 import cv2, numpy as np, torch
 from .sns_det_refs import load, frame_path, OUT
 
-PHALP = Path("/tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/ph/PHALP/phalp")
-YOLO_W = "/home/nail/Documents/TRAN2026/ultralytics/yolo12m.pt"
+PHALP = _P.PHALP
+YOLO_W = str(_P.YOLO12M)
 
 
 def sha(p, n=1 << 24):

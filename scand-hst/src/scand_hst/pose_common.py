@@ -2,11 +2,12 @@
 Every model script writes datasets/scand_stars_aligned/v1_poses/<model>.npz with arrays aligned to the refs.csv row order: kp2d [N,K,2] full-image pixels, score [N,K] (model confidence, NaN if the model gives none), kp3d [N,K,3] (camera-axis metres/units as the model gives them, NaN if none),
 detected [N] bool, plus layout (string). Only numpy / csv / cv2 are needed so it runs in every venv.
 Layouts: blaze33 (MediaPipe), wholebody133 (RTMW3D; first 17 = COCO), coco17 (YOLO-pose, ViTPose), op25_smpl44 (HMR2 / SMPL joints, OpenPose-25 first)."""
+from scand_hst import paths as _P  # noqa: E402
 import csv, os
 from pathlib import Path
 import numpy as np
 
-REPORTS = Path("/home/nail/Noel/social-nav/scand-hst/reports"); OUTD = Path("/home/nail/Noel/social-nav/datasets/scand_stars_aligned/v1_poses")
+REPORTS = _P.REPORTS; OUTD = (_P.DATA / "scand_stars_aligned/v1_poses")
 COCO17 = ["nose", "Leye", "Reye", "Lear", "Rear", "Lsho", "Rsho", "Lelb", "Relb", "Lwri", "Rwri", "Lhip", "Rhip", "Lknee", "Rknee", "Lank", "Rank"]
 # index of each COCO17 joint in the layout
 MAP = {"blaze33": [0, 2, 5, 7, 8, 11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28], "coco17": list(range(17)), "wholebody133": list(range(17)),

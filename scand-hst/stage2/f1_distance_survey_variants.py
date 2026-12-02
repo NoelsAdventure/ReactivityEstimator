@@ -31,7 +31,7 @@ def sns_heuristic():
     q_person_action = 'avoiding' iff the segment person-first -> person-last position intersects the segment robot-start -> goal (first frame).
     Applied to the released localized coordinates (prompts/<clip>/<clip>_localized_obj_coords.json: people and goal_position in the robot frame of
     the first step) instead of re-detecting circles in the BEV images; same orientation test (strict crossing)."""
-    SNSD = Path("/home/nail/Noel/social-nav/datasets/socialnav_sub/data/prompts")
+    SNSD = (Path(__file__).resolve().parents[2] / "datasets/socialnav_sub/data/prompts")
     def orient(a, b, c): return (b[1] - a[1]) * (c[0] - b[0]) - (b[0] - a[0]) * (c[1] - b[1])
     def inter(p1, p2, p3, p4):
         o1, o2, o3, o4 = orient(p1, p2, p3), orient(p1, p2, p4), orient(p3, p4, p1), orient(p3, p4, p2)

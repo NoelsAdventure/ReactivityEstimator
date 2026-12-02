@@ -14,6 +14,7 @@ ambiguity flags. Nothing is accepted automatically: `status` is one of
 
 Usage: python -m scand_hst.associate <train|val> <scene> <frame_idx>   e.g. train 67_Spot_0 200
 """
+from scand_hst import paths as _P  # noqa: E402
 
 import argparse
 import json
@@ -28,7 +29,7 @@ from .bag_inventory import BAG_DIR, recording_number
 WS = Path(__file__).resolve().parents[3]
 AL = WS / "datasets" / "scand_stars_aligned" / "v0_pilot"
 CAL = json.loads((WS / "scand-hst" / "reports" / "camera_calibration.json").read_text())["params"]
-DETECTOR = Path("/home/nail/Documents/TRAN2026/ultralytics/yolo12m.pt")
+DETECTOR = _P.YOLO12M
 SIG_U, SIG_V = 70.0, 35.0  # px scale of the estimated model's median error
 MIN_X, MARGIN = 1.0, 40
 IMG_W, IMG_H = 1280, 720

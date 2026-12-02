@@ -3,13 +3,14 @@ Runs in ~/venvs/lidardets with the (patched) coda-models pcdet code, which has C
 Input = EXACTLY VoxelNeXt's recipe (lidar_det.py): 10 odometry-compensated sweeps, points closer than 0.8 m dropped, nuScenes frame (x = -y_v, y = x_v, z = z_v - ground_z - 1.84), raw reflectance, per-point time lag in seconds.
 Output: parquet (clip, t_ns, scan, cls, score, bx, by (Velodyne frame), bz, l, w, h, yaw_v) for all 10 nuScenes classes at score >= 0.1; windows start 1.2 s earlier than listed (sweep history) but only scans inside the listed window are written.
 Usage: python -m scand_hst.centerpoint_detect REC T0 T1 OUT.parquet [--windows JSON] [--gpu 0]"""
+from scand_hst import paths as _P  # noqa: E402
 import argparse, os, sys, time, json
 from collections import deque
 from pathlib import Path
 import numpy as np, pandas as pd
 
 CODA = Path.home() / "lidar_work/coda-models"; CKPT = Path.home() / "lidar_work/ckpts/centerpoint_pointpillar_dyn_nuscenes_openpcdet.pth"; CFG = "cfgs/centerpoint_master/cbgs_dyn_pp_centerpoint.yaml"
-BAG_DIR = Path("/home/nail/Noel/social-nav/datasets/scand"); SWEEPS = 10; NS_SENSOR_HEIGHT = 1.84; HIST_NS = 1_200_000_000
+BAG_DIR = (_P.DATA / "scand"); SWEEPS = 10; NS_SENSOR_HEIGHT = 1.84; HIST_NS = 1_200_000_000
 
 
 def find_bag(rec):

@@ -1,0 +1,9 @@
+{
+ "release": "https://github.com/NoelsAdventure/ReactivityEstimator/releases/download/checkpoints-v1",
+ "assets": {
+  "ours_hybrid_release_m.tar.gz": {"sha256": "d0543b21e7bc923ca2ff3e88d40c8333a0c49e9ec75cfc0ec250ab7206d9d53a", "unpack_to": "datasets/scand_stars_aligned/v1_stage2/stage2a", "contents": "Ours (Hybrid encoder) seeds 0-2: best.weights.h5, run.json, latents.npz"},
+  "stars_release_m.tar.gz": {"sha256": "cf9ff9b0d1e53c0c016c4a8d40b293a0d206dd35f7831a088e749ad9c5ec817c", "unpack_to": "datasets/scand_stars_aligned/v1_stage2/stage2a", "contents": "STARS retrained seeds 0-2: best.pt, run.json, latents.npz"},
+  "forecast_runs.tar.gz": {"sha256": "8cc870e583365760784c43a3d42c402e4a700859569c8131bac94d4df762f1a9", "unpack_to": "datasets/scand_stars_aligned/v1_stage2_fc/stage2a", "contents": "STARS + HST forecast (stars_fc_s0) and Hybrid + HST forecast (hybrid_fc_s0)"},
+  "mt_finetuned.tar.gz": {"sha256": "4ea554d2f0f962fc4057ffbce84bd4f77ae9ec4fd949499dcf9b108668bdf1f3", "unpack_to": "scand-hst/models", "contents": "Multi-Transmotion fine-tuned on SCAND: traj_only_s0, pose_local_s0 (best.pt)"}
+ }
+}

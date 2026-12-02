@@ -8,7 +8,7 @@ RMS distance of the HST modes from their mean per horizon (m), hist = the 7 hist
 Run: source stage2/env.sh; cd ../human-scene-transformer; CUDA_VISIBLE_DEVICES=0 PYTHONPATH=$PWD:../scand-hst/stage2 python ../scand-hst/stage2/camhmr_hst_export.py"""
 from pathlib import Path
 import numpy as np, gin, tensorflow as tf
-WS = Path("/home/nail/Noel/social-nav"); D = WS / "datasets/scand_stars_aligned/v1_stage2/camhmr_aci"; CK = WS / "datasets/jrdb/hst_checkpoints"; CKD, CKN = "jrdb_no_keypoints", "ckpt-30"
+WS = Path(__file__).resolve().parents[2]; D = WS / "datasets/scand_stars_aligned/v1_stage2/camhmr_aci"; CK = WS / "datasets/jrdb/hst_checkpoints"; CKD, CKN = "jrdb_no_keypoints", "ckpt-30"
 A, TT, DT = 21, 19, 1 / 3; FUT = np.arange(1, 13) * DT
 for g in tf.config.list_physical_devices("GPU"): tf.config.experimental.set_memory_growth(g, True)
 from human_scene_transformer.model import model as hst_model, model_params

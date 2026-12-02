@@ -5,7 +5,7 @@ Run: source ~/venvs/scand-hst/bin/activate; cd scand-hst; python stage2/aci/aci_
 import sys as _sys, pathlib as _pl; _SELF = _pl.Path(__file__).resolve(); _sys.path.insert(0, str(_SELF.parents[1]))  # stage2/ on the import path (script lives in a stage2 subfolder)
 import os, sys, json, subprocess
 from pathlib import Path
-B = Path("/home/nail/Noel/social-nav/datasets/scand_stars_aligned"); O = B / "v1_stage2_fc/stage2a"
+B = (_SELF.parents[3] / "datasets/scand_stars_aligned"); O = B / "v1_stage2_fc/stage2a"
 import numpy as np, pandas as pd
 sys.path.insert(0, "src"); sys.path.insert(0, "stage2")
 SUF = os.environ.get("SUF", "_obs")   # _obs = leak-closed runs (--obs-only); "" = original runs

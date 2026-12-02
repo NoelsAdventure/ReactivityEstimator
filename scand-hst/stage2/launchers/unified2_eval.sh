@@ -1,6 +1,6 @@
 #!/bin/bash
 # Unified (best available trajectory per person, all 399 survey people): embed the fused-trained encoders on the unified windows, then run the trajectory-only comparison, the cue test (filled windows) and the per-tier scores.
-cd /home/nail/Noel/social-nav/scand-hst; LOG=/tmp/abl_logs/unified2_eval.log; B=$(cd ../datasets/scand_stars_aligned && pwd); O=$B/v1_stage2f/stage2u2; SF=$B/v1_stage2f_filled/stage2_v1.npz; S=$B/v1_stage2f/stage2_v1.npz; G=${GPUE:-1}
+cd "$(dirname "$0")/../.."; LOG=/tmp/abl_logs/unified2_eval.log; B=$(cd ../datasets/scand_stars_aligned && pwd); O=$B/v1_stage2f/stage2u2; SF=$B/v1_stage2f_filled/stage2_v1.npz; S=$B/v1_stage2f/stage2_v1.npz; G=${GPUE:-1}
 emb_h() { ( export PYTHONPATH=src; source stage2/env.sh; CUDA_VISIBLE_DEVICES=$G S2_STORE=$S S2_OUT=$O CUE_MODE=$2 SNS_DIR=$3 python stage2/abl_embed.py hybrid $1 2>&1 | grep -v -i "warn\|^20\|^I0\|^W0\|inputs=" | tail -1 ) >> $LOG 2>&1; }
 emb_s() { ( source ~/venvs/scand-hst/bin/activate; export PYTHONPATH=src; CUDA_VISIBLE_DEVICES=$G S2_STORE=$SF S2_OUT=$O SNS_DIR=sns_native_all_filled python stage2/abl_embed.py stars $1 2>&1 | grep -v -i warn | tail -1 ) >> $LOG 2>&1; }
 for s in 0 1 2; do emb_h hybrid_fus_m_s$s none sns_native_all_filled; emb_h hybrid_fus_m_s$s none sns_native_all; emb_s stars_fus_m_s$s; for m in none mask shuffle; do emb_h hybrid_fus_msh_s$s $m sns_native_all_filled; done; done

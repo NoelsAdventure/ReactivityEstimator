@@ -1,6 +1,6 @@
 #!/bin/bash
 # Fused (camera + LiDAR Kalman) version of the Summary: after the fused cue encoders (hybrid_fus_msh, hybrid_fus_mshcd, 3 seeds) are trained, embed them and the trajectory-only fused hybrid on the fused survey windows (202 people, gap-filled) with real / masked / shuffled cues, then run the cue test and the STARS fused row.
-cd /home/nail/Noel/social-nav/scand-hst; LOG=/tmp/abl_logs/fused_summary_eval.log; B=$(cd ../datasets/scand_stars_aligned && pwd); O=$B/v1_stage2f/stage2f; SF=$B/v1_stage2f_filled/stage2_v1.npz; S=$B/v1_stage2f/stage2_v1.npz
+cd "$(dirname "$0")/../.."; LOG=/tmp/abl_logs/fused_summary_eval.log; B=$(cd ../datasets/scand_stars_aligned && pwd); O=$B/v1_stage2f/stage2f; SF=$B/v1_stage2f_filled/stage2_v1.npz; S=$B/v1_stage2f/stage2_v1.npz
 ready() { for r in "$@"; do [ -f $O/$r/run.json ] || return 1; done; return 0; }
 R=(); for t in msh mshcd; do for s in 0 1 2; do R+=(hybrid_fus_${t}_s$s); done; done
 until ready "${R[@]}"; do sleep 60; done

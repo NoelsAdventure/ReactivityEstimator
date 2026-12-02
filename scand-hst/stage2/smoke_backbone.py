@@ -5,7 +5,8 @@ import tensorflow as tf
 import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(next(p for p in _pl.Path(globals().get("__file__", "stage2/_")).resolve().parents if (p / "ours").is_dir())))  # scand-hst/ on the path for `ours`
 from ours.encoder.backbone import HumanBackbone, make_params
 
-z = np.load("/home/nail/Noel/social-nav/datasets/scand_stars_aligned/v1_stage2/stage2_v1.npz")
+from pathlib import Path
+z = np.load(Path(__file__).resolve().parents[2] / "datasets/scand_stars_aligned/v1_stage2/stage2_v1.npz")
 T = z["pos"].shape[2]
 idx = np.where(z["skel_tier"].max(1) >= 3)[0][:6].tolist() + list(range(6))
 B = len(idx)

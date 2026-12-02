@@ -6,7 +6,7 @@ Run: source stage2/env.sh; cd ../human-scene-transformer; CUDA_VISIBLE_DEVICES=1
 import json
 from pathlib import Path
 import numpy as np, gin, tensorflow as tf
-WS = Path("/home/nail/Noel/social-nav"); DS = WS / "datasets/scand_stars_aligned"; CK = WS / "datasets/jrdb/hst_checkpoints"; CKD, CKN = "jrdb_no_keypoints", "ckpt-30"
+WS = Path(__file__).resolve().parents[2]; DS = WS / "datasets/scand_stars_aligned"; CK = WS / "datasets/jrdb/hst_checkpoints"; CKD, CKN = "jrdb_no_keypoints", "ckpt-30"
 H_HIST, H_FUT, DT, A, TC, KE = 6, 12, 1 / 3, 21, 2.0, 9; TT = H_HIST + 1 + H_FUT
 for g in tf.config.list_physical_devices("GPU"): tf.config.experimental.set_memory_growth(g, True)
 from human_scene_transformer.model import model as hst_model, model_params

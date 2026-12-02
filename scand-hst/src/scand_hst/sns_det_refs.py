@@ -1,10 +1,11 @@
 """Reference boxes of SocialNav-SUB: every stored box of every surveyed person (tracking ids listed in tracking_id_to_annotated_label_id), pixel xyxy on the original 1280x720 frame.
 Step k of clip <rec>_<robot>_<start> is frame <start+k>.jpg in datasets/socialnav_sub/data/front_view/<clip>/.  Output: reports/sns_det/refs.csv (clip, person(label id), tid, step, frame, x0,y0,x1,y1, valid).
 Usage: python -m scand_hst.sns_det_refs [--overlay]  (overlays: reports/sns_det/overlays/)"""
+from scand_hst import paths as _P  # noqa: E402
 import json, sys
 from pathlib import Path
 import csv
-DATA = Path("/home/nail/Noel/social-nav/datasets/socialnav_sub/data"); OUT = Path("/home/nail/Noel/social-nav/scand-hst/reports/sns_det"); W, H = 1280, 720
+DATA = (_P.DATA / "socialnav_sub/data"); OUT = (_P.REPORTS / "sns_det"); W, H = 1280, 720
 
 
 def frame_path(clip, step):

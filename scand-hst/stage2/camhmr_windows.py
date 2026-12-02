@@ -14,7 +14,7 @@ Run: source ~/venvs/scand-hst/bin/activate; cd scand-hst; python stage2/camhmr_w
 from pathlib import Path
 import numpy as np, pandas as pd
 
-WS = Path("/home/nail/Noel/social-nav"); B = WS / "datasets/scand_stars_aligned"; OUTD = B / "v1_stage2/camhmr_aci"; OUTD.mkdir(parents=True, exist_ok=True)
+WS = Path(__file__).resolve().parents[2]; B = WS / "datasets/scand_stars_aligned"; OUTD = B / "v1_stage2/camhmr_aci"; OUTD.mkdir(parents=True, exist_ok=True)
 FWD, MAX_RANGE, IOU, GAP = 0.22, 30.0, 0.5, 1.0
 DT = 1 / 3; HIST = np.arange(-6, 1) * DT; FUT = np.arange(1, 13) * DT; HOP = 1.0; NNB = 5
 

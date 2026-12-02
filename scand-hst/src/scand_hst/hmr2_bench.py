@@ -1,5 +1,6 @@
 """HMR2.0b fp32 versus fp16 autocast on 500 SNS boxes (ViTDet-H boxes): speed, and the differences in the quantities we store (ground position, body yaw, 2D joints).
 Usage (phalp venv): CUDA_VISIBLE_DEVICES=1 PYOPENGL_PLATFORM=egl PYTHONPATH=<4D-Humans> python -m scand_hst.hmr2_bench"""
+from scand_hst import paths as _P  # noqa: E402
 import time
 import cv2, numpy as np, pandas as pd, torch
 from hmr2.datasets.vitdet_dataset import ViTDetDataset
@@ -7,7 +8,7 @@ from .sns_hmr2_run import load_model, cam_crop_to_full
 from .pose_common import load_refs, frame_path
 
 model, cfg = load_model(); dev = torch.device("cuda"); model = model.to(dev).eval(); import os; os.environ["POSE_BOXES"] = "vitdet"
-refs = pd.read_csv("/home/nail/Noel/social-nav/scand-hst/reports/sns_det/refs_vitdet.csv"); items = []; N = 500
+refs = pd.read_csv(str(_P.REPORTS / "sns_det/refs_vitdet.csv")); items = []; N = 500
 for (clip, step), g in refs.groupby(["clip", "step"]):
     img = cv2.imread(str(frame_path(clip, step))); ds = ViTDetDataset(cfg, img, g[["x0", "y0", "x1", "y1"]].values.astype(np.float32)); items += [ds[i] for i in range(len(ds))]
     if len(items) >= N: break

@@ -7,7 +7,7 @@ Scored with the figure protocol (3,672 MT-matched people, rule-v2 person->robot,
 Output reports/aci_penalty_sweep.json. Run: source ~/venvs/scand-hst/bin/activate; cd scand-hst; SEEDS=0,1,2 python stage2/aci_penalty_sweep.py"""
 import os, sys, json
 from pathlib import Path
-B = Path("/home/nail/Noel/social-nav/datasets/scand_stars_aligned")
+B = (Path(__file__).resolve().parents[2] / "datasets/scand_stars_aligned")
 os.environ.update(S2_STORE=str(B / "v1_stage2_fc/stage2_v1.npz"), S2_OUT=str(B / "v1_stage2_fc/stage2a"), S2_T="32")
 import numpy as np, pandas as pd, torch
 sys.path.insert(0, "src"); sys.path.insert(0, "stage2")

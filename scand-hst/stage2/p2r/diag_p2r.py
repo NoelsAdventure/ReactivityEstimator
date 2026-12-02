@@ -22,4 +22,4 @@ for nm,s in (("P3h raw",P3h),("hard LR geom+P3",oof),("soft LR geom+P3",oofs)):
     q=np.quantile(s,[0,.5,.7,.8,.9,.95,1])
     for a,b in zip(q[:-1],q[1:]):
         k=(s>=a)&(s<=b) if b==q[-1] else (s>=a)&(s<b); print("  [%.2f,%.2f] n=%3d score %.2f avoid %.2f vote %.2f"%(a,b,k.sum(),s[k].mean(),y[k].mean(),pa0[k].mean()))
-np.savez("/tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/diag.npz",oof=oof,oofs=oofs,thr=T["all people"],G=G)
+np.savez(str(_SELF.parents[3] / "scand-hst/reports/scratch_diag.npz"),oof=oof,oofs=oofs,thr=T["all people"],G=G)
