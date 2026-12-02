@@ -47,3 +47,7 @@ __pycache__/
 .venv/
 *.egg-info/
 .DS_Store
+
+# ---- private notes, kept local only ----
+/plan/
+CLAUDE.md

@@ -12,7 +12,7 @@ Estimating whether a pedestrian **avoids** a mobile robot ("person→robot avoid
 | 2. Encoders | Retrained STARS, Hybrid (HST backbone + robot context + STARS objective), forecast and ACI-attention variants; Multi-Transmotion baselines | `stage2/` (TensorFlow + PyTorch), `src/scand_hst/mt/` |
 | 3. Person→robot | Heuristic labels, probes/classifiers, survey evaluation, timeline video | `stage2/` and `stage2/p2r/` |
 
-Details of every module are in the module docstrings; `../CLAUDE.md` has the verified facts (alignment, calibration, matching thresholds).
+Details of every module are in the module docstrings.
 
 ## Layout
 

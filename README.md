@@ -12,10 +12,8 @@ social-nav/
   stars/                     submodule  ut-amrl/stars                     STARS paper code (GNN-VAE + linear probes)
   human-scene-transformer/   submodule  google-research/human-scene-transformer
   scand-hst/third_party/multi-transmotion/   submodule  vita-epfl/multi-transmotion
-  plan/                      method plans (read before starting a new stage)
   patches/                   our local edits to the submodules (see patches/README.md)
   datasets/                  data, NOT in git (348 GB); only datasets/tools/ and datasets/README.md are tracked
-  CLAUDE.md                  working notes for Claude Code
 ```
 
 ## Getting started
