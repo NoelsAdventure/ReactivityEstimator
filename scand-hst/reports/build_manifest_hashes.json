@@ -1,0 +1,7 @@
+{
+ "episodes.parquet": "982d1b0447f5402ff34172aff8d6f1708ef3d07ada5d15b92f36e4e3cf6a6e6a",
+ "h5_json_mapping.json": "bb3fcbab8f89a32de8dbd4661125577ed8b6be725e14929ee5516a70e53ae03a",
+ "labels.jsonl": "94d0fa31840e5693ba0a1d9fb296282c55e180c615ccc8aa3b50fb2a0753761e",
+ "person_frame_alignment.parquet": "12e0a3d251e17f6467eaffe4ef5d942c0522b1be6321b4aecc4c25d94ad6c8c5",
+ "splits.parquet": "31d1370ea0eb91037ca98930f4b0410de3079972c699b09ce38078b193839ae8"
+}

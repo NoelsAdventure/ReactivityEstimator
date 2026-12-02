@@ -1,0 +1,277 @@
+{
+ "n_persons": 281,
+ "n_truth": 265,
+ "joint_camera_correct": 0.7358490566037735,
+ "grid": [
+  {
+   "D": 2.0,
+   "M": 0.0,
+   "agree_min": null,
+   "accepted": 226,
+   "accepted_with_truth": 221,
+   "precision": 0.796,
+   "recall_of_truth": 0.834,
+   "accepted_without_truth": 5
+  },
+  {
+   "D": 2.0,
+   "M": 0.0,
+   "agree_min": 0.5,
+   "accepted": 141,
+   "accepted_with_truth": 139,
+   "precision": 0.871,
+   "recall_of_truth": 0.525,
+   "accepted_without_truth": 2
+  },
+  {
+   "D": 2.0,
+   "M": 0.0,
+   "agree_min": 0.7,
+   "accepted": 115,
+   "accepted_with_truth": 114,
+   "precision": 0.921,
+   "recall_of_truth": 0.43,
+   "accepted_without_truth": 1
+  },
+  {
+   "D": 2.0,
+   "M": 0.3,
+   "agree_min": null,
+   "accepted": 147,
+   "accepted_with_truth": 142,
+   "precision": 0.831,
+   "recall_of_truth": 0.536,
+   "accepted_without_truth": 5
+  },
+  {
+   "D": 2.0,
+   "M": 0.3,
+   "agree_min": 0.5,
+   "accepted": 95,
+   "accepted_with_truth": 93,
+   "precision": 0.914,
+   "recall_of_truth": 0.351,
+   "accepted_without_truth": 2
+  },
+  {
+   "D": 2.0,
+   "M": 0.3,
+   "agree_min": 0.7,
+   "accepted": 78,
+   "accepted_with_truth": 77,
+   "precision": 0.961,
+   "recall_of_truth": 0.291,
+   "accepted_without_truth": 1
+  },
+  {
+   "D": 2.0,
+   "M": 0.6,
+   "agree_min": null,
+   "accepted": 96,
+   "accepted_with_truth": 94,
+   "precision": 0.872,
+   "recall_of_truth": 0.355,
+   "accepted_without_truth": 2
+  },
+  {
+   "D": 2.0,
+   "M": 0.6,
+   "agree_min": 0.5,
+   "accepted": 64,
+   "accepted_with_truth": 64,
+   "precision": 0.906,
+   "recall_of_truth": 0.242,
+   "accepted_without_truth": 0
+  },
+  {
+   "D": 2.0,
+   "M": 0.6,
+   "agree_min": 0.7,
+   "accepted": 56,
+   "accepted_with_truth": 56,
+   "precision": 0.946,
+   "recall_of_truth": 0.211,
+   "accepted_without_truth": 0
+  },
+  {
+   "D": 3.0,
+   "M": 0.0,
+   "agree_min": null,
+   "accepted": 256,
+   "accepted_with_truth": 246,
+   "precision": 0.776,
+   "recall_of_truth": 0.928,
+   "accepted_without_truth": 10
+  },
+  {
+   "D": 3.0,
+   "M": 0.0,
+   "agree_min": 0.5,
+   "accepted": 157,
+   "accepted_with_truth": 152,
+   "precision": 0.875,
+   "recall_of_truth": 0.574,
+   "accepted_without_truth": 5
+  },
+  {
+   "D": 3.0,
+   "M": 0.0,
+   "agree_min": 0.7,
+   "accepted": 129,
+   "accepted_with_truth": 125,
+   "precision": 0.928,
+   "recall_of_truth": 0.472,
+   "accepted_without_truth": 4
+  },
+  {
+   "D": 3.0,
+   "M": 0.3,
+   "agree_min": null,
+   "accepted": 168,
+   "accepted_with_truth": 160,
+   "precision": 0.819,
+   "recall_of_truth": 0.604,
+   "accepted_without_truth": 8
+  },
+  {
+   "D": 3.0,
+   "M": 0.3,
+   "agree_min": 0.5,
+   "accepted": 109,
+   "accepted_with_truth": 105,
+   "precision": 0.914,
+   "recall_of_truth": 0.396,
+   "accepted_without_truth": 4
+  },
+  {
+   "D": 3.0,
+   "M": 0.3,
+   "agree_min": 0.7,
+   "accepted": 90,
+   "accepted_with_truth": 87,
+   "precision": 0.966,
+   "recall_of_truth": 0.328,
+   "accepted_without_truth": 3
+  },
+  {
+   "D": 3.0,
+   "M": 0.6,
+   "agree_min": null,
+   "accepted": 113,
+   "accepted_with_truth": 108,
+   "precision": 0.852,
+   "recall_of_truth": 0.408,
+   "accepted_without_truth": 5
+  },
+  {
+   "D": 3.0,
+   "M": 0.6,
+   "agree_min": 0.5,
+   "accepted": 76,
+   "accepted_with_truth": 74,
+   "precision": 0.905,
+   "recall_of_truth": 0.279,
+   "accepted_without_truth": 2
+  },
+  {
+   "D": 3.0,
+   "M": 0.6,
+   "agree_min": 0.7,
+   "accepted": 66,
+   "accepted_with_truth": 64,
+   "precision": 0.953,
+   "recall_of_truth": 0.242,
+   "accepted_without_truth": 2
+  },
+  {
+   "D": 4.0,
+   "M": 0.0,
+   "agree_min": null,
+   "accepted": 265,
+   "accepted_with_truth": 253,
+   "precision": 0.771,
+   "recall_of_truth": 0.955,
+   "accepted_without_truth": 12
+  },
+  {
+   "D": 4.0,
+   "M": 0.0,
+   "agree_min": 0.5,
+   "accepted": 162,
+   "accepted_with_truth": 155,
+   "precision": 0.871,
+   "recall_of_truth": 0.585,
+   "accepted_without_truth": 7
+  },
+  {
+   "D": 4.0,
+   "M": 0.0,
+   "agree_min": 0.7,
+   "accepted": 133,
+   "accepted_with_truth": 128,
+   "precision": 0.922,
+   "recall_of_truth": 0.483,
+   "accepted_without_truth": 5
+  },
+  {
+   "D": 4.0,
+   "M": 0.3,
+   "agree_min": null,
+   "accepted": 177,
+   "accepted_with_truth": 167,
+   "precision": 0.808,
+   "recall_of_truth": 0.63,
+   "accepted_without_truth": 10
+  },
+  {
+   "D": 4.0,
+   "M": 0.3,
+   "agree_min": 0.5,
+   "accepted": 114,
+   "accepted_with_truth": 108,
+   "precision": 0.907,
+   "recall_of_truth": 0.408,
+   "accepted_without_truth": 6
+  },
+  {
+   "D": 4.0,
+   "M": 0.3,
+   "agree_min": 0.7,
+   "accepted": 94,
+   "accepted_with_truth": 90,
+   "precision": 0.956,
+   "recall_of_truth": 0.34,
+   "accepted_without_truth": 4
+  },
+  {
+   "D": 4.0,
+   "M": 0.6,
+   "agree_min": null,
+   "accepted": 122,
+   "accepted_with_truth": 115,
+   "precision": 0.835,
+   "recall_of_truth": 0.434,
+   "accepted_without_truth": 7
+  },
+  {
+   "D": 4.0,
+   "M": 0.6,
+   "agree_min": 0.5,
+   "accepted": 81,
+   "accepted_with_truth": 77,
+   "precision": 0.896,
+   "recall_of_truth": 0.291,
+   "accepted_without_truth": 4
+  },
+  {
+   "D": 4.0,
+   "M": 0.6,
+   "agree_min": 0.7,
+   "accepted": 70,
+   "accepted_with_truth": 67,
+   "precision": 0.94,
+   "recall_of_truth": 0.253,
+   "accepted_without_truth": 3
+  }
+ ]
+}

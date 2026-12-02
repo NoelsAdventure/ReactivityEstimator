@@ -1,0 +1,44 @@
+{
+ "episode": "67_Spot_0_200",
+ "depth_model": "indoor",
+ "methods": {
+  "depth": {
+   "78": {
+    "track": 1,
+    "mean_dist_m": 2.885346847671658,
+    "n_frames": 24,
+    "margin_m": 1.0837404601338845
+   },
+   "80": {
+    "track": 3,
+    "mean_dist_m": 1.160618793564438,
+    "n_frames": 10,
+    "margin_m": 0.3330703260546166
+   }
+  },
+  "ground": {
+   "78": {
+    "track": 1,
+    "mean_dist_m": 0.8478136856840593,
+    "n_frames": 24,
+    "margin_m": 2.5770071952639313
+   },
+   "80": {
+    "track": 3,
+    "mean_dist_m": 1.0018623860362383,
+    "n_frames": 10,
+    "margin_m": 0.7820875365463638
+   }
+  }
+ },
+ "pixel_model_association": {
+  "78": {
+   "track": 1,
+   "status": "candidate"
+  },
+  "80": {
+   "track": 3,
+   "status": "ambiguous"
+  }
+ }
+}

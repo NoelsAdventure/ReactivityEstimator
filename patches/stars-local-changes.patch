@@ -1,0 +1,109 @@
+diff --git a/CLAUDE.md b/CLAUDE.md
+new file mode 100644
+index 0000000..9cc63bc
+--- /dev/null
++++ b/CLAUDE.md
+@@ -0,0 +1,53 @@
++# CLAUDE.md
++
++This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
++
++## Project
++
++STARS (SpatioTemporal Autoencoded Representations for Social-interaction): converts pedestrian/robot-navigation datasets (SEAN, SocialNav/SNSB, SWM) into graph HDF5 datasets, pretrains homogeneous/heterogeneous GNN-VAEs on them, then evaluates latents with linear probes (label-efficiency sweeps) and Random Forest baselines. `test_paper_results.py` checks reproduced F1 scores against the paper's Table 1.
++
++## Workspace layout
++
++This repo lives in `~/Noel/social-nav/stars`, next to `datasets/` and other papers (see `../README.md`). `data` here is a symlink to `../datasets/stars_release` (processed STARS data and the pretrained checkpoint). Raw SCAND bags and SocialNav-SUB are in `../datasets/` and are not mounted in the container. Recreate the symlink if missing: `ln -s ../datasets/stars_release data`. It is excluded locally through `.git/info/exclude`.
++
++## Running things
++
++All commands run inside the project container (`.github/copilot-instructions.md` and `.agent/rules/containers.md` require this). The `container` script supports Docker and Podman (Podman runs as root inside for GPU access); mounts/name/ports come from `config/`.
++
++```bash
++./download_data.sh                          # datasets + pretrained checkpoint into ./data (mounted at /data)
++./container build
++./container cmd 'cd src && python <script>.py ...'   # run one command in the container
++./container shell
++```
++
++Scripts assume `src/` as the working directory (relative paths like `../data/...`, `checkpoints/`, `params/*.yaml`). Dependencies are in `pyproject.toml` (torch 2.5.0 cu121, torch-geometric, h5py, optuna, wandb, scikit-learn). There is no linter or unit-test suite.
++
++Dataset generation (needed before experiments; see README Quick Start for both invocations):
++`python dataloaders/socialnav_to_hdf5_v3.py convert --train_dirs ... --no_synth --output ../data/social_nav_v3.h5`
++
++Validation harness (the closest thing to tests):
++```bash
++python test_paper_results.py --run-all --fast     # 1 seed per pipeline; drop --fast for 10 seeds
++python test_paper_results.py --run-hetero|--run-homo [--fast]
++python test_paper_results.py --csv-sean X.csv --csv-sns Y.csv   # validate existing results only
++```
++
++Experiment pipeline (orchestrated by `src/hetero_scripts/*.sh`, run from `src/`, GPUs chosen via `CUDA_VISIBLE_DEVICES`, at most one process per GPU):
++1. `run_train_vae.sh --pipeline combined|sean|homo` — train N VAEs (random inits, no seeds) into `checkpoints/<name>/run{i}`
++2. `run_label_eff.sh --pipeline ... --vae-root ...` — linear-probe label-efficiency sweep → CSVs (`--extra "--ablation ..."` / `--mode random_encoder` for ablations)
++3. `run_summarize.sh` — merges CSVs via `summarize_label_efficiency.py` (mean ± std per label fraction)
++4. `visualize_probes_latent.py --checkpoint ... --split test` — t-SNE/PCA figures
++Hyperparameter search: `run_optuna*.sh` (`--n-trials` is per GPU).
++
++## Architecture
++
++- **Pipelines are versioned by filename, and multiple versions coexist.** The README-documented ones: *combined* (SEAN+SNSB heterogeneous; `models/unified_gnn_vae_v1.py`, `train_unified_gnn_vae_v3.py`, `dataloaders/unified_*`, `eval_label_efficiency.py`, `optuna_unified_v1.py`), *sean* (SEAN-only hetero; `models/gnn_vae_v4.py`, `train_gnn_vae_v4.py`, `dataloaders/sean_graph_dataset_v4.py`, `eval_sean_label_efficiency_v4.py`), and *homo* (`models/gnn_vae.py`, `mpgnn.py`, `sean_graph_dataset_homo_v1.py`, `eval_homo_label_efficiency.py`). Other `v1/v2/v3` files (`hgnn_*`, `train_hgnn_unified_v2.py`, etc.) are older/alternative experiments; check `run_train_vae.sh` to see which script each `--pipeline` actually invokes before editing.
++- **Data flow:** raw datasets → `src/dataloaders/*_to_hdf5*.py` / `social_nav_converter_unified.py` (HDF5) → `*_graph_dataset*.py` (PyG graph datasets) → VAE training → frozen encoder → `src/probes/` (`sean_probe.py`, `sns_probe.py`, shared `common.py`) for SEAN multi-label and SNSB (follow/avoid/not_consider, 5-class) tasks. Splits come from `generate_*splits.py` and `split_indices_final.pt`; keep splits fixed when comparing.
++- **Baselines:** Random Forest (`train_rf*.py`, `eval_rf_stability.py`, `run_rf_sean_sweep.py`), Social-STGCNN (`train_social_stgcnn_baseline.py`, `eval_social_stgcnn_per_class.py`), supervised SNSB (`train_snsb_supervised_v1.py`).
++- Configs live in `src/params/*.yaml`. See `docs/DATA_PROCESSING.md` for the common data format and `src/dataloaders/SOCIALNAV_HETERO_DATALOADER.md` for the SNSB hetero graph dataset.
++
++## Gotchas
++
++- README contains absolute `file:///home/ntsoi/...` links and mentions some scripts (e.g. `run_train_vae.sh` default `v3_hetero_optuned128` names vs README `repro_*` names) that may not match; trust the scripts.
++- `src/dataloaders/sqm_to_unified.py.py` has a doubled extension.
+diff --git a/container b/container
+index 4b5c93d..4271385 100755
+--- a/container
++++ b/container
+@@ -187,14 +187,43 @@ case "$(uname -s)" in
+      ;;
+    Linux)
+      HOST_FLAGS+=" --ipc=host"
++     # Only restrict GPUs when some are unresponsive (e.g. fell off the bus);
++     # otherwise expose all of them as before.
++     HEALTHY_GPUS=()
++     BROKEN_GPUS=()
++     if command -v nvidia-smi >/dev/null 2>&1; then
++       for _dev in /dev/nvidia[0-9]*; do
++         [ -e "$_dev" ] || continue
++         _i=${_dev#/dev/nvidia}
++         if timeout 20 nvidia-smi -i "$_i" -L >/dev/null 2>&1; then
++           HEALTHY_GPUS+=("$_i")
++         else
++           BROKEN_GPUS+=("$_i")
++         fi
++       done
++     fi
++     if [ ${#BROKEN_GPUS[@]} -gt 0 ] && [ ${#HEALTHY_GPUS[@]} -gt 0 ]; then
++       echo "Warning: GPU(s) ${BROKEN_GPUS[*]} unresponsive; using only GPU(s) ${HEALTHY_GPUS[*]}."
++       GPU_LIST=$(IFS=,; echo "${HEALTHY_GPUS[*]}")
++       if [ "$IS_PODMAN" -eq 1 ]; then
++         GPU_FLAGS=""
++         for _i in "${HEALTHY_GPUS[@]}"; do GPU_FLAGS+=" --device nvidia.com/gpu=$_i"; done
++       else
++         GPU_FLAGS="--runtime nvidia -e NVIDIA_VISIBLE_DEVICES=$GPU_LIST"
++       fi
++     elif [ "$IS_PODMAN" -eq 1 ]; then
++       GPU_FLAGS="--device nvidia.com/gpu=all"
++     else
++       GPU_FLAGS="--runtime nvidia --gpus all"
++     fi
+      if [ "$IS_PODMAN" -eq 1 ]; then
+-       HOST_FLAGS+=" --security-opt=label=disable --device nvidia.com/gpu=all"
++       HOST_FLAGS+=" --security-opt=label=disable $GPU_FLAGS"
+        if [ -d "/usr/share/containers/oci/hooks.d" ]; then
+          HOST_FLAGS+=" --hooks-dir=/usr/share/containers/oci/hooks.d"
+        fi
+        HOST_FLAGS+=" --device=/dev/input"
+      else
+-       HOST_FLAGS+=" --runtime nvidia --gpus all --device=/dev/input"
++       HOST_FLAGS+=" $GPU_FLAGS --device=/dev/input"
+      fi
+      HOST_EXEC=$EXEC
+      ;;

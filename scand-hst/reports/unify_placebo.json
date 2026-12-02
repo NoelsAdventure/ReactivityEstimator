@@ -1,0 +1,142 @@
+{
+ "25": {
+  "real": {
+   "linked": 29,
+   "of": 31,
+   "frac": 0.935,
+   "mean_abs_dtheta_deg": 0.57
+  },
+  "placebo_7s": {
+   "linked": 3,
+   "of": 31,
+   "frac": 0.097,
+   "mean_abs_dtheta_deg": 1.1
+  },
+  "placebo_13s": {
+   "linked": 2,
+   "of": 31,
+   "frac": 0.065,
+   "mean_abs_dtheta_deg": 1.29
+  }
+ },
+ "63": {
+  "real": {
+   "linked": 43,
+   "of": 77,
+   "frac": 0.558,
+   "mean_abs_dtheta_deg": 0.6
+  },
+  "placebo_7s": {
+   "linked": 5,
+   "of": 77,
+   "frac": 0.065,
+   "mean_abs_dtheta_deg": 1.11
+  },
+  "placebo_13s": {
+   "linked": 4,
+   "of": 77,
+   "frac": 0.052,
+   "mean_abs_dtheta_deg": 0.7
+  }
+ },
+ "99": {
+  "real": {
+   "linked": 138,
+   "of": 451,
+   "frac": 0.306,
+   "mean_abs_dtheta_deg": 0.73
+  },
+  "placebo_7s": {
+   "linked": 32,
+   "of": 451,
+   "frac": 0.071,
+   "mean_abs_dtheta_deg": 0.91
+  },
+  "placebo_13s": {
+   "linked": 20,
+   "of": 451,
+   "frac": 0.044,
+   "mean_abs_dtheta_deg": 0.85
+  }
+ },
+ "28": {
+  "real": {
+   "linked": 34,
+   "of": 46,
+   "frac": 0.739,
+   "mean_abs_dtheta_deg": 0.7
+  },
+  "placebo_7s": {
+   "linked": 3,
+   "of": 46,
+   "frac": 0.065,
+   "mean_abs_dtheta_deg": 1.25
+  },
+  "placebo_13s": {
+   "linked": 4,
+   "of": 46,
+   "frac": 0.087,
+   "mean_abs_dtheta_deg": 0.96
+  }
+ },
+ "74": {
+  "real": {
+   "linked": 209,
+   "of": 272,
+   "frac": 0.768,
+   "mean_abs_dtheta_deg": 0.62
+  },
+  "placebo_7s": {
+   "linked": 28,
+   "of": 272,
+   "frac": 0.103,
+   "mean_abs_dtheta_deg": 0.98
+  },
+  "placebo_13s": {
+   "linked": 12,
+   "of": 272,
+   "frac": 0.044,
+   "mean_abs_dtheta_deg": 0.82
+  }
+ },
+ "81": {
+  "real": {
+   "linked": 111,
+   "of": 144,
+   "frac": 0.771,
+   "mean_abs_dtheta_deg": 0.59
+  },
+  "placebo_7s": {
+   "linked": 17,
+   "of": 144,
+   "frac": 0.118,
+   "mean_abs_dtheta_deg": 0.8
+  },
+  "placebo_13s": {
+   "linked": 15,
+   "of": 144,
+   "frac": 0.104,
+   "mean_abs_dtheta_deg": 0.85
+  }
+ },
+ "106": {
+  "real": {
+   "linked": 166,
+   "of": 454,
+   "frac": 0.366,
+   "mean_abs_dtheta_deg": 0.78
+  },
+  "placebo_7s": {
+   "linked": 28,
+   "of": 454,
+   "frac": 0.062,
+   "mean_abs_dtheta_deg": 0.91
+  },
+  "placebo_13s": {
+   "linked": 14,
+   "of": 454,
+   "frac": 0.031,
+   "mean_abs_dtheta_deg": 0.96
+  }
+ }
+}

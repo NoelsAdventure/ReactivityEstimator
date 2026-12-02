@@ -1,0 +1,313 @@
+{
+ "class_support": {
+  "grouped_split:train": {
+   "avoid": 1000,
+   "follow": 818,
+   "not_consider": 9416,
+   "overtake": 37,
+   "yield": 14
+  },
+  "grouped_split:val": {
+   "avoid": 420,
+   "follow": 296,
+   "not_consider": 3206,
+   "overtake": 14,
+   "yield": 10
+  },
+  "release_split:train": {
+   "avoid": 1044,
+   "follow": 803,
+   "not_consider": 9282,
+   "overtake": 37,
+   "yield": 19
+  },
+  "release_split:val": {
+   "avoid": 376,
+   "follow": 311,
+   "not_consider": 3340,
+   "overtake": 14,
+   "yield": 5
+  }
+ },
+ "grouped_split": {
+  "n_train_episodes": 2319,
+  "n_val_episodes": 733,
+  "n_val_recordings": 18,
+  "recordings_shared": 0,
+  "val_recordings": [
+   39,
+   46,
+   47,
+   49,
+   50,
+   51,
+   54,
+   55,
+   78,
+   98,
+   105,
+   107,
+   109,
+   115,
+   117,
+   122,
+   125,
+   128
+  ]
+ },
+ "release_split": {
+  "episodes_in_shared_recordings": 910,
+  "note": "scenes (recording_robot_segment) are disjoint; segments of the same recording are not",
+  "per_recording": {
+   "22": {
+    "min_segment_gap": 1,
+    "n_train_episodes": 47,
+    "n_val_episodes": 23,
+    "train_segments": [
+     0,
+     1
+    ],
+    "val_segments": [
+     2
+    ]
+   },
+   "25": {
+    "min_segment_gap": 1,
+    "n_train_episodes": 21,
+    "n_val_episodes": 2,
+    "train_segments": [
+     0,
+     2
+    ],
+    "val_segments": [
+     1
+    ]
+   },
+   "27": {
+    "min_segment_gap": 1,
+    "n_train_episodes": 66,
+    "n_val_episodes": 6,
+    "train_segments": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     9,
+     15,
+     17,
+     18,
+     19,
+     24,
+     25,
+     26,
+     27,
+     28,
+     30
+    ],
+    "val_segments": [
+     21,
+     29
+    ]
+   },
+   "32": {
+    "min_segment_gap": 2,
+    "n_train_episodes": 14,
+    "n_val_episodes": 4,
+    "train_segments": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "val_segments": [
+     5
+    ]
+   },
+   "38": {
+    "min_segment_gap": 1,
+    "n_train_episodes": 50,
+    "n_val_episodes": 39,
+    "train_segments": [
+     1,
+     2
+    ],
+    "val_segments": [
+     0
+    ]
+   },
+   "43": {
+    "min_segment_gap": 1,
+    "n_train_episodes": 2,
+    "n_val_episodes": 62,
+    "train_segments": [
+     0
+    ],
+    "val_segments": [
+     1
+    ]
+   },
+   "63": {
+    "min_segment_gap": 2,
+    "n_train_episodes": 9,
+    "n_val_episodes": 10,
+    "train_segments": [
+     2,
+     3,
+     4
+    ],
+    "val_segments": [
+     0
+    ]
+   },
+   "85": {
+    "min_segment_gap": 1,
+    "n_train_episodes": 14,
+    "n_val_episodes": 1,
+    "train_segments": [
+     0,
+     2,
+     3
+    ],
+    "val_segments": [
+     1
+    ]
+   },
+   "96": {
+    "min_segment_gap": 1,
+    "n_train_episodes": 26,
+    "n_val_episodes": 5,
+    "train_segments": [
+     0,
+     1
+    ],
+    "val_segments": [
+     2
+    ]
+   },
+   "99": {
+    "min_segment_gap": 1,
+    "n_train_episodes": 35,
+    "n_val_episodes": 15,
+    "train_segments": [
+     0,
+     1
+    ],
+    "val_segments": [
+     2
+    ]
+   },
+   "105": {
+    "min_segment_gap": 1,
+    "n_train_episodes": 19,
+    "n_val_episodes": 48,
+    "train_segments": [
+     1,
+     2
+    ],
+    "val_segments": [
+     0
+    ]
+   },
+   "108": {
+    "min_segment_gap": 1,
+    "n_train_episodes": 41,
+    "n_val_episodes": 21,
+    "train_segments": [
+     0,
+     2,
+     8,
+     9,
+     13,
+     14,
+     19,
+     62,
+     72,
+     77,
+     79,
+     83
+    ],
+    "val_segments": [
+     1,
+     4,
+     16,
+     17,
+     86
+    ]
+   },
+   "125": {
+    "min_segment_gap": 1,
+    "n_train_episodes": 34,
+    "n_val_episodes": 14,
+    "train_segments": [
+     0,
+     2,
+     4,
+     6
+    ],
+    "val_segments": [
+     3
+    ]
+   },
+   "126": {
+    "min_segment_gap": 2,
+    "n_train_episodes": 72,
+    "n_val_episodes": 21,
+    "train_segments": [
+     0,
+     1
+    ],
+    "val_segments": [
+     3
+    ]
+   },
+   "130": {
+    "min_segment_gap": 1,
+    "n_train_episodes": 43,
+    "n_val_episodes": 15,
+    "train_segments": [
+     3,
+     5
+    ],
+    "val_segments": [
+     4
+    ]
+   },
+   "131": {
+    "min_segment_gap": 1,
+    "n_train_episodes": 49,
+    "n_val_episodes": 82,
+    "train_segments": [
+     6,
+     8,
+     10
+    ],
+    "val_segments": [
+     7,
+     9
+    ]
+   }
+  },
+  "recordings_shared_train_val": [
+   22,
+   25,
+   27,
+   32,
+   38,
+   43,
+   63,
+   85,
+   96,
+   99,
+   105,
+   108,
+   125,
+   126,
+   130,
+   131
+  ],
+  "share_of_val_episodes_in_shared_recordings": 0.5387994143484627
+ }
+}

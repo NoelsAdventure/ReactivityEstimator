@@ -1,0 +1,98 @@
+{
+ "STARS|A": {
+  "metrics": {
+   "r2p macro-F1 (3 cls)": 0.8107758500838015,
+   "F1 avoid": 0.5814696485623003,
+   "F1 follow": 0.8944099378881988,
+   "F1 not consider": 0.956447963800905,
+   "p2r F1 avoid @0.5": 0.752755905511811,
+   "p2r F1 avoid @tuned": 0.7607726597325408,
+   "p2r AUROC": 0.964847157587371
+  },
+  "tuned_threshold": 0.427210127305149
+ },
+ "STARS|B": {
+  "metrics": {
+   "r2p macro-F1 (3 cls)": 0.8012128100153855,
+   "F1 avoid": 0.6152294503277862,
+   "F1 follow": 0.8397291196388262,
+   "F1 not consider": 0.9486798600795439,
+   "p2r F1 avoid @0.5": 0.7423602484472049,
+   "p2r F1 avoid @tuned": 0.7454627949183303,
+   "p2r AUROC": 0.9556229175341405
+  },
+  "tuned_threshold": 0.3957146712442424
+ },
+ "STARS + HST forecast|A": {
+  "metrics": {
+   "r2p macro-F1 (3 cls)": 0.7554249714064158,
+   "F1 avoid": 0.49242424242424243,
+   "F1 follow": 0.8198757763975155,
+   "F1 not consider": 0.9539748953974896,
+   "p2r F1 avoid @0.5": 0.592057761732852,
+   "p2r F1 avoid @tuned": 0.6710700132100397,
+   "p2r AUROC": 0.9317182224655534
+  },
+  "tuned_threshold": 0.27554258163309087
+ },
+ "STARS + HST forecast|B": {
+  "metrics": {
+   "r2p macro-F1 (3 cls)": 0.7407385388044414,
+   "F1 avoid": 0.5194947830862163,
+   "F1 follow": 0.7654609101516919,
+   "F1 not consider": 0.9372599231754162,
+   "p2r F1 avoid @0.5": 0.6103585657370518,
+   "p2r F1 avoid @tuned": 0.6583929322675641,
+   "p2r AUROC": 0.9232196758984835
+  },
+  "tuned_threshold": 0.3261082594445254
+ },
+ "Hybrid|A": {
+  "metrics": {
+   "r2p macro-F1 (3 cls)": 0.7761077819901349,
+   "F1 avoid": 0.5405405405405406,
+   "F1 follow": 0.8352941176470589,
+   "F1 not consider": 0.9524886877828054,
+   "p2r F1 avoid @0.5": 0.735632183908046,
+   "p2r F1 avoid @tuned": 0.7430340557275542,
+   "p2r AUROC": 0.9629236244182864
+  },
+  "tuned_threshold": 0.41434723586938454
+ },
+ "Hybrid|B": {
+  "metrics": {
+   "r2p macro-F1 (3 cls)": 0.8023092691747044,
+   "F1 avoid": 0.6402805611222445,
+   "F1 follow": 0.817762399077278,
+   "F1 not consider": 0.9488848473245908,
+   "p2r F1 avoid @0.5": 0.7585170340681363,
+   "p2r F1 avoid @tuned": 0.7643400138217,
+   "p2r AUROC": 0.9625669225943426
+  },
+  "tuned_threshold": 0.39842292973690663
+ },
+ "Hybrid + HST forecast|A": {
+  "metrics": {
+   "r2p macro-F1 (3 cls)": 0.7562117749811249,
+   "F1 avoid": 0.5208333333333334,
+   "F1 follow": 0.7976190476190477,
+   "F1 not consider": 0.9501829439909936,
+   "p2r F1 avoid @0.5": 0.6362098138747885,
+   "p2r F1 avoid @tuned": 0.6763425253991292,
+   "p2r AUROC": 0.940885117255224
+  },
+  "tuned_threshold": 0.38062213548451324
+ },
+ "Hybrid + HST forecast|B": {
+  "metrics": {
+   "r2p macro-F1 (3 cls)": 0.7560452268545671,
+   "F1 avoid": 0.5432230522945571,
+   "F1 follow": 0.7846944603083952,
+   "F1 not consider": 0.9402181679607489,
+   "p2r F1 avoid @0.5": 0.6589861751152074,
+   "p2r F1 avoid @tuned": 0.7007080025745548,
+   "p2r AUROC": 0.9354064581320065
+  },
+  "tuned_threshold": 0.3430860043743106
+ }
+}

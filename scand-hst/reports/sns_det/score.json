@@ -1,0 +1,271 @@
+{
+ "n_refs": 2683,
+ "n_people": 399,
+ "n_clips": 60,
+ "n_recordings": 15,
+ "native": {
+  "vitdet": {
+   "0.5": {
+    "recovered": 2678,
+    "total": 2683,
+    "frac": 0.9981364144614238,
+    "people_ge5": 279,
+    "people": 399,
+    "people_ge1": 399
+   },
+   "0.75": {
+    "recovered": 2673,
+    "total": 2683,
+    "frac": 0.9962728289228475,
+    "people_ge5": 278,
+    "people": 399,
+    "people_ge1": 399
+   },
+   "0.95": {
+    "recovered": 2373,
+    "total": 2683,
+    "frac": 0.8844576966082743,
+    "people_ge5": 254,
+    "people": 399,
+    "people_ge1": 394
+   },
+   "threshold": 0.8
+  },
+  "maskrcnn": {
+   "0.5": {
+    "recovered": 2646,
+    "total": 2683,
+    "frac": 0.9862094670145359,
+    "people_ge5": 278,
+    "people": 399,
+    "people_ge1": 392
+   },
+   "0.75": {
+    "recovered": 2610,
+    "total": 2683,
+    "frac": 0.9727916511367872,
+    "people_ge5": 275,
+    "people": 399,
+    "people_ge1": 390
+   },
+   "0.95": {
+    "recovered": 976,
+    "total": 2683,
+    "frac": 0.3637718971300783,
+    "people_ge5": 70,
+    "people": 399,
+    "people_ge1": 320
+   },
+   "threshold": 0.8
+  },
+  "yolo": {
+   "0.5": {
+    "recovered": 2667,
+    "total": 2683,
+    "frac": 0.9940365262765561,
+    "people_ge5": 279,
+    "people": 399,
+    "people_ge1": 398
+   },
+   "0.75": {
+    "recovered": 2633,
+    "total": 2683,
+    "frac": 0.9813641446142378,
+    "people_ge5": 276,
+    "people": 399,
+    "people_ge1": 397
+   },
+   "0.95": {
+    "recovered": 1517,
+    "total": 2683,
+    "frac": 0.5654118524040254,
+    "people_ge5": 146,
+    "people": 399,
+    "people_ge1": 355
+   },
+   "threshold": 0.25
+  }
+ },
+ "score0.5": {
+  "vitdet": {
+   "0.5": {
+    "recovered": 2683,
+    "total": 2683,
+    "frac": 1.0,
+    "people_ge5": 281,
+    "people": 399,
+    "people_ge1": 399
+   },
+   "0.75": {
+    "recovered": 2678,
+    "total": 2683,
+    "frac": 0.9981364144614238,
+    "people_ge5": 280,
+    "people": 399,
+    "people_ge1": 399
+   },
+   "0.95": {
+    "recovered": 2374,
+    "total": 2683,
+    "frac": 0.8848304137159896,
+    "people_ge5": 255,
+    "people": 399,
+    "people_ge1": 394
+   },
+   "threshold": 0.5
+  },
+  "maskrcnn": {
+   "0.5": {
+    "recovered": 2674,
+    "total": 2683,
+    "frac": 0.9966455460305628,
+    "people_ge5": 280,
+    "people": 399,
+    "people_ge1": 397
+   },
+   "0.75": {
+    "recovered": 2635,
+    "total": 2683,
+    "frac": 0.9821095788296683,
+    "people_ge5": 276,
+    "people": 399,
+    "people_ge1": 395
+   },
+   "0.95": {
+    "recovered": 976,
+    "total": 2683,
+    "frac": 0.3637718971300783,
+    "people_ge5": 70,
+    "people": 399,
+    "people_ge1": 320
+   },
+   "threshold": 0.5
+  },
+  "yolo": {
+   "0.5": {
+    "recovered": 2611,
+    "total": 2683,
+    "frac": 0.9731643682445025,
+    "people_ge5": 275,
+    "people": 399,
+    "people_ge1": 395
+   },
+   "0.75": {
+    "recovered": 2581,
+    "total": 2683,
+    "frac": 0.9619828550130451,
+    "people_ge5": 272,
+    "people": 399,
+    "people_ge1": 393
+   },
+   "0.95": {
+    "recovered": 1510,
+    "total": 2683,
+    "frac": 0.5628028326500186,
+    "people_ge5": 145,
+    "people": 399,
+    "people_ge1": 354
+   },
+   "threshold": 0.5
+  }
+ },
+ "raw_detector_thresh": {
+  "vitdet": {
+   "0.5": {
+    "recovered": 2683,
+    "total": 2683,
+    "frac": 1.0,
+    "people_ge5": 281,
+    "people": 399,
+    "people_ge1": 399
+   },
+   "0.75": {
+    "recovered": 2678,
+    "total": 2683,
+    "frac": 0.9981364144614238,
+    "people_ge5": 280,
+    "people": 399,
+    "people_ge1": 399
+   },
+   "0.95": {
+    "recovered": 2374,
+    "total": 2683,
+    "frac": 0.8848304137159896,
+    "people_ge5": 255,
+    "people": 399,
+    "people_ge1": 394
+   },
+   "threshold": 0.5
+  },
+  "maskrcnn": {
+   "0.5": {
+    "recovered": 2674,
+    "total": 2683,
+    "frac": 0.9966455460305628,
+    "people_ge5": 280,
+    "people": 399,
+    "people_ge1": 397
+   },
+   "0.75": {
+    "recovered": 2635,
+    "total": 2683,
+    "frac": 0.9821095788296683,
+    "people_ge5": 276,
+    "people": 399,
+    "people_ge1": 395
+   },
+   "0.95": {
+    "recovered": 976,
+    "total": 2683,
+    "frac": 0.3637718971300783,
+    "people_ge5": 70,
+    "people": 399,
+    "people_ge1": 320
+   },
+   "threshold": 0.5
+  },
+  "yolo": {
+   "0.5": {
+    "recovered": 2667,
+    "total": 2683,
+    "frac": 0.9940365262765561,
+    "people_ge5": 279,
+    "people": 399,
+    "people_ge1": 398
+   },
+   "0.75": {
+    "recovered": 2633,
+    "total": 2683,
+    "frac": 0.9813641446142378,
+    "people_ge5": 276,
+    "people": 399,
+    "people_ge1": 397
+   },
+   "0.95": {
+    "recovered": 1517,
+    "total": 2683,
+    "frac": 0.5654118524040254,
+    "people_ge5": 146,
+    "people": 399,
+    "people_ge1": 355
+   },
+   "threshold": 0.25
+  }
+ },
+ "consistency": {
+  "top_two": [
+   "vitdet",
+   "yolo"
+  ],
+  "pooled_diff": 0.014908684308609699,
+  "boot95": [
+   0.010033406689268217,
+   0.020500536106711903
+  ],
+  "recordings_a_better": 9,
+  "recordings_b_better": 0,
+  "recordings_equal": 6,
+  "n_recordings": 15,
+  "verdict": "vitdet better"
+ }
+}

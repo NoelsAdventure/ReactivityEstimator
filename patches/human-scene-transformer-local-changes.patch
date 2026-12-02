@@ -1,0 +1,78 @@
+diff --git a/human_scene_transformer/data/jrdb_preprocess_test.py b/human_scene_transformer/data/jrdb_preprocess_test.py
+index f529a6e..ef5be95 100644
+--- a/human_scene_transformer/data/jrdb_preprocess_test.py
++++ b/human_scene_transformer/data/jrdb_preprocess_test.py
+@@ -172,20 +172,10 @@ def jrdb_preprocess_test(input_path, output_path):
+       ).rename_axis(['timestep', 'id'])  # pytype: disable=missing-parameter  # pandas-drop-duplicates-overloads
+ 
+       agents_df = agents_df.join(keypoints_df)
+-      agents_df.keypoints.fillna(
+-          dict(
+-              zip(
+-                  agents_df.index[agents_df['keypoints'].isnull()],
+-                  [np.ones((33, 3)) * np.nan]
+-                  * len(
+-                      agents_df.loc[
+-                          agents_df['keypoints'].isnull(), 'keypoints'
+-                      ]
+-                  ),
+-              )
+-          ),
+-          inplace=True,
+-      )
++      missing_kp = agents_df['keypoints'].isnull()
++      agents_df['keypoints'] = agents_df['keypoints'].astype(object)
++      for idx in agents_df.index[missing_kp]:
++        agents_df.at[idx, 'keypoints'] = np.ones((33, 3)) * np.nan
+ 
+     robot_df = pd.DataFrame.from_dict(robot_odom, orient='index').rename_axis(  # pytype: disable=missing-parameter  # pandas-drop-duplicates-overloads
+         ['timestep']
+@@ -202,7 +192,8 @@ def jrdb_preprocess_test(input_path, output_path):
+         agents_df.unstack('id')
+         .iloc[::subsample]
+         .reset_index(drop=True)
+-        .stack('id', dropna=True)
++        .stack('id')
++        .dropna(how='all')
+     )
+ 
+     agents_in_odometry_df = utils.agents_to_odometry_frame(
+diff --git a/human_scene_transformer/data/jrdb_preprocess_train.py b/human_scene_transformer/data/jrdb_preprocess_train.py
+index 5ec2e48..3872ad2 100644
+--- a/human_scene_transformer/data/jrdb_preprocess_train.py
++++ b/human_scene_transformer/data/jrdb_preprocess_train.py
+@@ -161,20 +161,10 @@ def jrdb_preprocess_train(input_path, output_path):
+       ).rename_axis(['timestep', 'id'])  # pytype: disable=missing-parameter  # pandas-drop-duplicates-overloads
+ 
+       agents_df = agents_df.join(keypoints_df)
+-      agents_df.keypoints.fillna(
+-          dict(
+-              zip(
+-                  agents_df.index[agents_df['keypoints'].isnull()],
+-                  [np.ones((33, 3)) * np.nan]
+-                  * len(
+-                      agents_df.loc[
+-                          agents_df['keypoints'].isnull(), 'keypoints'
+-                      ]
+-                  ),
+-              )
+-          ),
+-          inplace=True,
+-      )
++      missing_kp = agents_df['keypoints'].isnull()
++      agents_df['keypoints'] = agents_df['keypoints'].astype(object)
++      for idx in agents_df.index[missing_kp]:
++        agents_df.at[idx, 'keypoints'] = np.ones((33, 3)) * np.nan
+ 
+     robot_df = pd.DataFrame.from_dict(robot_odom, orient='index').rename_axis(  # pytype: disable=missing-parameter  # pandas-drop-duplicates-overloads
+         ['timestep']
+@@ -191,7 +181,8 @@ def jrdb_preprocess_train(input_path, output_path):
+         agents_df.unstack('id')
+         .iloc[::subsample]
+         .reset_index(drop=True)
+-        .stack('id', dropna=True)
++        .stack('id')
++        .dropna(how='all')
+     )
+ 
+     agents_in_odometry_df = utils.agents_to_odometry_frame(

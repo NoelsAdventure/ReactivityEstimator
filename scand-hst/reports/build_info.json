@@ -1,0 +1,43 @@
+{
+ "detector_sha256": "4c6d179786eddf6134ee469ae2f4ce04cbe4e9d1a47d6b669d9cd6b9c6c513d8",
+ "git_heads": {
+  "datasets/socialnav_sub": "1eb7a98bf330eac217b3de7371c9b3f87d8a02b1",
+  "human-scene-transformer": "f60bc7fd63487f7135f70b7ed4a1f25a1f32c5bd",
+  "stars": "13d840c5c0677ff52e928eea1679ba5ce1f19c14"
+ },
+ "label_class_order": [
+  "avoid",
+  "follow",
+  "overtake",
+  "yield",
+  "not_consider"
+ ],
+ "manifests": {
+  "combined_v1": {
+   "n_graphs": 6021,
+   "n_json_scenes": 225,
+   "n_ssub_graphs": 3052,
+   "scene_count_equal_json": 225,
+   "split_index_membership": {
+    "train -> json train": 2369,
+    "val -> json val": 683
+   },
+   "status": "per-episode mapping unresolved: graphs carry only a scene attr, no episode name or person id"
+  },
+  "h5_json": {
+   "social_nav_v3.h5": {
+    "examples": [],
+    "n_matched_by_name": 3052,
+    "n_with_any_mismatch": 0
+   },
+   "socialnav_human_oracle_v3.h5": {
+    "examples": [],
+    "n_matched_by_name": 683,
+    "n_with_any_mismatch": 0
+   }
+  },
+  "n_episodes": 3112,
+  "n_targets": 15630
+ },
+ "model_sha256": "64437af838a65d18e5ba7a0d39b465540069bc8aae8308de3e318aad31fcbc7b"
+}

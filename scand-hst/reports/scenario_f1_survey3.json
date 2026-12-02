@@ -1,0 +1,142 @@
+{
+ "overall": {
+  "Heuristic rules (Ours v3)": "F1 all = 0.58",
+  "Hybrid + visual cues, trained on Ours v3 \u2192 survey": "F1 all = 0.47 \u00b1 0.05",
+  "Hybrid + visual cues, survey CV": "F1 all = 0.39 \u00b1 0.01"
+ },
+ "groups": {
+  "approach": {
+   "Heuristic rules (Ours v3)": {
+    "toward robot": 0.5777777777777777,
+    "level": 0.42857142857142855,
+    "away from robot": 0.6428571428571429
+   },
+   "Hybrid + visual cues, trained on Ours v3 \u2192 survey": {
+    "toward robot": 0.5195309161153564,
+    "level": 0.34259259259259256,
+    "away from robot": 0.19145299145299144
+   },
+   "Hybrid + visual cues, survey CV": {
+    "toward robot": 0.37748073217726397,
+    "level": 0.312114277789335,
+    "away from robot": 0.4876847290640394
+   },
+   "survey_avoid": {
+    "toward robot": 45,
+    "level": 7,
+    "away from robot": 12
+   },
+   "people": {
+    "toward robot": 318,
+    "level": 49,
+    "away from robot": 32
+   }
+  },
+  "walking direction": {
+   "Heuristic rules (Ours v3)": {
+    "standing": 0.6021505376344086,
+    "same direction": 0.0,
+    "crossing": 1.0,
+    "head-on": 0.5432098765432098
+   },
+   "Hybrid + visual cues, trained on Ours v3 \u2192 survey": {
+    "standing": 0.43310942624810184,
+    "same direction": 0.3333333333333333,
+    "crossing": 0.7777777777777777,
+    "head-on": 0.5051425899953249
+   },
+   "Hybrid + visual cues, survey CV": {
+    "standing": 0.3720494800316995,
+    "same direction": 0.0,
+    "crossing": 0.5,
+    "head-on": 0.4391660970608339
+   },
+   "survey_avoid": {
+    "standing": 38,
+    "same direction": 1,
+    "crossing": 1,
+    "head-on": 24
+   },
+   "people": {
+    "standing": 240,
+    "same direction": 79,
+    "crossing": 8,
+    "head-on": 72
+   }
+  },
+  "body facing (\u00b10.5)": {
+   "Heuristic rules (Ours v3)": {
+    "facing robot": 0.6262626262626263,
+    "sideways": 0.5194805194805194,
+    "facing away": 0.0,
+    "no body cue": NaN
+   },
+   "Hybrid + visual cues, trained on Ours v3 \u2192 survey": {
+    "facing robot": 0.447265221878225,
+    "sideways": 0.5183306026813241,
+    "facing away": 0.2222222222222222,
+    "no body cue": NaN
+   },
+   "Hybrid + visual cues, survey CV": {
+    "facing robot": 0.45471798421152937,
+    "sideways": 0.35375879311806085,
+    "facing away": 0.0,
+    "no body cue": 0.0
+   },
+   "survey_avoid": {
+    "facing robot": 38,
+    "sideways": 25,
+    "facing away": 1,
+    "no body cue": 0
+   },
+   "people": {
+    "facing robot": 149,
+    "sideways": 131,
+    "facing away": 107,
+    "no body cue": 12
+   }
+  },
+  "bearing from robot heading": {
+   "Heuristic rules (Ours v3)": {
+    "0\u201320\u00b0": 0.6428571428571429,
+    "20\u201330\u00b0": 0.36363636363636365,
+    "30\u201350\u00b0": 0.6181818181818182,
+    "50\u201370\u00b0": 0.5517241379310345,
+    "70\u201390\u00b0": 0.4444444444444444,
+    ">90\u00b0": 0.6470588235294118
+   },
+   "Hybrid + visual cues, trained on Ours v3 \u2192 survey": {
+    "0\u201320\u00b0": 0.5581609195402298,
+    "20\u201330\u00b0": 0.38562091503267976,
+    "30\u201350\u00b0": 0.523557278208441,
+    "50\u201370\u00b0": 0.5567517278043594,
+    "70\u201390\u00b0": 0.4481481481481482,
+    ">90\u00b0": 0.16296296296296295
+   },
+   "Hybrid + visual cues, survey CV": {
+    "0\u201320\u00b0": 0.5437229437229437,
+    "20\u201330\u00b0": 0.2096116443942531,
+    "30\u201350\u00b0": 0.4047868286630261,
+    "50\u201370\u00b0": 0.3407744166618096,
+    "70\u201390\u00b0": 0.1971595655806182,
+    ">90\u00b0": 0.48067226890756304
+   },
+   "survey_avoid": {
+    "0\u201320\u00b0": 13,
+    "20\u201330\u00b0": 6,
+    "30\u201350\u00b0": 19,
+    "50\u201370\u00b0": 9,
+    "70\u201390\u00b0": 3,
+    ">90\u00b0": 14
+   },
+   "people": {
+    "0\u201320\u00b0": 101,
+    "20\u201330\u00b0": 56,
+    "30\u201350\u00b0": 102,
+    "50\u201370\u00b0": 65,
+    "70\u201390\u00b0": 36,
+    ">90\u00b0": 39
+   }
+  }
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "torch": "2.7.1+cu128",
+ "torchvision": "0.22.1+cu128",
+ "cuda": "12.8",
+ "detectron2": "0.6",
+ "config": "new_baselines/mask_rcnn_regnety_4gf_dds_FPN_400ep_LSJ.py",
+ "weights": "https://dl.fbaipublicfiles.com/detectron2/new_baselines/mask_rcnn_regnety_4gf_dds_FPN_400ep_LSJ/42045954/model_final_ef3a80.pkl",
+ "score_thresh": 0.5,
+ "nms": 0.4,
+ "frames": 6,
+ "seconds": 0.5,
+ "gpu_mem_mb_peak": 704,
+ "device": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition"
+}

@@ -1,0 +1,16 @@
+{
+ "torch": "2.7.1+cu128",
+ "torchvision": "0.22.1+cu128",
+ "cuda": "12.8",
+ "ultralytics": "8.4.202",
+ "weights": "/home/nail/Documents/TRAN2026/ultralytics/yolo12m.pt",
+ "weights_sha256_16MB": "23b276a3a630da6c",
+ "conf": 0.25,
+ "classes": [
+  0
+ ],
+ "frames": 6,
+ "seconds": 0.8,
+ "gpu_mem_mb_peak": 158,
+ "device": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition"
+}

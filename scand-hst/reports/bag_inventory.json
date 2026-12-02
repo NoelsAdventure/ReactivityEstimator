@@ -1,0 +1,174 @@
+[
+ {
+  "file": "A_Spot_Union_Union_Wed_Nov_10_67.bag",
+  "recording": 67,
+  "size_bytes": 898839087,
+  "start_ns": 1636564154921853330,
+  "end_ns": 1636564257738398492,
+  "duration_s": 102.816545162,
+  "topics": {
+   "/localization": {
+    "msgtype": "amrl_msgs/msg/Localization2DMsg",
+    "count": 1684
+   },
+   "/navigation/cmd_vel": {
+    "msgtype": "geometry_msgs/msg/Twist",
+    "count": 4113
+   },
+   "/spot/camera/right/image/compressed": {
+    "msgtype": "sensor_msgs/msg/CompressedImage",
+    "count": 461
+   },
+   "/joystick": {
+    "msgtype": "sensor_msgs/msg/Joy",
+    "count": 6041
+   },
+   "/tf": {
+    "msgtype": "tf2_msgs/msg/TFMessage",
+    "count": 6776
+   },
+   "/joint_states": {
+    "msgtype": "sensor_msgs/msg/JointState",
+    "count": 1683
+   },
+   "/odom": {
+    "msgtype": "nav_msgs/msg/Odometry",
+    "count": 1683
+   },
+   "/scan": {
+    "msgtype": "sensor_msgs/msg/LaserScan",
+    "count": 1019
+   },
+   "/velodyne_points": {
+    "msgtype": "sensor_msgs/msg/PointCloud2",
+    "count": 1019
+   },
+   "/spot/camera/frontleft/camera_info": {
+    "msgtype": "sensor_msgs/msg/CameraInfo",
+    "count": 461
+   },
+   "/spot/camera/frontleft/image/compressed": {
+    "msgtype": "sensor_msgs/msg/CompressedImage",
+    "count": 461
+   },
+   "/spot/camera/frontright/camera_info": {
+    "msgtype": "sensor_msgs/msg/CameraInfo",
+    "count": 461
+   },
+   "/spot/camera/frontright/image/compressed": {
+    "msgtype": "sensor_msgs/msg/CompressedImage",
+    "count": 461
+   },
+   "/spot/camera/back/camera_info": {
+    "msgtype": "sensor_msgs/msg/CameraInfo",
+    "count": 460
+   },
+   "/spot/camera/back/image/compressed": {
+    "msgtype": "sensor_msgs/msg/CompressedImage",
+    "count": 460
+   },
+   "/spot/camera/left/camera_info": {
+    "msgtype": "sensor_msgs/msg/CameraInfo",
+    "count": 460
+   },
+   "/spot/camera/right/camera_info": {
+    "msgtype": "sensor_msgs/msg/CameraInfo",
+    "count": 460
+   },
+   "/spot/camera/left/image/compressed": {
+    "msgtype": "sensor_msgs/msg/CompressedImage",
+    "count": 460
+   },
+   "/image_raw/compressed": {
+    "msgtype": "sensor_msgs/msg/CompressedImage",
+    "count": 3031
+   }
+  }
+ },
+ {
+  "file": "B_Spot_LBJ_Thompson_Sat_Nov_13_101.bag",
+  "recording": 101,
+  "size_bytes": 1229045761,
+  "start_ns": 1636844959112997124,
+  "end_ns": 1636845102418600457,
+  "duration_s": 143.305603333,
+  "topics": {
+   "/localization": {
+    "msgtype": "amrl_msgs/msg/Localization2DMsg",
+    "count": 2346
+   },
+   "/joystick": {
+    "msgtype": "sensor_msgs/msg/Joy",
+    "count": 8589
+   },
+   "/spot/camera/left/image/compressed": {
+    "msgtype": "sensor_msgs/msg/CompressedImage",
+    "count": 642
+   },
+   "/spot/camera/right/image/compressed": {
+    "msgtype": "sensor_msgs/msg/CompressedImage",
+    "count": 642
+   },
+   "/navigation/cmd_vel": {
+    "msgtype": "geometry_msgs/msg/Twist",
+    "count": 5732
+   },
+   "/tf": {
+    "msgtype": "tf2_msgs/msg/TFMessage",
+    "count": 9451
+   },
+   "/joint_states": {
+    "msgtype": "sensor_msgs/msg/JointState",
+    "count": 2345
+   },
+   "/odom": {
+    "msgtype": "nav_msgs/msg/Odometry",
+    "count": 2345
+   },
+   "/spot/camera/frontleft/image/compressed": {
+    "msgtype": "sensor_msgs/msg/CompressedImage",
+    "count": 642
+   },
+   "/spot/camera/frontright/camera_info": {
+    "msgtype": "sensor_msgs/msg/CameraInfo",
+    "count": 642
+   },
+   "/spot/camera/frontleft/camera_info": {
+    "msgtype": "sensor_msgs/msg/CameraInfo",
+    "count": 642
+   },
+   "/spot/camera/frontright/image/compressed": {
+    "msgtype": "sensor_msgs/msg/CompressedImage",
+    "count": 642
+   },
+   "/scan": {
+    "msgtype": "sensor_msgs/msg/LaserScan",
+    "count": 1421
+   },
+   "/velodyne_points": {
+    "msgtype": "sensor_msgs/msg/PointCloud2",
+    "count": 1421
+   },
+   "/spot/camera/back/camera_info": {
+    "msgtype": "sensor_msgs/msg/CameraInfo",
+    "count": 642
+   },
+   "/spot/camera/back/image/compressed": {
+    "msgtype": "sensor_msgs/msg/CompressedImage",
+    "count": 642
+   },
+   "/spot/camera/left/camera_info": {
+    "msgtype": "sensor_msgs/msg/CameraInfo",
+    "count": 641
+   },
+   "/spot/camera/right/camera_info": {
+    "msgtype": "sensor_msgs/msg/CameraInfo",
+    "count": 641
+   },
+   "/image_raw/compressed": {
+    "msgtype": "sensor_msgs/msg/CompressedImage",
+    "count": 4245
+   }
+  }
+ }
+]

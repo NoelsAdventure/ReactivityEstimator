@@ -1,0 +1,168 @@
+{
+ "n_people": 174,
+ "n_avoid": 53,
+ "estimators": {
+  "stars": {
+   "name": "STARS",
+   "people": 174,
+   "n_avoid": 53,
+   "auroc_end_of_clip": 0.7612661780757836,
+   "mean_in_clip_avoid": 0.1710245881970255,
+   "mean_in_clip_not": 0.08561106765883832,
+   "mean_outside_avoid": 0.20613460406768466,
+   "mean_outside_not": 0.10342632483875291,
+   "max": 0.7166225,
+   "auroc_common": 0.7549221275345284,
+   "auroc_end_ci": [
+    0.6740252999595561,
+    0.8540965295028377
+   ],
+   "auroc_common_ci": [
+    0.6407631578947369,
+    0.8574740637651822
+   ]
+  },
+  "hybrid": {
+   "name": "Hybrid (STARS + visual cues)",
+   "people": 174,
+   "n_avoid": 53,
+   "auroc_end_of_clip": 0.8105410884141587,
+   "mean_in_clip_avoid": 0.14730569071976768,
+   "mean_in_clip_not": 0.06369376490177694,
+   "mean_outside_avoid": 0.15151791596649078,
+   "mean_outside_not": 0.0735634696153085,
+   "max": 0.5782393,
+   "auroc_common": 0.8022333235380548,
+   "auroc_end_ci": [
+    0.7129720466657973,
+    0.88884921361574
+   ],
+   "auroc_common_ci": [
+    0.7041523078529658,
+    0.8933589375116833
+   ]
+  },
+  "mt_zs": {
+   "name": "MT zero-shot",
+   "people": 174,
+   "n_avoid": 53,
+   "auroc_end_of_clip": 0.5164509589895525,
+   "mean_in_clip_avoid": 0.14354520708155238,
+   "mean_in_clip_not": 0.1618462214002378,
+   "mean_outside_avoid": 0.1510311199041184,
+   "mean_outside_not": 0.1537508800191448,
+   "max": 0.958014200471301,
+   "auroc_common": 0.5891860123420511,
+   "auroc_end_ci": [
+    0.39049508186411297,
+    0.6429052144598792
+   ],
+   "auroc_common_ci": [
+    0.45376413810905847,
+    0.73025786271809
+   ]
+  },
+  "mt_zs_pose": {
+   "name": "MT zero-shot + visual",
+   "people": 124,
+   "n_avoid": 41,
+   "auroc_end_of_clip": 0.6838084043491037,
+   "mean_in_clip_avoid": 0.14632431057439058,
+   "mean_in_clip_not": 0.11928012891754136,
+   "mean_outside_avoid": 0.1438707869507144,
+   "mean_outside_not": 0.13063608093839874,
+   "max": 0.7891754471333624,
+   "auroc_common": 0.6838084043491037,
+   "auroc_end_ci": [
+    0.5823124942763821,
+    0.7889130434782609
+   ],
+   "auroc_common_ci": [
+    0.5743896328065888,
+    0.7874701201254026
+   ]
+  },
+  "mt_ft": {
+   "name": "MT fine-tuned",
+   "people": 174,
+   "n_avoid": 53,
+   "auroc_end_of_clip": 0.5161390924684235,
+   "mean_in_clip_avoid": 0.22294987556467752,
+   "mean_in_clip_not": 0.18819851729834133,
+   "mean_outside_avoid": 0.19097614634167473,
+   "mean_outside_not": 0.19422649593769337,
+   "max": 0.9330995412730526,
+   "auroc_common": 0.5536291507493387,
+   "auroc_end_ci": [
+    0.3815417513550135,
+    0.6632456667510122
+   ],
+   "auroc_common_ci": [
+    0.4207143823467517,
+    0.6887906504065041
+   ]
+  },
+  "mt_ft_pose": {
+   "name": "MT fine-tuned + visual",
+   "people": 124,
+   "n_avoid": 41,
+   "auroc_end_of_clip": 0.6250367322950338,
+   "mean_in_clip_avoid": 0.18383804389348496,
+   "mean_in_clip_not": 0.12602349212930575,
+   "mean_outside_avoid": 0.12794306981881595,
+   "mean_outside_not": 0.11740201737268932,
+   "max": 0.8944292485669394,
+   "auroc_common": 0.6250367322950338,
+   "auroc_end_ci": [
+    0.49594140633413986,
+    0.7673726285189718
+   ],
+   "auroc_common_ci": [
+    0.47885628371016986,
+    0.7594683764794298
+   ]
+  },
+  "mt_scratch": {
+   "name": "MT from scratch",
+   "people": 174,
+   "n_avoid": 53,
+   "auroc_end_of_clip": 0.559332605644784,
+   "mean_in_clip_avoid": 0.2158942145243612,
+   "mean_in_clip_not": 0.1837988407024965,
+   "mean_outside_avoid": 0.21833425359523106,
+   "mean_outside_not": 0.17982503068144684,
+   "max": 0.9232392896970416,
+   "auroc_common": 0.5589186012342051,
+   "auroc_end_ci": [
+    0.4201239179634586,
+    0.6822941134636683
+   ],
+   "auroc_common_ci": [
+    0.3911057742989669,
+    0.7090382017852949
+   ]
+  },
+  "mt_scratch_pose": {
+   "name": "MT from scratch + visual",
+   "people": 124,
+   "n_avoid": 41,
+   "auroc_end_of_clip": 0.5307081986482516,
+   "mean_in_clip_avoid": 0.17578414142908877,
+   "mean_in_clip_not": 0.14935891138307728,
+   "mean_outside_avoid": 0.18913623436712537,
+   "mean_outside_not": 0.14405885960385173,
+   "max": 0.8661977465927148,
+   "auroc_common": 0.5307081986482516,
+   "auroc_end_ci": [
+    0.40310116055889,
+    0.6639120947509104
+   ],
+   "auroc_common_ci": [
+    0.41191982733175914,
+    0.6551214034459517
+   ]
+  }
+ },
+ "common_people": 124,
+ "common_avoid": 41
+}

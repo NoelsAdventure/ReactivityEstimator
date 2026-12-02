@@ -1,0 +1,7 @@
+{
+ "person_frames": 2683,
+ "pose_detected": 2386,
+ "head_ear_only_valid": 2343,
+ "head_valid_with_face_evidence": 1310,
+ "body_valid": 2381
+}

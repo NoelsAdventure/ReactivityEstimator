@@ -1,0 +1,908 @@
+{
+ "class_order": [
+  "avoid",
+  "follow",
+  "overtake",
+  "yield",
+  "not_consider"
+ ],
+ "stars_json": {
+  "train": {
+   "n_scenes": 191,
+   "n_episodes": 2369,
+   "n_targets": 11185,
+   "label_counts": [
+    1044,
+    803,
+    37,
+    19,
+    9282
+   ],
+   "unknown_labels": [],
+   "n_soft_targets": 44,
+   "recordings": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    35,
+    36,
+    38,
+    39,
+    40,
+    41,
+    43,
+    44,
+    46,
+    47,
+    48,
+    50,
+    51,
+    52,
+    55,
+    57,
+    58,
+    59,
+    60,
+    61,
+    63,
+    66,
+    67,
+    71,
+    72,
+    73,
+    75,
+    76,
+    77,
+    78,
+    85,
+    86,
+    96,
+    98,
+    99,
+    103,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    113,
+    115,
+    117,
+    122,
+    124,
+    125,
+    126,
+    127,
+    128,
+    130,
+    131,
+    132
+   ]
+  },
+  "val": {
+   "n_scenes": 34,
+   "n_episodes": 683,
+   "n_targets": 4046,
+   "label_counts": [
+    376,
+    311,
+    14,
+    5,
+    3340
+   ],
+   "unknown_labels": [],
+   "n_soft_targets": 5,
+   "recordings": [
+    22,
+    25,
+    27,
+    32,
+    37,
+    38,
+    43,
+    49,
+    54,
+    62,
+    63,
+    70,
+    80,
+    82,
+    83,
+    85,
+    96,
+    99,
+    100,
+    104,
+    105,
+    108,
+    116,
+    125,
+    126,
+    130,
+    131
+   ]
+  }
+ },
+ "reference_check": {
+  "train": {
+   "got": [
+    1044,
+    803,
+    37,
+    19,
+    9282
+   ],
+   "reference": [
+    1044,
+    803,
+    37,
+    19,
+    9282
+   ],
+   "match": true
+  },
+  "val": {
+   "got": [
+    376,
+    311,
+    14,
+    5,
+    3340
+   ],
+   "reference": [
+    376,
+    311,
+    14,
+    5,
+    3340
+   ],
+   "match": true
+  }
+ },
+ "recording_overlap_train_val": [
+  22,
+  25,
+  27,
+  32,
+  38,
+  43,
+  63,
+  85,
+  96,
+  99,
+  105,
+  108,
+  125,
+  126,
+  130,
+  131
+ ],
+ "h5": {
+  "social_nav_v3.h5": {
+   "n_groups": 3052,
+   "sha256": "9c2d7ea3d611de9ee12d23c9746c62f9fd5527612199dea60f8b189bc0ec2e8c",
+   "n_scenes": 225,
+   "example_group": "100_Spot_0_0",
+   "datasets": {
+    "action_class_names": [
+     5
+    ],
+    "action_label": [
+     10
+    ],
+    "action_probs": [
+     10,
+     5
+    ],
+    "edge_attr": [
+     90,
+     20,
+     8
+    ],
+    "edge_index": [
+     2,
+     90
+    ],
+    "goal_position": [
+     2
+    ],
+    "node_type": [
+     10
+    ],
+    "people_ids": [
+     9
+    ],
+    "people_trajectories": [
+     9,
+     20,
+     3
+    ],
+    "robot_trajectory": [
+     20,
+     3
+    ]
+   }
+  },
+  "socialnav_human_oracle_v3.h5": {
+   "n_groups": 683,
+   "sha256": "e4c2db79c3d3d5bf50a7d83f4fa6a8d1a59d3b21975cf1963834b7693a86749a",
+   "n_scenes": 34,
+   "example_group": "100_Spot_0_0",
+   "datasets": {
+    "action_class_names": [
+     5
+    ],
+    "action_label": [
+     10
+    ],
+    "action_probs": [
+     10,
+     5
+    ],
+    "edge_attr": [
+     90,
+     20,
+     8
+    ],
+    "edge_index": [
+     2,
+     90
+    ],
+    "goal_position": [
+     2
+    ],
+    "node_type": [
+     10
+    ],
+    "people_ids": [
+     9
+    ],
+    "people_trajectories": [
+     9,
+     20,
+     3
+    ],
+    "robot_trajectory": [
+     20,
+     3
+    ]
+   }
+  },
+  "social_nav_eval_combined.h5": {
+   "n_groups": 60,
+   "sha256": "16f0240784afc2357e29b254185aabc1b07a07737908942ae9b852d91d073831",
+   "n_scenes": 25,
+   "example_group": "sample_0",
+   "datasets": {
+    "action_class_names": [
+     5
+    ],
+    "action_label": [
+     5
+    ],
+    "action_probs": [
+     5,
+     5
+    ],
+    "edge_attr": [
+     20,
+     40,
+     8
+    ],
+    "edge_index": [
+     2,
+     20
+    ],
+    "emotion_label": [
+     3
+    ],
+    "node_features": [
+     5,
+     592
+    ],
+    "node_type": [
+     5
+    ],
+    "valid_mask": [
+     5,
+     40
+    ]
+   }
+  },
+  "combined_v1.h5": {
+   "n_groups": 6021,
+   "sha256": "108497b820f1ce7b4ba6e4a193935bbe1c937f8f14aa702cad1503eb91236bd6",
+   "n_scenes": 285,
+   "example_group": "sample_0",
+   "datasets": {
+    "action_label": [
+     8
+    ],
+    "edge_attr": [
+     56,
+     40,
+     8
+    ],
+    "edge_index": [
+     2,
+     56
+    ],
+    "emotion_label": [
+     3
+    ],
+    "node_features": [
+     8,
+     592
+    ],
+    "node_type": [
+     8
+    ],
+    "valid_mask": [
+     8,
+     40
+    ]
+   }
+  }
+ },
+ "sns": {
+  "n_clips": 60,
+  "recordings": [
+   33,
+   34,
+   45,
+   53,
+   56,
+   64,
+   68,
+   69,
+   74,
+   79,
+   81,
+   101,
+   114,
+   123,
+   129
+  ],
+  "scenes": [
+   "33_Spot_45",
+   "34_Spot_0",
+   "45_Spot_0",
+   "53_Spot_0",
+   "56_Spot_0",
+   "56_Spot_1",
+   "64_Spot_0",
+   "64_Spot_3",
+   "64_Spot_4",
+   "68_Spot_1",
+   "69_Spot_1",
+   "74_Spot_0",
+   "74_Spot_2",
+   "74_Spot_3",
+   "74_Spot_4",
+   "79_Spot_0",
+   "81_Spot_0",
+   "101_Spot_1",
+   "114_Spot_3",
+   "123_Spot_0",
+   "129_Spot_0",
+   "129_Spot_1",
+   "129_Spot_6",
+   "129_Spot_7",
+   "129_Spot_8"
+  ],
+  "label_counts": {
+   "robot_action": {
+    "not considering": 309,
+    "avoiding": 54,
+    "following": 27,
+    "overtaking": 3,
+    "yielding to": 6
+   },
+   "person_action": {
+    "not considering": 340,
+    "avoiding": 55,
+    "yielding to": 2,
+    "overtaking": 2
+   }
+  }
+ },
+ "sns_vs_stars_recording_overlap": [],
+ "legacy_eval_scene_audit": [
+  {
+   "sample": 0,
+   "stored_scene": "101_Spot_1",
+   "matching_clips": [
+    "101_Spot_1_155"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 1,
+   "stored_scene": "101_Spot_1",
+   "matching_clips": [
+    "101_Spot_1_22"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 2,
+   "stored_scene": "101_Spot_1",
+   "matching_clips": [
+    "101_Spot_1_40"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 3,
+   "stored_scene": "114_Spot_3",
+   "matching_clips": [
+    "114_Spot_3_507"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 4,
+   "stored_scene": "123_Spot_0",
+   "matching_clips": [
+    "123_Spot_0_310"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 5,
+   "stored_scene": "123_Spot_0",
+   "matching_clips": [
+    "123_Spot_0_394"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 6,
+   "stored_scene": "129_Spot_0",
+   "matching_clips": [
+    "129_Spot_0_149"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 7,
+   "stored_scene": "129_Spot_1",
+   "matching_clips": [
+    "129_Spot_1_106"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 8,
+   "stored_scene": "129_Spot_1",
+   "matching_clips": [
+    "129_Spot_1_88"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 9,
+   "stored_scene": "129_Spot_6",
+   "matching_clips": [
+    "129_Spot_6_21"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 10,
+   "stored_scene": "129_Spot_7",
+   "matching_clips": [
+    "129_Spot_7_115"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 11,
+   "stored_scene": "129_Spot_7",
+   "matching_clips": [
+    "129_Spot_7_126"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 12,
+   "stored_scene": "129_Spot_7",
+   "matching_clips": [
+    "129_Spot_7_157"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 13,
+   "stored_scene": "129_Spot_7",
+   "matching_clips": [
+    "129_Spot_7_282"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 14,
+   "stored_scene": "129_Spot_7",
+   "matching_clips": [
+    "129_Spot_7_94"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 15,
+   "stored_scene": "129_Spot_8",
+   "matching_clips": [
+    "129_Spot_8_224"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 16,
+   "stored_scene": "33_Spot_45",
+   "matching_clips": [
+    "33_Spot_45_228"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 17,
+   "stored_scene": "33_Spot_45",
+   "matching_clips": [
+    "33_Spot_45_991"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 18,
+   "stored_scene": "34_Spot_0",
+   "matching_clips": [
+    "34_Spot_0_1070"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 19,
+   "stored_scene": "34_Spot_0",
+   "matching_clips": [
+    "34_Spot_0_1096"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 20,
+   "stored_scene": "34_Spot_0",
+   "matching_clips": [
+    "34_Spot_0_1190"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 21,
+   "stored_scene": "34_Spot_0",
+   "matching_clips": [
+    "34_Spot_0_1205"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 22,
+   "stored_scene": "34_Spot_0",
+   "matching_clips": [
+    "34_Spot_0_177"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 23,
+   "stored_scene": "34_Spot_0",
+   "matching_clips": [
+    "34_Spot_0_337"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 24,
+   "stored_scene": "34_Spot_0",
+   "matching_clips": [
+    "34_Spot_0_620"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 25,
+   "stored_scene": "34_Spot_0",
+   "matching_clips": [
+    "34_Spot_0_634"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 26,
+   "stored_scene": "34_Spot_0",
+   "matching_clips": [
+    "34_Spot_0_765"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 27,
+   "stored_scene": "34_Spot_0",
+   "matching_clips": [
+    "34_Spot_0_786"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 28,
+   "stored_scene": "34_Spot_0",
+   "matching_clips": [
+    "34_Spot_0_869"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 29,
+   "stored_scene": "45_Spot_0",
+   "matching_clips": [
+    "45_Spot_0_46"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 30,
+   "stored_scene": "53_Spot_0",
+   "matching_clips": [
+    "53_Spot_0_128"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 31,
+   "stored_scene": "53_Spot_0",
+   "matching_clips": [
+    "53_Spot_0_185"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 32,
+   "stored_scene": "53_Spot_0",
+   "matching_clips": [
+    "53_Spot_0_213"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 33,
+   "stored_scene": "56_Spot_0",
+   "matching_clips": [
+    "56_Spot_0_509"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 34,
+   "stored_scene": "56_Spot_0",
+   "matching_clips": [
+    "56_Spot_0_549"
+   ],
+   "scene_consistent": true
+  },
+  {
+   "sample": 35,
+   "stored_scene": "56_Spot_0",
+   "matching_clips": [
+    "101_Spot_1_155"
+   ],
+   "scene_consistent": false
+  },
+  {
+   "sample": 36,
+   "stored_scene": "56_Spot_0",
+   "matching_clips": [
+    "101_Spot_1_22"
+   ],
+   "scene_consistent": false
+  },
+  {
+   "sample": 37,
+   "stored_scene": "56_Spot_0",
+   "matching_clips": [
+    "114_Spot_3_507"
+   ],
+   "scene_consistent": false
+  },
+  {
+   "sample": 38,
+   "stored_scene": "56_Spot_0",
+   "matching_clips": [
+    "123_Spot_0_310"
+   ],
+   "scene_consistent": false
+  },
+  {
+   "sample": 39,
+   "stored_scene": "56_Spot_1",
+   "matching_clips": [
+    "123_Spot_0_394"
+   ],
+   "scene_consistent": false
+  },
+  {
+   "sample": 40,
+   "stored_scene": "56_Spot_1",
+   "matching_clips": [
+    "101_Spot_1_40"
+   ],
+   "scene_consistent": false
+  },
+  {
+   "sample": 41,
+   "stored_scene": "64_Spot_0",
+   "matching_clips": [
+    "129_Spot_0_149"
+   ],
+   "scene_consistent": false
+  },
+  {
+   "sample": 42,
+   "stored_scene": "64_Spot_0",
+   "matching_clips": [
+    "129_Spot_1_106"
+   ],
+   "scene_consistent": false
+  },
+  {
+   "sample": 43,
+   "stored_scene": "64_Spot_3",
+   "matching_clips": [
+    "129_Spot_1_88"
+   ],
+   "scene_consistent": false
+  },
+  {
+   "sample": 44,
+   "stored_scene": "64_Spot_4",
+   "matching_clips": [
+    "129_Spot_6_21"
+   ],
+   "scene_consistent": false
+  },
+  {
+   "sample": 45,
+   "stored_scene": "68_Spot_1",
+   "matching_clips": [
+    "129_Spot_7_157"
+   ],
+   "scene_consistent": false
+  },
+  {
+   "sample": 46,
+   "stored_scene": "69_Spot_1",
+   "matching_clips": [
+    "129_Spot_7_282"
+   ],
+   "scene_consistent": false
+  },
+  {
+   "sample": 47,
+   "stored_scene": "74_Spot_0",
+   "matching_clips": [
+    "129_Spot_7_94"
+   ],
+   "scene_consistent": false
+  },
+  {
+   "sample": 48,
+   "stored_scene": "74_Spot_0",
+   "matching_clips": [
+    "129_Spot_7_115"
+   ],
+   "scene_consistent": false
+  },
+  {
+   "sample": 49,
+   "stored_scene": "74_Spot_0",
+   "matching_clips": [
+    "129_Spot_7_126"
+   ],
+   "scene_consistent": false
+  },
+  {
+   "sample": 50,
+   "stored_scene": "74_Spot_2",
+   "matching_clips": [
+    "129_Spot_8_224"
+   ],
+   "scene_consistent": false
+  },
+  {
+   "sample": 51,
+   "stored_scene": "74_Spot_2",
+   "matching_clips": [
+    "33_Spot_45_228"
+   ],
+   "scene_consistent": false
+  },
+  {
+   "sample": 52,
+   "stored_scene": "74_Spot_2",
+   "matching_clips": [
+    "33_Spot_45_991"
+   ],
+   "scene_consistent": false
+  },
+  {
+   "sample": 53,
+   "stored_scene": "74_Spot_3",
+   "matching_clips": [
+    "34_Spot_0_1070"
+   ],
+   "scene_consistent": false
+  },
+  {
+   "sample": 54,
+   "stored_scene": "74_Spot_3",
+   "matching_clips": [
+    "34_Spot_0_1096"
+   ],
+   "scene_consistent": false
+  },
+  {
+   "sample": 55,
+   "stored_scene": "74_Spot_4",
+   "matching_clips": [
+    "34_Spot_0_1190"
+   ],
+   "scene_consistent": false
+  },
+  {
+   "sample": 56,
+   "stored_scene": "74_Spot_4",
+   "matching_clips": [
+    "34_Spot_0_1205"
+   ],
+   "scene_consistent": false
+  },
+  {
+   "sample": 57,
+   "stored_scene": "79_Spot_0",
+   "matching_clips": [
+    "34_Spot_0_177"
+   ],
+   "scene_consistent": false
+  },
+  {
+   "sample": 58,
+   "stored_scene": "81_Spot_0",
+   "matching_clips": [
+    "34_Spot_0_337"
+   ],
+   "scene_consistent": false
+  },
+  {
+   "sample": 59,
+   "stored_scene": "81_Spot_0",
+   "matching_clips": [
+    "34_Spot_0_620"
+   ],
+   "scene_consistent": false
+  }
+ ],
+ "legacy_eval_scene_audit_summary": {
+  "n_samples": 60,
+  "n_inconsistent": 25,
+  "n_no_match": 0
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "cv": {
+  "F1": 0.45454545454545453,
+  "ci": [
+   0.34192691029900335,
+   0.5467621419676213
+  ],
+  "precision": 0.3888888888888889,
+  "recall": 0.546875,
+  "called": 90,
+  "tp": 35,
+  "fp": 55,
+  "fn": 29
+ },
+ "chosen_per_fold": [
+  "A: CPA<1.5 m & closing>0.2 m/s (look-ahead 2 s); B: head-on (cos<-0.7) & dist<3 m",
+  "A: CPA<1.5 m & closing>0.2 m/s (look-ahead 2 s); B: head-on (cos<-0.7) & dist<3 m",
+  "A: CPA<1.5 m & closing>0.2 m/s (look-ahead 2 s); B: head-on (cos<-0.7) & dist<3 m",
+  "A: CPA<1.25 m & closing>0.2 m/s (look-ahead 2 s); B: head-on (cos<-0.85) & dist<5 m",
+  "A: CPA<1.75 m & closing>0.2 m/s (look-ahead 2 s); B: head-on (cos<-0.7) & dist<4 m"
+ ],
+ "best_all": {
+  "setting": "A: CPA<1.5 m & closing>0.2 m/s (look-ahead 2 s); B: head-on (cos<-0.7) & dist<3 m",
+  "F1": 0.5035971223021583,
+  "ci": [
+   0.39013906447534763,
+   0.59859228362878
+  ],
+  "precision": 0.4666666666666667,
+  "recall": 0.546875,
+  "called": 75,
+  "tp": 35,
+  "fp": 40,
+  "fn": 29
+ },
+ "reference": {
+  "rule-v2 (step-based)": {
+   "F1": 0.5,
+   "ci": [
+    0.3561574269995768,
+    0.6045079365079364
+   ],
+   "precision": 0.4722222222222222,
+   "recall": 0.53125,
+   "called": 72,
+   "tp": 34,
+   "fp": 38,
+   "fn": 30
+  },
+  "rule-v2 + veto": {
+   "F1": 0.5354330708661418,
+   "ci": [
+    0.3883495145631068,
+    0.6474885844748857
+   ],
+   "precision": 0.5396825396825397,
+   "recall": 0.53125,
+   "called": 63,
+   "tp": 34,
+   "fp": 29,
+   "fn": 30
+  },
+  "rule-v3 + veto (old: rule-v2 or head-on < 5 m)": {
+   "F1": 0.576271186440678,
+   "ci": [
+    0.4705194805194805,
+    0.6595202441974313
+   ],
+   "precision": 0.45132743362831856,
+   "recall": 0.796875,
+   "called": 113,
+   "tp": 51,
+   "fp": 62,
+   "fn": 13
+  }
+ }
+}

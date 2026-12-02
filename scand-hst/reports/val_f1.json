@@ -1,0 +1,34 @@
+{
+ "hybrid_release_m": {
+  "r2p_avoid": 0.37467859859356173,
+  "r2p_follow": 0.7851315701926548,
+  "r2p_not_consider": 0.9474510969450761,
+  "r2p_macro3": 0.7024204219104309,
+  "p2r_avoid_f1_rule_labels": 0.6473364638149313,
+  "n_dev_nodes": 2011,
+  "dev_class_counts": [
+   166,
+   83,
+   4,
+   5,
+   1753
+  ],
+  "dev_rule_pos": 0.1616111387369468
+ },
+ "stars_release_m": {
+  "r2p_avoid": 0.30699546685426404,
+  "r2p_follow": 0.8109737642696802,
+  "r2p_not_consider": 0.9483117887652139,
+  "r2p_macro3": 0.6887603399630526,
+  "p2r_avoid_f1_rule_labels": 0.6415464398389026,
+  "n_dev_nodes": 2011,
+  "dev_class_counts": [
+   166,
+   83,
+   4,
+   5,
+   1753
+  ],
+  "dev_rule_pos": 0.1616111387369468
+ }
+}

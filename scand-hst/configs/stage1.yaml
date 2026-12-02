@@ -1,0 +1,9 @@
+# Stage 1 pilot build. Paths are relative to the social-nav workspace root.
+out_dir: datasets/scand_stars_aligned/v0_pilot
+reports_dir: scand-hst/reports
+pilot:
+  # association + features + overlays (the two complete pilot windows)
+  stars_windows: [[train, 67_Spot_0, "200"]]
+  sns_windows: [101_Spot_1_155]
+  # odometry-alignment validation only, chosen by motion type from STARS rows (straight / turn / near-stationary)
+  alignment_validation: [[train, 24_Spot_0, "0"], [train, 25_Spot_2, "60"], [train, 106_Spot_7, "0"]]

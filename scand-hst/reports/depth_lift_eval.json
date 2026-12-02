@@ -1,0 +1,37 @@
+{
+ "n_frames": 178,
+ "timesteps": [
+  0,
+  4,
+  9
+ ],
+ "results": {
+  "outdoor": {
+   "n": 779,
+   "euclid_median_m": 17.94099457391552,
+   "euclid_p90_m": 27.07517097243762,
+   "x_median_abs_m": 16.52126288571857,
+   "y_median_abs_m": 5.108943465760602,
+   "x_median_signed_m": 16.52126288571857,
+   "x_rel_median": 2.964013048780797
+  },
+  "indoor": {
+   "n": 779,
+   "euclid_median_m": 1.7787085612215077,
+   "euclid_p90_m": 3.2583403150301686,
+   "x_median_abs_m": 1.3852318049231407,
+   "y_median_abs_m": 0.6114341213989765,
+   "x_median_signed_m": 1.030963416055771,
+   "x_rel_median": 0.2617660915906815
+  },
+  "ground_plane_model": {
+   "n": 778,
+   "euclid_median_m": 1.46525875814888,
+   "euclid_p90_m": 3.2055486958999078,
+   "x_median_abs_m": 1.2008261406082084,
+   "y_median_abs_m": 0.398084411871155,
+   "x_median_signed_m": 0.4009566065808494,
+   "x_rel_median": 0.23514160895009917
+  }
+ }
+}

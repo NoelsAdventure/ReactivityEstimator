@@ -1,0 +1,151 @@
+{
+ "vox_0.1": {
+  "frames": 2522,
+  "control_frames": 959,
+  "people_ge5_single_id": 204,
+  "recovers_joint_missed": 86,
+  "control_recovers_joint_missed": 41
+ },
+ "vox_0.2": {
+  "frames": 2443,
+  "control_frames": 812,
+  "people_ge5_single_id": 216,
+  "recovers_joint_missed": 46,
+  "control_recovers_joint_missed": 31
+ },
+ "vox_0.3": {
+  "frames": 2322,
+  "control_frames": 733,
+  "people_ge5_single_id": 223,
+  "recovers_joint_missed": 0,
+  "control_recovers_joint_missed": 25
+ },
+ "vox_0.4": {
+  "frames": 2167,
+  "control_frames": 676,
+  "people_ge5_single_id": 207,
+  "recovers_joint_missed": 2,
+  "control_recovers_joint_missed": 20
+ },
+ "vox_0.5": {
+  "frames": 1971,
+  "control_frames": 607,
+  "people_ge5_single_id": 192,
+  "recovers_joint_missed": 4,
+  "control_recovers_joint_missed": 18
+ },
+ "vox_0.6": {
+  "frames": 1746,
+  "control_frames": 525,
+  "people_ge5_single_id": 163,
+  "recovers_joint_missed": 4,
+  "control_recovers_joint_missed": 14
+ },
+ "vox_0.7": {
+  "frames": 1448,
+  "control_frames": 415,
+  "people_ge5_single_id": 133,
+  "recovers_joint_missed": 1,
+  "control_recovers_joint_missed": 10
+ },
+ "coda_0.1": {
+  "frames": 2279,
+  "control_frames": 755,
+  "people_ge5_single_id": 219,
+  "recovers_joint_missed": 29,
+  "control_recovers_joint_missed": 30
+ },
+ "coda_0.2": {
+  "frames": 2202,
+  "control_frames": 700,
+  "people_ge5_single_id": 220,
+  "recovers_joint_missed": 12,
+  "control_recovers_joint_missed": 27
+ },
+ "coda_0.3": {
+  "frames": 2124,
+  "control_frames": 661,
+  "people_ge5_single_id": 207,
+  "recovers_joint_missed": 0,
+  "control_recovers_joint_missed": 24
+ },
+ "coda_0.4": {
+  "frames": 2038,
+  "control_frames": 619,
+  "people_ge5_single_id": 199,
+  "recovers_joint_missed": 0,
+  "control_recovers_joint_missed": 20
+ },
+ "coda_0.5": {
+  "frames": 1898,
+  "control_frames": 574,
+  "people_ge5_single_id": 184,
+  "recovers_joint_missed": 0,
+  "control_recovers_joint_missed": 18
+ },
+ "coda_0.6": {
+  "frames": 1648,
+  "control_frames": 481,
+  "people_ge5_single_id": 157,
+  "recovers_joint_missed": 0,
+  "control_recovers_joint_missed": 16
+ },
+ "coda_0.7": {
+  "frames": 1140,
+  "control_frames": 329,
+  "people_ge5_single_id": 102,
+  "recovers_joint_missed": 0,
+  "control_recovers_joint_missed": 8
+ },
+ "cp_0.1": {
+  "frames": 2331,
+  "control_frames": 891,
+  "people_ge5_single_id": 171,
+  "recovers_joint_missed": 78,
+  "control_recovers_joint_missed": 38
+ },
+ "cp_0.2": {
+  "frames": 2262,
+  "control_frames": 770,
+  "people_ge5_single_id": 191,
+  "recovers_joint_missed": 59,
+  "control_recovers_joint_missed": 32
+ },
+ "cp_0.3": {
+  "frames": 2158,
+  "control_frames": 700,
+  "people_ge5_single_id": 192,
+  "recovers_joint_missed": 46,
+  "control_recovers_joint_missed": 27
+ },
+ "cp_0.4": {
+  "frames": 2037,
+  "control_frames": 620,
+  "people_ge5_single_id": 193,
+  "recovers_joint_missed": 33,
+  "control_recovers_joint_missed": 23
+ },
+ "cp_0.5": {
+  "frames": 1923,
+  "control_frames": 563,
+  "people_ge5_single_id": 183,
+  "recovers_joint_missed": 27,
+  "control_recovers_joint_missed": 18
+ },
+ "cp_0.6": {
+  "frames": 1740,
+  "control_frames": 486,
+  "people_ge5_single_id": 168,
+  "recovers_joint_missed": 21,
+  "control_recovers_joint_missed": 13
+ },
+ "cp_0.7": {
+  "frames": 1412,
+  "control_frames": 376,
+  "people_ge5_single_id": 135,
+  "recovers_joint_missed": 14,
+  "control_recovers_joint_missed": 7
+ },
+ "joint_missed_frames": 203,
+ "eligible_people": 281
+}

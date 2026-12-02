@@ -1,0 +1,46 @@
+{
+ "0.3": {
+  "vox": {
+   "person_frames": 2322,
+   "lost": 361,
+   "people_any": 379,
+   "people_ge5": 243
+  },
+  "coda": {
+   "person_frames": 2124,
+   "lost": 559,
+   "people_any": 366,
+   "people_ge5": 226
+  },
+  "both": 1966,
+  "only_vox": 356,
+  "only_coda": 158,
+  "neither": 203,
+  "either": 2480
+ },
+ "0.5": {
+  "vox": {
+   "person_frames": 1971,
+   "lost": 712,
+   "people_any": 340,
+   "people_ge5": 204
+  },
+  "coda": {
+   "person_frames": 1898,
+   "lost": 785,
+   "people_any": 353,
+   "people_ge5": 201
+  },
+  "both": 1545,
+  "only_vox": 426,
+  "only_coda": 353,
+  "neither": 359,
+  "either": 2324
+ },
+ "sns": {
+  "slots": 3990,
+  "person_frames": 2683,
+  "people": 399,
+  "people_ge5_boxes": 281
+ }
+}

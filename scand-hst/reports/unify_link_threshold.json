@@ -1,0 +1,1 @@
+{"chosen_max_mean_abs_dtheta_deg": 1.5, "youden": 0.5468941874744166, "rule": "link kept only if mean |bearing residual| over matched frames <= threshold; chosen on tuning recordings 25,63,99 against 7 s and 13 s placebo links"}

@@ -1,0 +1,683 @@
+diff -ruN '--exclude=.git' '--exclude=*.so' '--exclude=*.egg-info' '--exclude=__pycache__' '--exclude=build' '--exclude=centerpoint_master' /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/datasets/kitti/kitti_object_eval_python/eval_batch.py coda-models/pcdet/datasets/kitti/kitti_object_eval_python/eval_batch.py
+--- /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/datasets/kitti/kitti_object_eval_python/eval_batch.py	2026-11-05 13:31:59.638646899 -0600
++++ coda-models/pcdet/datasets/kitti/kitti_object_eval_python/eval_batch.py	2026-11-05 16:25:56.852708229 -0600
+@@ -589,7 +589,7 @@
+     for m in range(num_class):
+         for l in range(num_difficulty):
+             for k in range(num_minoverlap):
+-                for i in range(stat_dict["thresholds"][m, l, k].astype(np.int)):
++                for i in range(stat_dict["thresholds"][m, l, k].astype(int)):
+                     precision_check[m,l,k,i] = stat_dict['precision_top'][m, l, k, i] / stat_dict['precision_bot'][m, l, k, i]
+                     recall_check[m,l,k,i] = stat_dict['recall_top'][m, l, k, i] / stat_dict['recall_bot'][m, l, k, i]
+                     if compute_aos:
+diff -ruN '--exclude=.git' '--exclude=*.so' '--exclude=*.egg-info' '--exclude=__pycache__' '--exclude=build' '--exclude=centerpoint_master' /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/datasets/kitti/kitti_object_eval_python/kitti_common.py coda-models/pcdet/datasets/kitti/kitti_object_eval_python/kitti_common.py
+--- /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/datasets/kitti/kitti_object_eval_python/kitti_common.py	2026-11-05 13:31:59.638646899 -0600
++++ coda-models/pcdet/datasets/kitti/kitti_object_eval_python/kitti_common.py	2026-11-05 16:25:56.852619515 -0600
+@@ -261,9 +261,9 @@
+     occlusion = annos['occluded']
+     truncation = annos['truncated']
+     diff = []
+-    easy_mask = np.ones((len(dims), ), dtype=np.bool)
+-    moderate_mask = np.ones((len(dims), ), dtype=np.bool)
+-    hard_mask = np.ones((len(dims), ), dtype=np.bool)
++    easy_mask = np.ones((len(dims), ), dtype=bool)
++    moderate_mask = np.ones((len(dims), ), dtype=bool)
++    hard_mask = np.ones((len(dims), ), dtype=bool)
+     i = 0
+     for h, o, t in zip(height, occlusion, truncation):
+         if o > max_occlusion[0] or h <= min_height[0] or t > max_trunc[0]:
+diff -ruN '--exclude=.git' '--exclude=*.so' '--exclude=*.egg-info' '--exclude=__pycache__' '--exclude=build' '--exclude=centerpoint_master' /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/datasets/waymo/waymo_dataset.py coda-models/pcdet/datasets/waymo/waymo_dataset.py
+--- /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/datasets/waymo/waymo_dataset.py	2026-11-05 13:31:59.639152067 -0600
++++ coda-models/pcdet/datasets/waymo/waymo_dataset.py	2026-11-05 16:25:56.852509179 -0600
+@@ -247,7 +247,7 @@
+                     "recall_bot": np.zeros([num_metric, num_class, num_difficulty, num_minoverlap, N_SAMPLE_PTS]),
+                     "aos_top": np.zeros([num_metric, num_class, num_difficulty, num_minoverlap, N_SAMPLE_PTS]),
+                     "aos_bot": np.zeros([num_metric, num_class, num_difficulty, num_minoverlap, N_SAMPLE_PTS]),
+-                    "thresholds": np.zeros([num_metric, num_class, num_difficulty, num_minoverlap], dtype=np.int)
++                    "thresholds": np.zeros([num_metric, num_class, num_difficulty, num_minoverlap], dtype=int)
+                 }
+ 
+             # Combine all stat dicts for each metric together
+diff -ruN '--exclude=.git' '--exclude=*.so' '--exclude=*.egg-info' '--exclude=__pycache__' '--exclude=build' '--exclude=centerpoint_master' /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/models/backbones_2d/base_bev_backbone.py coda-models/pcdet/models/backbones_2d/base_bev_backbone.py
+--- /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/models/backbones_2d/base_bev_backbone.py	2026-11-05 13:31:59.639318036 -0600
++++ coda-models/pcdet/models/backbones_2d/base_bev_backbone.py	2026-11-05 16:25:56.852465824 -0600
+@@ -57,7 +57,7 @@
+                         nn.ReLU()
+                     ))
+                 else:
+-                    stride = np.round(1 / stride).astype(np.int)
++                    stride = np.round(1 / stride).astype(int)
+                     self.deblocks.append(nn.Sequential(
+                         nn.Conv2d(
+                             num_filters[idx], num_upsample_filters[idx],
+diff -ruN '--exclude=.git' '--exclude=*.so' '--exclude=*.egg-info' '--exclude=__pycache__' '--exclude=build' '--exclude=centerpoint_master' /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/ops/iou3d_nms/src/iou3d_cpu.cpp coda-models/pcdet/ops/iou3d_nms/src/iou3d_cpu.cpp
+--- /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/ops/iou3d_nms/src/iou3d_cpu.cpp	2026-11-05 13:31:59.640551038 -0600
++++ coda-models/pcdet/ops/iou3d_nms/src/iou3d_cpu.cpp	2026-11-05 13:33:59.114276994 -0600
+@@ -14,7 +14,7 @@
+ #include "iou3d_cpu.h"
+ 
+ #define CHECK_CUDA(x) do { \
+-  if (!x.type().is_cuda()) { \
++  if (!x.is_cuda()) { \
+     fprintf(stderr, "%s must be CUDA tensor at %s:%d\n", #x, __FILE__, __LINE__); \
+     exit(-1); \
+   } \
+@@ -239,9 +239,9 @@
+ 
+     int num_boxes_a = boxes_a_tensor.size(0);
+     int num_boxes_b = boxes_b_tensor.size(0);
+-    const float *boxes_a = boxes_a_tensor.data<float>();
+-    const float *boxes_b = boxes_b_tensor.data<float>();
+-    float *ans_iou = ans_iou_tensor.data<float>();
++    const float *boxes_a = boxes_a_tensor.data_ptr<float>();
++    const float *boxes_b = boxes_b_tensor.data_ptr<float>();
++    float *ans_iou = ans_iou_tensor.data_ptr<float>();
+ 
+     for (int i = 0; i < num_boxes_a; i++){
+         for (int j = 0; j < num_boxes_b; j++){
+diff -ruN '--exclude=.git' '--exclude=*.so' '--exclude=*.egg-info' '--exclude=__pycache__' '--exclude=build' '--exclude=centerpoint_master' /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/ops/iou3d_nms/src/iou3d_nms.cpp coda-models/pcdet/ops/iou3d_nms/src/iou3d_nms.cpp
+--- /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/ops/iou3d_nms/src/iou3d_nms.cpp	2026-11-05 13:31:59.640581724 -0600
++++ coda-models/pcdet/ops/iou3d_nms/src/iou3d_nms.cpp	2026-11-05 13:33:59.114349523 -0600
+@@ -12,7 +12,7 @@
+ #include "iou3d_nms.h"
+ 
+ #define CHECK_CUDA(x) do { \
+-  if (!x.type().is_cuda()) { \
++  if (!x.is_cuda()) { \
+     fprintf(stderr, "%s must be CUDA tensor at %s:%d\n", #x, __FILE__, __LINE__); \
+     exit(-1); \
+   } \
+@@ -58,9 +58,9 @@
+     int num_a = boxes_a.size(0);
+     int num_b = boxes_b.size(0);
+ 
+-    const float * boxes_a_data = boxes_a.data<float>();
+-    const float * boxes_b_data = boxes_b.data<float>();
+-    float * ans_overlap_data = ans_overlap.data<float>();
++    const float * boxes_a_data = boxes_a.data_ptr<float>();
++    const float * boxes_b_data = boxes_b.data_ptr<float>();
++    float * ans_overlap_data = ans_overlap.data_ptr<float>();
+ 
+     boxesoverlapLauncher(num_a, boxes_a_data, num_b, boxes_b_data, ans_overlap_data);
+ 
+@@ -78,9 +78,9 @@
+     int num_a = boxes_a.size(0);
+     int num_b = boxes_b.size(0);
+ 
+-    const float * boxes_a_data = boxes_a.data<float>();
+-    const float * boxes_b_data = boxes_b.data<float>();
+-    float * ans_iou_data = ans_iou.data<float>();
++    const float * boxes_a_data = boxes_a.data_ptr<float>();
++    const float * boxes_b_data = boxes_b.data_ptr<float>();
++    float * ans_iou_data = ans_iou.data_ptr<float>();
+ 
+     boxesioubevLauncher(num_a, boxes_a_data, num_b, boxes_b_data, ans_iou_data);
+ 
+@@ -94,8 +94,8 @@
+     CHECK_CONTIGUOUS(keep);
+ 
+     int boxes_num = boxes.size(0);
+-    const float * boxes_data = boxes.data<float>();
+-    long * keep_data = keep.data<long>();
++    const float * boxes_data = boxes.data_ptr<float>();
++    long * keep_data = keep.data_ptr<long>();
+ 
+     const int col_blocks = DIVUP(boxes_num, THREADS_PER_BLOCK_NMS);
+ 
+@@ -144,8 +144,8 @@
+     CHECK_CONTIGUOUS(keep);
+ 
+     int boxes_num = boxes.size(0);
+-    const float * boxes_data = boxes.data<float>();
+-    long * keep_data = keep.data<long>();
++    const float * boxes_data = boxes.data_ptr<float>();
++    long * keep_data = keep.data_ptr<long>();
+ 
+     const int col_blocks = DIVUP(boxes_num, THREADS_PER_BLOCK_NMS);
+ 
+diff -ruN '--exclude=.git' '--exclude=*.so' '--exclude=*.egg-info' '--exclude=__pycache__' '--exclude=build' '--exclude=centerpoint_master' /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/ops/pointnet2/pointnet2_batch/src/ball_query.cpp coda-models/pcdet/ops/pointnet2/pointnet2_batch/src/ball_query.cpp
+--- /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/ops/pointnet2/pointnet2_batch/src/ball_query.cpp	2026-11-05 13:31:59.640706681 -0600
++++ coda-models/pcdet/ops/pointnet2/pointnet2_batch/src/ball_query.cpp	2026-11-05 13:33:59.111074035 -0600
+@@ -7,15 +7,13 @@
+ 
+ #include <torch/serialize/tensor.h>
+ #include <vector>
+-#include <THC/THC.h>
+ #include <cuda.h>
+ #include <cuda_runtime_api.h>
+ #include "ball_query_gpu.h"
+ 
+-extern THCState *state;
+ 
+ #define CHECK_CUDA(x) do { \
+-	  if (!x.type().is_cuda()) { \
++	  if (!x.is_cuda()) { \
+ 		      fprintf(stderr, "%s must be CUDA tensor at %s:%d\n", #x, __FILE__, __LINE__); \
+ 		      exit(-1); \
+ 		    } \
+@@ -33,9 +31,9 @@
+     at::Tensor new_xyz_tensor, at::Tensor xyz_tensor, at::Tensor idx_tensor) {
+     CHECK_INPUT(new_xyz_tensor);
+     CHECK_INPUT(xyz_tensor);
+-    const float *new_xyz = new_xyz_tensor.data<float>();
+-    const float *xyz = xyz_tensor.data<float>();
+-    int *idx = idx_tensor.data<int>();
++    const float *new_xyz = new_xyz_tensor.data_ptr<float>();
++    const float *xyz = xyz_tensor.data_ptr<float>();
++    int *idx = idx_tensor.data_ptr<int>();
+     
+     ball_query_kernel_launcher_fast(b, n, m, radius, nsample, new_xyz, xyz, idx);
+     return 1;
+diff -ruN '--exclude=.git' '--exclude=*.so' '--exclude=*.egg-info' '--exclude=__pycache__' '--exclude=build' '--exclude=centerpoint_master' /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/ops/pointnet2/pointnet2_batch/src/group_points.cpp coda-models/pcdet/ops/pointnet2/pointnet2_batch/src/group_points.cpp
+--- /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/ops/pointnet2/pointnet2_batch/src/group_points.cpp	2026-11-05 13:31:59.640759481 -0600
++++ coda-models/pcdet/ops/pointnet2/pointnet2_batch/src/group_points.cpp	2026-11-05 13:33:59.110939503 -0600
+@@ -9,18 +9,16 @@
+ #include <cuda.h>
+ #include <cuda_runtime_api.h>
+ #include <vector>
+-#include <THC/THC.h>
+ #include "group_points_gpu.h"
+ 
+-extern THCState *state;
+ 
+ 
+ int group_points_grad_wrapper_fast(int b, int c, int n, int npoints, int nsample, 
+     at::Tensor grad_out_tensor, at::Tensor idx_tensor, at::Tensor grad_points_tensor) {
+ 
+-    float *grad_points = grad_points_tensor.data<float>();
+-    const int *idx = idx_tensor.data<int>();
+-    const float *grad_out = grad_out_tensor.data<float>();
++    float *grad_points = grad_points_tensor.data_ptr<float>();
++    const int *idx = idx_tensor.data_ptr<int>();
++    const float *grad_out = grad_out_tensor.data_ptr<float>();
+ 
+     group_points_grad_kernel_launcher_fast(b, c, n, npoints, nsample, grad_out, idx, grad_points);
+     return 1;
+@@ -30,9 +28,9 @@
+ int group_points_wrapper_fast(int b, int c, int n, int npoints, int nsample, 
+     at::Tensor points_tensor, at::Tensor idx_tensor, at::Tensor out_tensor) {
+ 
+-    const float *points = points_tensor.data<float>();
+-    const int *idx = idx_tensor.data<int>();
+-    float *out = out_tensor.data<float>();
++    const float *points = points_tensor.data_ptr<float>();
++    const int *idx = idx_tensor.data_ptr<int>();
++    float *out = out_tensor.data_ptr<float>();
+ 
+     group_points_kernel_launcher_fast(b, c, n, npoints, nsample, points, idx, out);
+     return 1;
+diff -ruN '--exclude=.git' '--exclude=*.so' '--exclude=*.egg-info' '--exclude=__pycache__' '--exclude=build' '--exclude=centerpoint_master' /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/ops/pointnet2/pointnet2_batch/src/interpolate.cpp coda-models/pcdet/ops/pointnet2/pointnet2_batch/src/interpolate.cpp
+--- /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/ops/pointnet2/pointnet2_batch/src/interpolate.cpp	2026-11-05 13:31:59.640759481 -0600
++++ coda-models/pcdet/ops/pointnet2/pointnet2_batch/src/interpolate.cpp	2026-11-05 13:33:59.110984791 -0600
+@@ -7,7 +7,6 @@
+ 
+ #include <torch/serialize/tensor.h>
+ #include <vector>
+-#include <THC/THC.h>
+ #include <math.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+@@ -15,15 +14,14 @@
+ #include <cuda_runtime_api.h>
+ #include "interpolate_gpu.h"
+ 
+-extern THCState *state;
+ 
+ 
+ void three_nn_wrapper_fast(int b, int n, int m, at::Tensor unknown_tensor, 
+     at::Tensor known_tensor, at::Tensor dist2_tensor, at::Tensor idx_tensor) {
+-    const float *unknown = unknown_tensor.data<float>();
+-    const float *known = known_tensor.data<float>();
+-    float *dist2 = dist2_tensor.data<float>();
+-    int *idx = idx_tensor.data<int>();
++    const float *unknown = unknown_tensor.data_ptr<float>();
++    const float *known = known_tensor.data_ptr<float>();
++    float *dist2 = dist2_tensor.data_ptr<float>();
++    int *idx = idx_tensor.data_ptr<int>();
+ 
+     three_nn_kernel_launcher_fast(b, n, m, unknown, known, dist2, idx);
+ }
+@@ -35,10 +33,10 @@
+                          at::Tensor weight_tensor,
+                          at::Tensor out_tensor) {
+ 
+-    const float *points = points_tensor.data<float>();
+-    const float *weight = weight_tensor.data<float>();
+-    float *out = out_tensor.data<float>();
+-    const int *idx = idx_tensor.data<int>();
++    const float *points = points_tensor.data_ptr<float>();
++    const float *weight = weight_tensor.data_ptr<float>();
++    float *out = out_tensor.data_ptr<float>();
++    const int *idx = idx_tensor.data_ptr<int>();
+ 
+     three_interpolate_kernel_launcher_fast(b, c, m, n, points, idx, weight, out);
+ }
+@@ -49,10 +47,10 @@
+                             at::Tensor weight_tensor,
+                             at::Tensor grad_points_tensor) {
+ 
+-    const float *grad_out = grad_out_tensor.data<float>();
+-    const float *weight = weight_tensor.data<float>();
+-    float *grad_points = grad_points_tensor.data<float>();
+-    const int *idx = idx_tensor.data<int>();
++    const float *grad_out = grad_out_tensor.data_ptr<float>();
++    const float *weight = weight_tensor.data_ptr<float>();
++    float *grad_points = grad_points_tensor.data_ptr<float>();
++    const int *idx = idx_tensor.data_ptr<int>();
+ 
+     three_interpolate_grad_kernel_launcher_fast(b, c, n, m, grad_out, idx, weight, grad_points);
+ }
+diff -ruN '--exclude=.git' '--exclude=*.so' '--exclude=*.egg-info' '--exclude=__pycache__' '--exclude=build' '--exclude=centerpoint_master' /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/ops/pointnet2/pointnet2_batch/src/sampling.cpp coda-models/pcdet/ops/pointnet2/pointnet2_batch/src/sampling.cpp
+--- /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/ops/pointnet2/pointnet2_batch/src/sampling.cpp	2026-11-05 13:31:59.640759481 -0600
++++ coda-models/pcdet/ops/pointnet2/pointnet2_batch/src/sampling.cpp	2026-11-05 13:33:59.111147155 -0600
+@@ -8,18 +8,16 @@
+ #include <torch/serialize/tensor.h>
+ #include <ATen/cuda/CUDAContext.h>
+ #include <vector>
+-#include <THC/THC.h>
+ 
+ #include "sampling_gpu.h"
+ 
+-extern THCState *state;
+ 
+ 
+ int gather_points_wrapper_fast(int b, int c, int n, int npoints, 
+     at::Tensor points_tensor, at::Tensor idx_tensor, at::Tensor out_tensor){
+-    const float *points = points_tensor.data<float>();
+-    const int *idx = idx_tensor.data<int>();
+-    float *out = out_tensor.data<float>();
++    const float *points = points_tensor.data_ptr<float>();
++    const int *idx = idx_tensor.data_ptr<int>();
++    float *out = out_tensor.data_ptr<float>();
+ 
+     gather_points_kernel_launcher_fast(b, c, n, npoints, points, idx, out);
+     return 1;
+@@ -29,9 +27,9 @@
+ int gather_points_grad_wrapper_fast(int b, int c, int n, int npoints, 
+     at::Tensor grad_out_tensor, at::Tensor idx_tensor, at::Tensor grad_points_tensor) {
+ 
+-    const float *grad_out = grad_out_tensor.data<float>();
+-    const int *idx = idx_tensor.data<int>();
+-    float *grad_points = grad_points_tensor.data<float>();
++    const float *grad_out = grad_out_tensor.data_ptr<float>();
++    const int *idx = idx_tensor.data_ptr<int>();
++    float *grad_points = grad_points_tensor.data_ptr<float>();
+ 
+     gather_points_grad_kernel_launcher_fast(b, c, n, npoints, grad_out, idx, grad_points);
+     return 1;
+@@ -41,9 +39,9 @@
+ int furthest_point_sampling_wrapper(int b, int n, int m, 
+     at::Tensor points_tensor, at::Tensor temp_tensor, at::Tensor idx_tensor) {
+ 
+-    const float *points = points_tensor.data<float>();
+-    float *temp = temp_tensor.data<float>();
+-    int *idx = idx_tensor.data<int>();
++    const float *points = points_tensor.data_ptr<float>();
++    float *temp = temp_tensor.data_ptr<float>();
++    int *idx = idx_tensor.data_ptr<int>();
+ 
+     furthest_point_sampling_kernel_launcher(b, n, m, points, temp, idx);
+     return 1;
+diff -ruN '--exclude=.git' '--exclude=*.so' '--exclude=*.egg-info' '--exclude=__pycache__' '--exclude=build' '--exclude=centerpoint_master' /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/ops/pointnet2/pointnet2_stack/src/ball_query.cpp coda-models/pcdet/ops/pointnet2/pointnet2_stack/src/ball_query.cpp
+--- /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/ops/pointnet2/pointnet2_stack/src/ball_query.cpp	2026-11-05 13:31:59.641092741 -0600
++++ coda-models/pcdet/ops/pointnet2/pointnet2_stack/src/ball_query.cpp	2026-11-05 13:33:59.111020154 -0600
+@@ -7,15 +7,13 @@
+ 
+ #include <torch/serialize/tensor.h>
+ #include <vector>
+-#include <THC/THC.h>
+ #include <cuda.h>
+ #include <cuda_runtime_api.h>
+ #include "ball_query_gpu.h"
+ 
+-extern THCState *state;
+ 
+ #define CHECK_CUDA(x) do { \
+-  if (!x.type().is_cuda()) { \
++  if (!x.is_cuda()) { \
+     fprintf(stderr, "%s must be CUDA tensor at %s:%d\n", #x, __FILE__, __LINE__); \
+     exit(-1); \
+   } \
+@@ -36,11 +34,11 @@
+     CHECK_INPUT(new_xyz_batch_cnt_tensor);
+     CHECK_INPUT(xyz_batch_cnt_tensor);
+ 
+-    const float *new_xyz = new_xyz_tensor.data<float>();
+-    const float *xyz = xyz_tensor.data<float>();
+-    const int *new_xyz_batch_cnt = new_xyz_batch_cnt_tensor.data<int>();
+-    const int *xyz_batch_cnt = xyz_batch_cnt_tensor.data<int>();
+-    int *idx = idx_tensor.data<int>();
++    const float *new_xyz = new_xyz_tensor.data_ptr<float>();
++    const float *xyz = xyz_tensor.data_ptr<float>();
++    const int *new_xyz_batch_cnt = new_xyz_batch_cnt_tensor.data_ptr<int>();
++    const int *xyz_batch_cnt = xyz_batch_cnt_tensor.data_ptr<int>();
++    int *idx = idx_tensor.data_ptr<int>();
+ 
+     ball_query_kernel_launcher_stack(B, M, radius, nsample, new_xyz, new_xyz_batch_cnt, xyz, xyz_batch_cnt, idx);
+     return 1;
+diff -ruN '--exclude=.git' '--exclude=*.so' '--exclude=*.egg-info' '--exclude=__pycache__' '--exclude=build' '--exclude=centerpoint_master' /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/ops/pointnet2/pointnet2_stack/src/group_points.cpp coda-models/pcdet/ops/pointnet2/pointnet2_stack/src/group_points.cpp
+--- /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/ops/pointnet2/pointnet2_stack/src/group_points.cpp	2026-11-05 13:31:59.641162135 -0600
++++ coda-models/pcdet/ops/pointnet2/pointnet2_stack/src/group_points.cpp	2026-11-05 13:33:59.114224805 -0600
+@@ -9,12 +9,10 @@
+ #include <cuda.h>
+ #include <cuda_runtime_api.h>
+ #include <vector>
+-#include <THC/THC.h>
+ #include "group_points_gpu.h"
+ 
+-extern THCState *state;
+ #define CHECK_CUDA(x) do { \
+-  if (!x.type().is_cuda()) { \
++  if (!x.is_cuda()) { \
+     fprintf(stderr, "%s must be CUDA tensor at %s:%d\n", #x, __FILE__, __LINE__); \
+     exit(-1); \
+   } \
+@@ -38,11 +36,11 @@
+     CHECK_INPUT(features_batch_cnt_tensor);
+     CHECK_INPUT(grad_features_tensor);
+ 
+-    const float *grad_out = grad_out_tensor.data<float>();
+-    const int *idx = idx_tensor.data<int>();
+-    const int *idx_batch_cnt = idx_batch_cnt_tensor.data<int>();
+-    const int *features_batch_cnt = features_batch_cnt_tensor.data<int>();
+-    float *grad_features = grad_features_tensor.data<float>();
++    const float *grad_out = grad_out_tensor.data_ptr<float>();
++    const int *idx = idx_tensor.data_ptr<int>();
++    const int *idx_batch_cnt = idx_batch_cnt_tensor.data_ptr<int>();
++    const int *features_batch_cnt = features_batch_cnt_tensor.data_ptr<int>();
++    float *grad_features = grad_features_tensor.data_ptr<float>();
+ 
+     group_points_grad_kernel_launcher_stack(B, M, C, N, nsample, grad_out, idx, idx_batch_cnt, features_batch_cnt, grad_features);
+     return 1;
+@@ -59,11 +57,11 @@
+     CHECK_INPUT(idx_batch_cnt_tensor);
+     CHECK_INPUT(out_tensor);
+ 
+-    const float *features = features_tensor.data<float>();
+-    const int *idx = idx_tensor.data<int>();
+-    const int *features_batch_cnt = features_batch_cnt_tensor.data<int>();
+-    const int *idx_batch_cnt = idx_batch_cnt_tensor.data<int>();
+-    float *out = out_tensor.data<float>();
++    const float *features = features_tensor.data_ptr<float>();
++    const int *idx = idx_tensor.data_ptr<int>();
++    const int *features_batch_cnt = features_batch_cnt_tensor.data_ptr<int>();
++    const int *idx_batch_cnt = idx_batch_cnt_tensor.data_ptr<int>();
++    float *out = out_tensor.data_ptr<float>();
+ 
+     group_points_kernel_launcher_stack(B, M, C, nsample, features, features_batch_cnt, idx, idx_batch_cnt, out);
+     return 1;
+diff -ruN '--exclude=.git' '--exclude=*.so' '--exclude=*.egg-info' '--exclude=__pycache__' '--exclude=build' '--exclude=centerpoint_master' /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/ops/pointnet2/pointnet2_stack/src/interpolate.cpp coda-models/pcdet/ops/pointnet2/pointnet2_stack/src/interpolate.cpp
+--- /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/ops/pointnet2/pointnet2_stack/src/interpolate.cpp	2026-11-05 13:31:59.641162135 -0600
++++ coda-models/pcdet/ops/pointnet2/pointnet2_stack/src/interpolate.cpp	2026-11-05 13:33:59.111116379 -0600
+@@ -7,7 +7,6 @@
+ 
+ #include <torch/serialize/tensor.h>
+ #include <vector>
+-#include <THC/THC.h>
+ #include <math.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+@@ -15,10 +14,9 @@
+ #include <cuda_runtime_api.h>
+ #include "interpolate_gpu.h"
+ 
+-extern THCState *state;
+ 
+ #define CHECK_CUDA(x) do { \
+-  if (!x.type().is_cuda()) { \
++  if (!x.is_cuda()) { \
+     fprintf(stderr, "%s must be CUDA tensor at %s:%d\n", #x, __FILE__, __LINE__); \
+     exit(-1); \
+   } \
+@@ -52,12 +50,12 @@
+     int batch_size = unknown_batch_cnt_tensor.size(0);
+     int N = unknown_tensor.size(0);
+     int M = known_tensor.size(0);
+-    const float *unknown = unknown_tensor.data<float>();
+-    const int *unknown_batch_cnt = unknown_batch_cnt_tensor.data<int>();
+-    const float *known = known_tensor.data<float>();
+-    const int *known_batch_cnt = known_batch_cnt_tensor.data<int>();
+-    float *dist2 = dist2_tensor.data<float>();
+-    int *idx = idx_tensor.data<int>();
++    const float *unknown = unknown_tensor.data_ptr<float>();
++    const int *unknown_batch_cnt = unknown_batch_cnt_tensor.data_ptr<int>();
++    const float *known = known_tensor.data_ptr<float>();
++    const int *known_batch_cnt = known_batch_cnt_tensor.data_ptr<int>();
++    float *dist2 = dist2_tensor.data_ptr<float>();
++    int *idx = idx_tensor.data_ptr<int>();
+ 
+     three_nn_kernel_launcher_stack(batch_size, N, M, unknown, unknown_batch_cnt, known, known_batch_cnt, dist2, idx);
+ }
+@@ -77,10 +75,10 @@
+ 
+     int N = out_tensor.size(0);
+     int channels = features_tensor.size(1);
+-    const float *features = features_tensor.data<float>();
+-    const float *weight = weight_tensor.data<float>();
+-    const int *idx = idx_tensor.data<int>();
+-    float *out = out_tensor.data<float>();
++    const float *features = features_tensor.data_ptr<float>();
++    const float *weight = weight_tensor.data_ptr<float>();
++    const int *idx = idx_tensor.data_ptr<int>();
++    float *out = out_tensor.data_ptr<float>();
+ 
+     three_interpolate_kernel_launcher_stack(N, channels, features, idx, weight, out);
+ }
+@@ -100,10 +98,10 @@
+ 
+     int N = grad_out_tensor.size(0);
+     int channels = grad_out_tensor.size(1);
+-    const float *grad_out = grad_out_tensor.data<float>();
+-    const float *weight = weight_tensor.data<float>();
+-    const int *idx = idx_tensor.data<int>();
+-    float *grad_features = grad_features_tensor.data<float>();
++    const float *grad_out = grad_out_tensor.data_ptr<float>();
++    const float *weight = weight_tensor.data_ptr<float>();
++    const int *idx = idx_tensor.data_ptr<int>();
++    float *grad_features = grad_features_tensor.data_ptr<float>();
+     
+     // printf("N=%d, channels=%d\n", N, channels);
+     three_interpolate_grad_kernel_launcher_stack(N, channels, grad_out, idx, weight, grad_features);
+diff -ruN '--exclude=.git' '--exclude=*.so' '--exclude=*.egg-info' '--exclude=__pycache__' '--exclude=build' '--exclude=centerpoint_master' /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/ops/pointnet2/pointnet2_stack/src/sampling.cpp coda-models/pcdet/ops/pointnet2/pointnet2_stack/src/sampling.cpp
+--- /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/ops/pointnet2/pointnet2_stack/src/sampling.cpp	2026-11-05 13:31:59.641162135 -0600
++++ coda-models/pcdet/ops/pointnet2/pointnet2_stack/src/sampling.cpp	2026-11-05 13:33:59.111047275 -0600
+@@ -1,13 +1,11 @@
+ #include <torch/serialize/tensor.h>
+ #include <ATen/cuda/CUDAContext.h>
+ #include <vector>
+-#include <THC/THC.h>
+ 
+ #include "sampling_gpu.h"
+ 
+-extern THCState *state;
+ #define CHECK_CUDA(x) do { \
+-  if (!x.type().is_cuda()) { \
++  if (!x.is_cuda()) { \
+     fprintf(stderr, "%s must be CUDA tensor at %s:%d\n", #x, __FILE__, __LINE__); \
+     exit(-1); \
+   } \
+@@ -28,9 +26,9 @@
+     CHECK_INPUT(temp_tensor);
+     CHECK_INPUT(idx_tensor);
+ 
+-    const float *points = points_tensor.data<float>();
+-    float *temp = temp_tensor.data<float>();
+-    int *idx = idx_tensor.data<int>();
++    const float *points = points_tensor.data_ptr<float>();
++    float *temp = temp_tensor.data_ptr<float>();
++    int *idx = idx_tensor.data_ptr<int>();
+ 
+     furthest_point_sampling_kernel_launcher(b, n, m, points, temp, idx);
+     return 1;
+diff -ruN '--exclude=.git' '--exclude=*.so' '--exclude=*.egg-info' '--exclude=__pycache__' '--exclude=build' '--exclude=centerpoint_master' /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/ops/pointnet2/pointnet2_stack/src/voxel_query.cpp coda-models/pcdet/ops/pointnet2/pointnet2_stack/src/voxel_query.cpp
+--- /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/ops/pointnet2/pointnet2_stack/src/voxel_query.cpp	2026-11-05 13:31:59.641162135 -0600
++++ coda-models/pcdet/ops/pointnet2/pointnet2_stack/src/voxel_query.cpp	2026-11-05 13:33:59.114396443 -0600
+@@ -1,6 +1,5 @@
+ #include <torch/serialize/tensor.h>
+ #include <vector>
+-#include <THC/THC.h>
+ #include <math.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+@@ -8,10 +7,9 @@
+ #include <cuda_runtime_api.h>
+ #include "voxel_query_gpu.h"
+ 
+-extern THCState *state;
+ 
+ #define CHECK_CUDA(x) do { \
+-  if (!x.type().is_cuda()) { \
++  if (!x.is_cuda()) { \
+     fprintf(stderr, "%s must be CUDA tensor at %s:%d\n", #x, __FILE__, __LINE__); \
+     exit(-1); \
+   } \
+@@ -33,11 +31,11 @@
+     CHECK_INPUT(new_xyz_tensor);
+     CHECK_INPUT(xyz_tensor);
+     
+-    const float *new_xyz = new_xyz_tensor.data<float>();
+-    const float *xyz = xyz_tensor.data<float>();
+-    const int *new_coords = new_coords_tensor.data<int>();
+-    const int *point_indices = point_indices_tensor.data<int>();
+-    int *idx = idx_tensor.data<int>();
++    const float *new_xyz = new_xyz_tensor.data_ptr<float>();
++    const float *xyz = xyz_tensor.data_ptr<float>();
++    const int *new_coords = new_coords_tensor.data_ptr<int>();
++    const int *point_indices = point_indices_tensor.data_ptr<int>();
++    int *idx = idx_tensor.data_ptr<int>();
+ 
+     voxel_query_kernel_launcher_stack(M, R1, R2, R3, nsample, radius, z_range, y_range, x_range, new_xyz, xyz, new_coords, point_indices, idx);
+     return 1;
+diff -ruN '--exclude=.git' '--exclude=*.so' '--exclude=*.egg-info' '--exclude=__pycache__' '--exclude=build' '--exclude=centerpoint_master' /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/ops/roiaware_pool3d/src/roiaware_pool3d.cpp coda-models/pcdet/ops/roiaware_pool3d/src/roiaware_pool3d.cpp
+--- /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/ops/roiaware_pool3d/src/roiaware_pool3d.cpp	2026-11-05 13:31:59.641656488 -0600
++++ coda-models/pcdet/ops/roiaware_pool3d/src/roiaware_pool3d.cpp	2026-11-05 13:33:59.110757300 -0600
+@@ -11,8 +11,8 @@
+ #include <assert.h>
+ 
+ 
+-//#define CHECK_CUDA(x) AT_CHECK(x.type().is_cuda(), #x, " must be a CUDAtensor ")
+-//#define CHECK_CONTIGUOUS(x) AT_CHECK(x.is_contiguous(), #x, " must be contiguous ")
++//#define CHECK_CUDA(x) TORCH_CHECK(x.is_cuda(), #x, " must be a CUDAtensor ")
++//#define CHECK_CONTIGUOUS(x) TORCH_CHECK(x.is_contiguous(), #x, " must be contiguous ")
+ //#define CHECK_INPUT(x) CHECK_CUDA(x);CHECK_CONTIGUOUS(x)
+ 
+ 
+@@ -52,12 +52,12 @@
+     int out_z = pts_idx_of_voxels.size(3);
+     assert ((out_x < 256) && (out_y < 256) && (out_z < 256));  // we encode index with 8bit
+ 
+-    const float *rois_data = rois.data<float>();
+-    const float *pts_data = pts.data<float>();
+-    const float *pts_feature_data = pts_feature.data<float>();
+-    int *argmax_data = argmax.data<int>();
+-    int *pts_idx_of_voxels_data = pts_idx_of_voxels.data<int>();
+-    float *pooled_features_data = pooled_features.data<float>();
++    const float *rois_data = rois.data_ptr<float>();
++    const float *pts_data = pts.data_ptr<float>();
++    const float *pts_feature_data = pts_feature.data_ptr<float>();
++    int *argmax_data = argmax.data_ptr<int>();
++    int *pts_idx_of_voxels_data = pts_idx_of_voxels.data_ptr<int>();
++    float *pooled_features_data = pooled_features.data_ptr<float>();
+ 
+     roiaware_pool3d_launcher(boxes_num, pts_num, channels, max_pts_each_voxel, out_x, out_y, out_z,
+         rois_data, pts_data, pts_feature_data, argmax_data, pts_idx_of_voxels_data, pooled_features_data, pool_method);
+@@ -84,10 +84,10 @@
+     int max_pts_each_voxel = pts_idx_of_voxels.size(4);  // index 0 is the counter
+     int channels = grad_out.size(4);
+ 
+-    const int *pts_idx_of_voxels_data = pts_idx_of_voxels.data<int>();
+-    const int *argmax_data = argmax.data<int>();
+-    const float *grad_out_data = grad_out.data<float>();
+-    float *grad_in_data = grad_in.data<float>();
++    const int *pts_idx_of_voxels_data = pts_idx_of_voxels.data_ptr<int>();
++    const int *argmax_data = argmax.data_ptr<int>();
++    const float *grad_out_data = grad_out.data_ptr<float>();
++    float *grad_in_data = grad_in.data_ptr<float>();
+ 
+     roiaware_pool3d_backward_launcher(boxes_num, out_x, out_y, out_z, channels, max_pts_each_voxel,
+         pts_idx_of_voxels_data, argmax_data, grad_out_data, grad_in_data, pool_method);
+@@ -108,9 +108,9 @@
+     int boxes_num = boxes_tensor.size(1);
+     int pts_num = pts_tensor.size(1);
+ 
+-    const float *boxes = boxes_tensor.data<float>();
+-    const float *pts = pts_tensor.data<float>();
+-    int *box_idx_of_points = box_idx_of_points_tensor.data<int>();
++    const float *boxes = boxes_tensor.data_ptr<float>();
++    const float *pts = pts_tensor.data_ptr<float>();
++    int *box_idx_of_points = box_idx_of_points_tensor.data_ptr<int>();
+ 
+     points_in_boxes_launcher(batch_size, boxes_num, pts_num, boxes, pts, box_idx_of_points);
+ 
+@@ -152,9 +152,9 @@
+     int boxes_num = boxes_tensor.size(0);
+     int pts_num = pts_tensor.size(0);
+ 
+-    const float *boxes = boxes_tensor.data<float>();
+-    const float *pts = pts_tensor.data<float>();
+-    int *pts_indices = pts_indices_tensor.data<int>();
++    const float *boxes = boxes_tensor.data_ptr<float>();
++    const float *pts = pts_tensor.data_ptr<float>();
++    int *pts_indices = pts_indices_tensor.data_ptr<int>();
+ 
+     float local_x = 0, local_y = 0;
+     for (int i = 0; i < boxes_num; i++){
+diff -ruN '--exclude=.git' '--exclude=*.so' '--exclude=*.egg-info' '--exclude=__pycache__' '--exclude=build' '--exclude=centerpoint_master' /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/ops/roipoint_pool3d/src/roipoint_pool3d.cpp coda-models/pcdet/ops/roipoint_pool3d/src/roipoint_pool3d.cpp
+--- /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/ops/roipoint_pool3d/src/roipoint_pool3d.cpp	2026-11-05 13:31:59.641744169 -0600
++++ coda-models/pcdet/ops/roipoint_pool3d/src/roipoint_pool3d.cpp	2026-11-05 13:33:59.110901526 -0600
+@@ -2,7 +2,7 @@
+ #include <torch/extension.h>
+ 
+ #define CHECK_CUDA(x) do { \
+-  if (!x.type().is_cuda()) { \
++  if (!x.is_cuda()) { \
+     fprintf(stderr, "%s must be CUDA tensor at %s:%d\n", #x, __FILE__, __LINE__); \
+     exit(-1); \
+   } \
+@@ -39,11 +39,11 @@
+     int sampled_pts_num = pooled_features.size(2);
+ 
+ 
+-    const float * xyz_data = xyz.data<float>();
+-    const float * boxes3d_data = boxes3d.data<float>();
+-    const float * pts_feature_data = pts_feature.data<float>();
+-    float * pooled_features_data = pooled_features.data<float>();
+-    int * pooled_empty_flag_data = pooled_empty_flag.data<int>();
++    const float * xyz_data = xyz.data_ptr<float>();
++    const float * boxes3d_data = boxes3d.data_ptr<float>();
++    const float * pts_feature_data = pts_feature.data_ptr<float>();
++    float * pooled_features_data = pooled_features.data_ptr<float>();
++    int * pooled_empty_flag_data = pooled_empty_flag.data_ptr<int>();
+ 
+     roipool3dLauncher(batch_size, pts_num, boxes_num, feature_in_len, sampled_pts_num,
+                        xyz_data, boxes3d_data, pts_feature_data, pooled_features_data, pooled_empty_flag_data);
+diff -ruN '--exclude=.git' '--exclude=*.so' '--exclude=*.egg-info' '--exclude=__pycache__' '--exclude=build' '--exclude=centerpoint_master' /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/utils/box_utils.py coda-models/pcdet/utils/box_utils.py
+--- /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/utils/box_utils.py	2026-11-05 13:31:59.641911721 -0600
++++ coda-models/pcdet/utils/box_utils.py	2026-11-05 16:25:56.851795007 -0600
+@@ -20,7 +20,7 @@
+         flag = hull.find_simplex(p) >= 0
+     except scipy.spatial.qhull.QhullError:
+         print('Warning: not a hull %s' % str(hull))
+-        flag = np.zeros(p.shape[0], dtype=np.bool)
++        flag = np.zeros(p.shape[0], dtype=bool)
+ 
+     return flag
+ 
+diff -ruN '--exclude=.git' '--exclude=*.so' '--exclude=*.egg-info' '--exclude=__pycache__' '--exclude=build' '--exclude=centerpoint_master' /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/utils/cal_quality_utils.py coda-models/pcdet/utils/cal_quality_utils.py
+--- /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/utils/cal_quality_utils.py	2026-11-05 13:31:59.641911721 -0600
++++ coda-models/pcdet/utils/cal_quality_utils.py	2026-11-05 16:25:56.852388958 -0600
+@@ -234,7 +234,7 @@
+         if gt_boxes.shape[0] == 0:
+             continue
+ 
+-        gt_of_tp_mask = np.ones(gt_boxes.shape[0], dtype=np.int)
++        gt_of_tp_mask = np.ones(gt_boxes.shape[0], dtype=int)
+         for info_idx in range(num_infos):
+             pred_boxes = pred_info_list[info_idx][k]['boxes_lidar']
+             pred_boxes[:, 2] += pred_boxes[:, 5] / 2
+diff -ruN '--exclude=.git' '--exclude=*.so' '--exclude=*.egg-info' '--exclude=__pycache__' '--exclude=build' '--exclude=centerpoint_master' /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/version.py coda-models/pcdet/version.py
+--- /tmp/claude-1000/-home-nail-Noel-social-nav/cd71da39-3218-4062-bf50-b700684631f2/scratchpad/lidarrepos/coda-models/pcdet/version.py	2026-11-05 13:31:59.641911721 -0600
++++ coda-models/pcdet/version.py	2026-11-05 15:33:53.879030724 -0600
+@@ -1 +1 @@
+-__version__ = "0.5.0+9c9ba39"
++__version__ = "0.5.0+c9a12d7"

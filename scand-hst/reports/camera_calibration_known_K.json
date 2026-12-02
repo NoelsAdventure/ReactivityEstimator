@@ -1,0 +1,43 @@
+{
+ "status": "intrinsics PROVIDED (distortion unknown); height/pitch/yaw ESTIMATED from SNS PHALP pairs",
+ "K": {
+  "fx": 623.3087,
+  "fy": 624.91863,
+  "cx": 640.0,
+  "cy": 360.0
+ },
+ "params": {
+  "camera_height_m": 1.1917991898348426,
+  "pitch_down_rad": 0.02318933585221681,
+  "yaw_rad": -0.0009516547484325379
+ },
+ "n_pairs": 3204,
+ "in_sample": {
+  "u_px": {
+   "median": 70.21855250141823,
+   "p90": 307.84360943845576
+  },
+  "v_px": {
+   "median": 21.485586927467068,
+   "p90": 89.22027202147162
+  },
+  "position_m": {
+   "median": 1.6954117166732574,
+   "p90": 4.331302939843531
+  }
+ },
+ "leave_one_recording_out": {
+  "u_px": {
+   "median": 69.87910680567506,
+   "p90": 305.02080805968666
+  },
+  "v_px": {
+   "median": 21.484817721508875,
+   "p90": 89.9512718031866
+  },
+  "position_m": {
+   "median": 1.6952143130186834,
+   "p90": 4.380845950146666
+  }
+ }
+}

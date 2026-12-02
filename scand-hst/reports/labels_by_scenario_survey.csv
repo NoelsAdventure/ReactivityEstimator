@@ -1,0 +1,13 @@
+grouping,group,n,survey_avoid,survey_share,mean_vote_avoid,rulev2_avoid,rulev2_share,both_avoid,survey_only,rule_only,agree
+all people,all,399,64,0.16,0.192,72,0.18,34,30,38,0.83
+approach,toward robot,318,45,0.142,0.185,47,0.148,22,23,25,0.849
+approach,level,49,7,0.143,0.176,7,0.143,3,4,4,0.837
+approach,away from robot,32,12,0.375,0.29,18,0.562,9,3,9,0.625
+walking direction vs robot,standing,240,38,0.158,0.194,62,0.258,28,10,34,0.817
+walking direction vs robot,same direction,79,1,0.013,0.082,1,0.013,0,1,1,0.975
+walking direction vs robot,crossing,8,1,0.125,0.194,2,0.25,1,0,1,0.875
+walking direction vs robot,head-on,72,24,0.333,0.307,7,0.097,5,19,2,0.708
+body facing (camera),facing robot,96,26,0.271,0.231,18,0.188,12,14,6,0.792
+body facing (camera),sideways,207,37,0.179,0.223,50,0.242,22,15,28,0.792
+body facing (camera),facing away,84,1,0.012,0.09,4,0.048,0,1,4,0.94
+body facing (camera),no body cue,12,0,0.0,0.073,0,0.0,0,0,0,1.0

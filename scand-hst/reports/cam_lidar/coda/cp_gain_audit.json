@@ -1,0 +1,23 @@
+{
+ "0.1": {
+  "cp_recovers_joint_missed": 78,
+  "already_detected_by_vox_or_coda": 48,
+  "no_vox_coda_detection_ge0_3": 30,
+  "independent_gain_range_ge2_5m": 20,
+  "no_detection_but_closer_than_2_5m": 10
+ },
+ "0.3": {
+  "cp_recovers_joint_missed": 46,
+  "already_detected_by_vox_or_coda": 30,
+  "no_vox_coda_detection_ge0_3": 16,
+  "independent_gain_range_ge2_5m": 8,
+  "no_detection_but_closer_than_2_5m": 8
+ },
+ "0.5": {
+  "cp_recovers_joint_missed": 27,
+  "already_detected_by_vox_or_coda": 18,
+  "no_vox_coda_detection_ge0_3": 9,
+  "independent_gain_range_ge2_5m": 3,
+  "no_detection_but_closer_than_2_5m": 6
+ }
+}

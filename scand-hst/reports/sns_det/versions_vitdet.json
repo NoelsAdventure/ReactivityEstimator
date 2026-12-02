@@ -1,0 +1,13 @@
+{
+ "torch": "2.7.1+cu128",
+ "torchvision": "0.22.1+cu128",
+ "cuda": "12.8",
+ "detectron2": "0.6",
+ "config": "phalp/configs/cascade_mask_rcnn_vitdet_h_75ep.py",
+ "weights": "https://dl.fbaipublicfiles.com/detectron2/ViTDet/COCO/cascade_mask_rcnn_vitdet_h/f328730692/model_final_f05665.pkl",
+ "score_thresh": 0.5,
+ "frames": 597,
+ "seconds": 292.1,
+ "gpu_mem_mb_peak": 5934,
+ "device": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition"
+}

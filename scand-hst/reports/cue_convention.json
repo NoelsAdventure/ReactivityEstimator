@@ -1,0 +1,31 @@
+{
+ "people": 3194,
+ "people_without_alignment": 0,
+ "rows_head_ok": 18711,
+ "rows_body_ok": 39958,
+ "rows_total": 63880,
+ "body_window_frame": {
+  "n_moving_rows": 34730,
+  "within45_of_heading": 0.7931759285919954,
+  "within45_of_opposite": 0.14491793838180247,
+  "median_abs_diff_deg": 15.311487197875977
+ },
+ "body_raw_camera_yaw": {
+  "n_moving_rows": 34730,
+  "within45_of_heading": 0.03481140224589692,
+  "within45_of_opposite": 0.03593435070544198,
+  "median_abs_diff_deg": 89.09579467773438
+ },
+ "head_window_frame": {
+  "n_moving_rows": 15503,
+  "within45_of_heading": 0.8248726053021995,
+  "within45_of_opposite": 0.07508224214668129,
+  "median_abs_diff_deg": 13.701468467712402
+ },
+ "head_raw_camera_yaw": {
+  "n_moving_rows": 15503,
+  "within45_of_heading": 0.0493452880087725,
+  "within45_of_opposite": 0.05347352125395085,
+  "median_abs_diff_deg": 86.91831970214844
+ }
+}

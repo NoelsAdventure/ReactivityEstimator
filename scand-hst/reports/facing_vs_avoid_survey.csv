@@ -1,0 +1,25 @@
+measure,angle,people,avoid,avoid_pct,rulev2_pct
+head at last frame,0-30 deg,56,16,28.6,17.9
+head at last frame,30-60 deg,109,27,24.8,29.4
+head at last frame,60-90 deg,63,14,22.2,17.5
+head at last frame,90-120 deg,22,3,13.6,18.2
+head at last frame,120-180 deg,42,0,0.0,7.1
+head at last frame,no cue,107,4,3.7,11.2
+head closest to robot during clip (min angle),0-30 deg,158,52,32.9,27.8
+head closest to robot during clip (min angle),30-60 deg,57,4,7.0,14.0
+head closest to robot during clip (min angle),60-90 deg,33,2,6.1,9.1
+head closest to robot during clip (min angle),90-120 deg,14,2,14.3,28.6
+head closest to robot during clip (min angle),120-180 deg,30,0,0.0,3.3
+head closest to robot during clip (min angle),no cue,107,4,3.7,11.2
+body at last frame,0-30 deg,57,11,19.3,10.5
+body at last frame,30-60 deg,92,27,29.3,29.3
+body at last frame,60-90 deg,90,20,22.2,24.4
+body at last frame,90-120 deg,41,5,12.2,19.5
+body at last frame,120-180 deg,107,1,0.9,8.4
+body at last frame,no cue,12,0,0.0,0.0
+body closest to robot during clip (min angle),0-30 deg,194,47,24.2,20.6
+body closest to robot during clip (min angle),30-60 deg,67,13,19.4,28.4
+body closest to robot during clip (min angle),60-90 deg,42,4,9.5,14.3
+body closest to robot during clip (min angle),90-120 deg,30,0,0.0,10.0
+body closest to robot during clip (min angle),120-180 deg,54,0,0.0,7.4
+body closest to robot during clip (min angle),no cue,12,0,0.0,0.0

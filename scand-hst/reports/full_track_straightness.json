@@ -1,0 +1,46 @@
+{
+ "full": {
+  "straight": [
+   31,
+   120
+  ],
+  "not straight": [
+   9,
+   90
+  ],
+  "moved < 1 m": [
+   4,
+   43
+  ],
+  "track too short": [
+   2,
+   12
+  ],
+  "no full track": [
+   18,
+   134
+  ]
+ },
+ "pm3": {
+  "straight": [
+   31,
+   153
+  ],
+  "not straight": [
+   9,
+   53
+  ],
+  "moved < 1 m": [
+   4,
+   47
+  ],
+  "track too short": [
+   2,
+   12
+  ],
+  "no full track": [
+   18,
+   134
+  ]
+ }
+}

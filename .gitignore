@@ -1,0 +1,49 @@
+# ---- data, never in git (348 GB; see datasets/README.md) ----
+/datasets/*
+!/datasets/tools/
+!/datasets/README.md
+/datasets/tools/__pycache__/
+
+# licensed body model (SMPL licence forbids redistribution)
+SMPL_NEUTRAL.pkl
+*.pkl
+
+# ---- model weights / checkpoints ----
+*.pt
+*.pth
+*.pth.tar
+*.ckpt
+*.onnx
+*.tflite
+*.task
+*.h5
+*.keras
+*.safetensors
+scand-hst/models/
+
+# ---- generated outputs (regenerate with the scripts; json/md/csv results stay tracked) ----
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.mp4
+*.avi
+*.pdf
+*.html
+*.npz
+*.npy
+*.parquet
+*.zip
+*.tar
+*.tar.gz
+scand-hst/logs/
+*.log
+
+# ---- python / tooling ----
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+*.egg-info/
+.DS_Store

@@ -1,0 +1,9 @@
+[submodule "stars"]
+	path = stars
+	url = https://github.com/ut-amrl/stars.git
+[submodule "human-scene-transformer"]
+	path = human-scene-transformer
+	url = https://github.com/google-research/human-scene-transformer.git
+[submodule "scand-hst/third_party/multi-transmotion"]
+	path = scand-hst/third_party/multi-transmotion
+	url = https://github.com/vita-epfl/multi-transmotion.git

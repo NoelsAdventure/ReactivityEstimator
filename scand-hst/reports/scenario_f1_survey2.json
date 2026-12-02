@@ -1,0 +1,82 @@
+{
+ "overall": {
+  "Heuristic rules (Ours)": "F1 all = 0.58",
+  "Hybrid + visual cues": "F1 all = 0.47 \u00b1 0.05"
+ },
+ "groups": {
+  "approach": {
+   "Heuristic rules (Ours)": {
+    "toward robot": 0.5777777777777777,
+    "level": 0.42857142857142855,
+    "away from robot": 0.6428571428571429
+   },
+   "Hybrid + visual cues": {
+    "toward robot": 0.5195309161153564,
+    "level": 0.34259259259259256,
+    "away from robot": 0.19145299145299144
+   },
+   "survey_avoid": {
+    "toward robot": 45,
+    "level": 7,
+    "away from robot": 12
+   },
+   "people": {
+    "toward robot": 318,
+    "level": 49,
+    "away from robot": 32
+   }
+  },
+  "walking direction": {
+   "Heuristic rules (Ours)": {
+    "standing": 0.6021505376344086,
+    "same direction": 0.0,
+    "crossing": 1.0,
+    "head-on": 0.5432098765432098
+   },
+   "Hybrid + visual cues": {
+    "standing": 0.43310942624810184,
+    "same direction": 0.3333333333333333,
+    "crossing": 0.7777777777777777,
+    "head-on": 0.5051425899953249
+   },
+   "survey_avoid": {
+    "standing": 38,
+    "same direction": 1,
+    "crossing": 1,
+    "head-on": 24
+   },
+   "people": {
+    "standing": 240,
+    "same direction": 79,
+    "crossing": 8,
+    "head-on": 72
+   }
+  },
+  "body facing (\u00b10.5)": {
+   "Heuristic rules (Ours)": {
+    "facing robot": 0.6262626262626263,
+    "sideways": 0.5194805194805194,
+    "facing away": 0.0,
+    "no body cue": NaN
+   },
+   "Hybrid + visual cues": {
+    "facing robot": 0.447265221878225,
+    "sideways": 0.5183306026813241,
+    "facing away": 0.2222222222222222,
+    "no body cue": NaN
+   },
+   "survey_avoid": {
+    "facing robot": 38,
+    "sideways": 25,
+    "facing away": 1,
+    "no body cue": 0
+   },
+   "people": {
+    "facing robot": 149,
+    "sideways": 131,
+    "facing away": 107,
+    "no body cue": 12
+   }
+  }
+ }
+}
