@@ -51,3 +51,8 @@ __pycache__/
 # ---- private notes, kept local only ----
 /plan/
 CLAUDE.md
+
+# ---- upstream clones, kept local (not submodules) ----
+/stars/
+/human-scene-transformer/
+/scand-hst/third_party/multi-transmotion/

@@ -2,26 +2,31 @@
 
 Research workspace for **estimating how pedestrians react to a mobile robot** (does a person *avoid* the robot?) from robot-mounted camera and LiDAR data. It combines the SCAND robot dataset, the SocialNav-SUB human survey labels, the STARS interaction encoder and Google's Human Scene Transformer (HST).
 
-Our own method code is in [`scand-hst/`](scand-hst/README.md). The other code folders are upstream projects, pinned as git submodules.
+Our own method code is in [`scand-hst/`](scand-hst/README.md). The other code folders are upstream projects that you clone yourself (not part of this repo; see Getting started).
 
 ## Layout
 
 ```
 social-nav/
   scand-hst/                 our method: SCAND + HST + STARS pipeline, analyses, results (see scand-hst/README.md)
-  stars/                     submodule  ut-amrl/stars                     STARS paper code (GNN-VAE + linear probes)
-  human-scene-transformer/   submodule  google-research/human-scene-transformer
-  scand-hst/third_party/multi-transmotion/   submodule  vita-epfl/multi-transmotion
-  patches/                   our local edits to the submodules (see patches/README.md)
+  stars/                     (clone yourself) ut-amrl/stars, STARS paper code (GNN-VAE + linear probes)
+  human-scene-transformer/   (clone yourself) google-research/human-scene-transformer
+  scand-hst/third_party/multi-transmotion/   (clone yourself) vita-epfl/multi-transmotion
+  patches/                   our local edits to those upstream clones (see patches/README.md)
   datasets/                  data, NOT in git (348 GB); only datasets/tools/ and datasets/README.md are tracked
 ```
 
 ## Getting started
 
 ```bash
-git clone --recurse-submodules <this repo> social-nav      # or: git submodule update --init --recursive
+git clone https://github.com/NoelsAdventure/ReactivityEstimator.git social-nav
 cd social-nav
-git -C stars apply ../patches/stars-local-changes.patch     # optional: our local edits to the upstream clones
+# upstream code, at the commits this work used
+git clone https://github.com/ut-amrl/stars.git stars && git -C stars checkout 13d840c
+git clone https://github.com/google-research/human-scene-transformer.git && git -C human-scene-transformer checkout f60bc7f
+git clone https://github.com/vita-epfl/multi-transmotion.git scand-hst/third_party/multi-transmotion && git -C scand-hst/third_party/multi-transmotion checkout 83fe814
+# optional: our local edits to those clones
+git -C stars apply ../patches/stars-local-changes.patch
 git -C human-scene-transformer apply ../patches/human-scene-transformer-local-changes.patch
 ```
 
@@ -35,6 +40,7 @@ Then get the data (see [`datasets/README.md`](datasets/README.md)) and set up th
 | `SMPL_NEUTRAL.pkl`, `*.pkl` | SMPL body model licence forbids redistribution | download from the SMPL site after registering |
 | model weights (`*.pt`, `*.pth*`, `*.ckpt`, `*.onnx`, `*.tflite`, `*.task`, `scand-hst/models/`) | large binaries | re-download or retrain (see scand-hst/README.md) |
 | figures, videos, arrays (`*.png`, `*.jpg`, `*.mp4`, `*.html`, `*.npz`, `*.npy`, `*.parquet`) | generated outputs | regenerate with the scripts; numeric results (`*.json`, `*.md`, `*.csv`) in `scand-hst/reports/` are tracked |
+| `stars/`, `human-scene-transformer/`, `scand-hst/third_party/multi-transmotion/` | upstream code with its own git history | clone from upstream (Getting started) |
 | `stars/.venv`, logs, caches | local | |
 
 ## Conventions

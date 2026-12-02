@@ -27,7 +27,7 @@ scand-hst/
   tests/               pytest suite (Stage 1 + MT)
   configs/             stage1.yaml
   reports/             results: *.json / *.md / *.csv tracked; figures and videos regenerated, not tracked
-  third_party/         multi-transmotion (submodule), CODa-16 build patch + notes
+  third_party/         CODa-16 build patch + notes; clone multi-transmotion here (root README)
   models/              downloaded weights (not tracked)
   logs/                run logs (not tracked)
 ```
